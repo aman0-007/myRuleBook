@@ -1,0 +1,160 @@
+/* ==========================================================================
+   MY RULE BOOK — Responsive Breakpoints (Mobile, Tablet, Broadsheet Desktop)
+   ========================================================================== */
+
+/* Tablet Landscape & Compact Desktop (<= 1024px) */
+@media (max-width: 1024px) {
+  .frontpage-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .lead-feature {
+    padding-right: 0;
+    border-right: 0;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--rule-hairline);
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .two-col-asymmetric,
+  .rule-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .filter-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .primary-nav__list {
+    gap: 1.15rem;
+  }
+}
+
+/* Tablet Portrait & Large Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+
+  .edition-strip__inner {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .masthead {
+    padding-block: 1.15rem 0.95rem;
+  }
+
+  .masthead__tagline {
+    font-size: 0.92rem;
+  }
+
+  /* Responsive Collapsible Navigation */
+  .primary-nav__inner {
+    flex-wrap: wrap;
+    padding-block: 0.45rem;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav__list {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    order: 3;
+    border-top: 1px solid var(--rule-hairline);
+    margin-top: 0.45rem;
+    padding-top: 0.25rem;
+  }
+
+  .primary-nav__list.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 0.7rem 0.25rem;
+    min-height: 44px;
+    border-bottom: 1px solid var(--rule-hairline);
+    justify-content: space-between;
+  }
+
+  .nav-link--active {
+    border-bottom-color: var(--ink-primary);
+  }
+
+  .primary-nav__list li:last-child .nav-link {
+    border-bottom: 0;
+  }
+
+  .rights-duties-grid,
+  .guidance-grid,
+  .category-grid,
+  .articles-grid,
+  .workflow-list,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form__submit {
+    border-left: 0;
+    border-top: 1px solid var(--rule-heavy);
+    min-height: 44px;
+  }
+
+  .util-btn,
+  .btn,
+  .bookmark-inline-btn {
+    min-height: 44px;
+  }
+
+  .rule-row__header {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+/* Compact Mobile (<= 480px) */
+@media (max-width: 480px) {
+  .edition-strip__meta {
+    font-size: 0.7rem;
+  }
+
+  .masthead__title {
+    letter-spacing: 0.03em;
+  }
+
+  .site-main {
+    padding-block: 1.35rem 2.75rem;
+  }
+
+  .ledger-col,
+  .statute-dossier,
+  .guidance-box {
+    padding: 1rem;
+  }
+}

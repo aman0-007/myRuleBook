@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="My Rule Book Emblem">
+  <rect width="512" height="512" fill="#141311" />
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#F6F2E9" stroke-width="6" />
+  <rect x="44" y="44" width="424" height="424" fill="none" stroke="#D5CEC2" stroke-width="2" />
+  <line x1="120" y1="146" x2="392" y2="146" stroke="#D5CEC2" stroke-width="2.5" />
+  <line x1="120" y1="366" x2="392" y2="366" stroke="#D5CEC2" stroke-width="2.5" />
+  <!-- Scales of Justice minimalist engraving mark -->
+  <line x1="256" y1="84" x2="256" y2="132" stroke="#F6F2E9" stroke-width="4" />
+  <line x1="210" y1="98" x2="302" y2="98" stroke="#F6F2E9" stroke-width="4" />
+  <path d="M210 98 L196 122 L224 122 Z" fill="none" stroke="#F6F2E9" stroke-width="3" />
+  <path d="M302 98 L288 122 L316 122 Z" fill="none" stroke="#F6F2E9" stroke-width="3" />
+  <line x1="234" y1="132" x2="278" y2="132" stroke="#F6F2E9" stroke-width="4" />
+  <!-- Editorial Serif Monogram -->
+  <text x="256" y="294" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="146" letter-spacing="4" fill="#F6F2E9">MRB</text>
+  <!-- Bottom subtitle rule -->
+  <text x="256" y="410" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="6" fill="#D5CEC2">INDIA LAW</text>
+</svg>

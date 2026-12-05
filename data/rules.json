@@ -1,0 +1,984 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "MRB-MV-185",
+      "title": "Do not drive under the influence of alcohol or drugs",
+      "categoryGroupIds": ["transportation", "general-public"],
+      "applicableCategories": ["Drivers", "Two-wheeler riders", "Commercial vehicle drivers", "Auto-rickshaw drivers", "Taxi drivers", "Bus drivers", "Truck drivers", "Delivery partners"],
+      "applicablePersons": "Any person driving or attempting to drive a motor vehicle in a public place in India",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["drunk driving", "drink and drive", "alcohol", "breath analyser", "traffic police", "Section 185", "blood alcohol limit", "intoxication", "drugs"],
+      "shortSummary": "Driving or attempting to drive a motor vehicle with blood alcohol exceeding 30 mg per 100 ml of blood, or under the influence of drugs that impair control, is strictly prohibited.",
+      "detailedExplanation": "Under Section 185 of the Motor Vehicles Act, 1988 (as amended in 2019), operating any motor vehicle — including cars, two-wheelers, auto-rickshaws, taxis, buses, or trucks — while exceeding the statutory blood alcohol limit of 30 mg per 100 ml of blood (measured by a breath analyser or laboratory test) is a criminal traffic offence. The prohibition equally applies if a driver is under the influence of any narcotic or psychotropic drug to the extent of being incapable of exercising proper control over the vehicle.",
+      "shouldDo": [
+        "Drive only when completely sober, alert, and legally permitted with a valid driving licence.",
+        "Arrange a designated sober driver, cab, or public transport if you have consumed alcohol.",
+        "Cooperate calmly with lawful breath analyser testing requested by a uniformed police officer under Section 203."
+      ],
+      "shouldNotDo": [
+        "Drive or attempt to start and move a vehicle after consuming alcohol above the legal threshold.",
+        "Refuse a lawful breath test or attempt to flee a traffic checkpoint.",
+        "Endanger pedestrians, passengers, or other road users by driving under the influence of sedating drugs."
+      ],
+      "rightsAndProtections": [
+        "You have the right to see the breath analyser reading and receive a printed challan or receipt detailing the alleged offence.",
+        "Under Section 204 of the Motor Vehicles Act, where an arrest is made for drunk driving, a laboratory blood test may be conducted within two hours by a registered medical practitioner.",
+        "Traffic fines and court appearances follow due statutory procedure; you are entitled to contest a challan before the designated Magistrate."
+      ],
+      "relevantProvision": "Section 185 — Driving by a drunken person or by a person under the influence of drugs",
+      "legislationId": "mva-1988",
+      "applicableLegislation": "Motor Vehicles Act, 1988 (as amended by Motor Vehicles (Amendment) Act, 2019)",
+      "sectionNumber": "Section 185",
+      "supersededProvision": "Enhanced penalties substituted by Motor Vehicles (Amendment) Act, 2019 (effective 1 September 2019)",
+      "classification": "Legal Prohibition",
+      "possibleConsequences": "First offence: imprisonment up to 6 months, or fine up to ₹10,000, or both. Second or subsequent offence committed within 3 years of a previous similar offence: imprisonment up to 2 years, or fine up to ₹15,000, or both. The licensing authority may also suspend or disqualify your driving licence.",
+      "practicalExample": "A software employee in Pune drives home on a scooter after two drinks at a dinner. At a traffic checkpoint, the breath analyser registers 55 mg of alcohol per 100 ml of blood. Because this exceeds the 30 mg limit under Section 185, the officer can impound the vehicle and issue a court challan carrying up to ₹10,000 fine and/or imprisonment.",
+      "glossary": [
+        { "term": "30 mg per 100 ml (0.03% BAC)", "definition": "The maximum legally measurable concentration of alcohol in blood permitted for driving in India — roughly equivalent to a very small quantity of alcohol depending on body weight." },
+        { "term": "Court Challan", "definition": "An official traffic violation notice that cannot be settled on the spot and requires appearance before a Judicial Magistrate." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/1798",
+      "effectiveDate": "2019-09-01",
+      "lastVerifiedDate": "2024-11-15",
+      "verificationStatus": "Verified",
+      "featured": true,
+      "priorityRank": 1,
+      "relatedRuleIds": ["MRB-BNS-106", "MRB-MV-129", "MRB-MV-134A"]
+    },
+    {
+      "id": "MRB-BNSS-173",
+      "title": "Right to file a Zero FIR at any police station or submit an Electronic FIR (e-FIR)",
+      "categoryGroupIds": ["general-public", "public-social"],
+      "applicableCategories": ["Citizens", "Residents", "Tourists", "Foreign visitors", "Passengers", "Community members"],
+      "applicablePersons": "Any victim, witness, or informant reporting a cognizable offence anywhere in India",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["Zero FIR", "e-FIR", "police complaint", "cognizable offence", "jurisdiction", "BNSS 173", "free copy", "police station"],
+      "shortSummary": "You have a statutory right to report a cognizable offence at any police station regardless of where the crime occurred, or via electronic communication, and receive a free copy of the FIR.",
+      "detailedExplanation": "Section 173(1) of the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 gives explicit statutory recognition to the 'Zero FIR' and electronic FIR. A police station officer cannot turn you away merely because the incident happened outside that station's geographical boundary. The station must register the information and transfer it to the jurisdictional police station. You may also send information electronically; it is taken on record once you sign it within three days. Under Section 173(2), the informant is entitled to a copy of the recorded FIR free of cost immediately.",
+      "shouldDo": [
+        "Report serious (cognizable) crimes promptly to the nearest police station, even while travelling outside your home city.",
+        "If filing an electronic FIR (e-FIR), visit or complete verification to sign the report within 3 days so it becomes formally operative.",
+        "Request your free printed or digital copy of the FIR immediately upon registration and check that all key facts are accurately recorded."
+      ],
+      "shouldNotDo": [
+        "Delay reporting an urgent crime because you are unsure which police station has territorial jurisdiction.",
+        "Sign a blank sheet or an FIR statement without reading or having it read aloud to you first.",
+        "Pay any informal fee or bribe to have an FIR registered or to obtain your statutory copy."
+      ],
+      "rightsAndProtections": [
+        "Free copy of the FIR forthwith under BNSS Section 173(2).",
+        "If an officer in charge refuses to record information of a cognizable offence, you may send the substance of the information in writing by post to the Superintendent of Police under Section 173(4), or approach a Magistrate.",
+        "For specified sexual or gender-based offences against women, the statement must be recorded by a woman police officer or woman officer."
+      ],
+      "relevantProvision": "Section 173(1)–(4) — Information in cognizable cases (Zero FIR & e-FIR)",
+      "legislationId": "bnss-2023",
+      "applicableLegislation": "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023",
+      "sectionNumber": "Section 173",
+      "supersededProvision": "Replaces Section 154 of the Code of Criminal Procedure, 1973 (CrPC)",
+      "classification": "Legal Right",
+      "possibleConsequences": "A public servant who knowingly disobeys the direction of law by refusing to record an FIR in specified serious offences (such as sexual offences or acid attacks) faces criminal liability under Section 199(c) of the Bharatiya Nyaya Sanhita, 2023.",
+      "practicalExample": "A tourist's bag containing a laptop and passport is snatched near an expressway toll plaza between Mumbai and Pune. The tourist approaches the nearest police station in Lonavala. Under BNSS Section 173(1), the station cannot refuse registration on jurisdictional grounds — it must record a Zero FIR, provide a free copy, and forward it to the appropriate station.",
+      "glossary": [
+        { "term": "Cognizable Offence", "definition": "A serious offence (such as theft, assault, robbery, or fraud) in which police have authority to register an FIR and investigate without prior Magistrate permission." },
+        { "term": "Zero FIR", "definition": "An FIR registered at any police station regardless of where the offence occurred, bearing serial number '0' until transferred to the jurisdictional station." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "effectiveDate": "2024-07-01",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": true,
+      "priorityRank": 2,
+      "relatedRuleIds": ["MRB-BNSS-47", "MRB-BNSS-43", "MRB-BSA-63"]
+    },
+    {
+      "id": "MRB-BNSS-47",
+      "title": "Right to know the grounds of arrest, inform family, and appear before a Magistrate within 24 hours",
+      "categoryGroupIds": ["general-public", "public-social"],
+      "applicableCategories": ["Citizens", "Residents", "Tourists", "Foreign visitors", "Community members", "Public servants"],
+      "applicablePersons": "Every person arrested without a warrant anywhere in India",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["arrest rights", "bail", "24 hours", "Magistrate", "Article 22", "BNSS 47", "BNSS 48", "BNSS 58", "lawyer", "police custody"],
+      "shortSummary": "Any arrested person must be told the exact reasons for arrest immediately, has the right to have a nominated relative or friend informed, and cannot be detained beyond 24 hours without Magistrate orders.",
+      "detailedExplanation": "Sections 47, 48, and 58 of the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023, reinforcing Article 22 of the Constitution of India, establish mandatory safeguards against arbitrary detention. Police arresting someone without a warrant must forthwith communicate full particulars of the offence and, if the offence is bailable, inform them of their right to be released on bail (Section 47). The officer must immediately inform a nominated relative, friend, or designated person about the arrest and place of detention (Section 48). Detention cannot exceed 24 hours (excluding travel time) without production before a Magistrate (Section 58).",
+      "shouldDo": [
+        "Calmly ask the arresting officer for their name/identification and the exact grounds and statutory section of arrest.",
+        "Provide the name and phone number of a family member, friend, or advocate whom police must notify under Section 48.",
+        "Request a medical examination under Section 53 of BNSS if you have any pre-existing medical condition or injury."
+      ],
+      "shouldNotDo": [
+        "Physically resist a lawful arrest or assault a police officer, which creates separate criminal charges.",
+        "Sign any confessional statement to police without legal counsel; note that confessions to police officers are generally inadmissible under Section 23 of the Bharatiya Sakshya Adhiniyam, 2023."
+      ],
+      "rightsAndProtections": [
+        "Right to meet an advocate of your choice during interrogation (BNSS Section 38).",
+        "Right to free legal aid through the Legal Services Authority if you cannot afford a lawyer (Article 39A of the Constitution).",
+        "Mandatory preparation of an Arrest Memo attested by a family member or respectable local witness and countersigned by the arrested person (BNSS Section 36)."
+      ],
+      "relevantProvision": "Sections 47, 48 & 58 — Grounds of arrest, obligation to inform relative, and 24-hour custody limit",
+      "legislationId": "bnss-2023",
+      "applicableLegislation": "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 (read with Article 22, Constitution of India)",
+      "sectionNumber": "Sections 47, 48 & 58",
+      "supersededProvision": "Replaces Sections 50, 50A & 57 of the Code of Criminal Procedure, 1973 (CrPC)",
+      "classification": "Legal Right",
+      "possibleConsequences": "Unlawful detention beyond 24 hours or violation of statutory arrest procedures can lead to judicial invalidation of custody, habeas corpus relief, departmental disciplinary action, and compensation orders by Constitutional Courts.",
+      "practicalExample": "A resident is taken into custody at 9:00 PM over a commercial dispute. Under BNSS Section 48, the police station must notify the person's spouse or nominated relative immediately, record the notification in the station register, and produce the arrested person before a Judicial Magistrate before 9:00 PM the next day (excluding journey time).",
+      "glossary": [
+        { "term": "Bailable Offence", "definition": "An offence in which bail is a matter of legal right upon fulfilling bail bond conditions, rather than purely at the court's discretion." },
+        { "term": "Arrest Memo", "definition": "A mandatory written record created at the time of arrest noting the time, date, place, and witnesses." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "effectiveDate": "2024-07-01",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 3,
+      "relatedRuleIds": ["MRB-BNSS-43", "MRB-BNSS-173"]
+    },
+    {
+      "id": "MRB-BNSS-43",
+      "title": "Restriction on arresting a woman after sunset and before sunrise",
+      "categoryGroupIds": ["general-public", "public-social"],
+      "applicableCategories": ["Citizens", "Residents", "Tourists", "Foreign visitors", "Public servants"],
+      "applicablePersons": "Women in India and police officers executing arrests",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["arrest of women", "sunset", "sunrise", "woman police officer", "Magistrate permission", "BNSS 43(5)", "night arrest"],
+      "shortSummary": "Except in exceptional circumstances with prior written permission of a Judicial Magistrate of the first class, no woman may be arrested after sunset and before sunrise.",
+      "detailedExplanation": "Section 43(5) of the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 prohibits the arrest of a woman after sunset and before sunrise save in exceptional circumstances. Where such exceptional circumstances genuinely exist, a woman police officer must submit a written report and obtain prior permission from the Judicial Magistrate of the first class within whose local jurisdiction the offence is committed or the arrest is to be made. Furthermore, under Section 43(1), where a woman is arrested, her submission to custody on an oral intimation is presumed, and unless circumstances otherwise require or the police officer is a female, a male officer shall not touch the person of the woman.",
+      "shouldDo": [
+        "If police seek to arrest a woman at night, politely request to see the written prior permission of the First Class Judicial Magistrate and verify the presence of a woman police officer.",
+        "Notify a family member or advocate immediately."
+      ],
+      "shouldNotDo": [
+        "Assume police have automatic authority to detain or escort a woman to a police station after sunset without statutory compliance."
+      ],
+      "rightsAndProtections": [
+        "Presence of a woman police officer is required for any exceptional night-time arrest.",
+        "Prior written permission of a Judicial Magistrate of the first class is mandatory in exceptional night-time situations.",
+        "Male police officers are barred from physically touching a woman during arrest unless a woman officer is unavailable and physical circumstances strictly require it."
+      ],
+      "relevantProvision": "Section 43(1) & 43(5) — Arrest how made; restriction on arrest of women at night",
+      "legislationId": "bnss-2023",
+      "applicableLegislation": "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023",
+      "sectionNumber": "Section 43(5)",
+      "supersededProvision": "Replaces Section 46(4) of the Code of Criminal Procedure, 1973 (CrPC)",
+      "classification": "Legal Prohibition",
+      "possibleConsequences": "Arresting a woman after sunset without exceptional circumstances and prior Magistrate permission renders the arrest illegal and exposes the erring officers to judicial censure, departmental penalties, and compensation claims.",
+      "practicalExample": "At 11:30 PM, two male police constables arrive at a residence to arrest a woman in connection with a non-urgent property dispute without any Magistrate order or female officer. Under BNSS Section 43(5), the arrest cannot lawfully proceed at night without exceptional grounds, a woman police officer, and prior written permission from the Judicial Magistrate.",
+      "glossary": [
+        { "term": "Judicial Magistrate of the First Class (JMFC)", "definition": "A judicial officer empowered to supervise police custody, issue warrants, and grant prior legal permissions required under criminal procedure." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/20099",
+      "effectiveDate": "2024-07-01",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 6,
+      "relatedRuleIds": ["MRB-BNSS-47", "MRB-BNSS-173"]
+    },
+    {
+      "id": "MRB-BNS-106",
+      "title": "Criminal consequences of causing death by rash or negligent driving",
+      "categoryGroupIds": ["transportation"],
+      "applicableCategories": ["Drivers", "Two-wheeler riders", "Commercial vehicle drivers", "Auto-rickshaw drivers", "Taxi drivers", "Bus drivers", "Truck drivers", "Delivery partners"],
+      "applicablePersons": "Any person operating a vehicle rashly or negligently on a public road",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["rash driving", "negligence", "road accident", "BNS 106", "hit and run", "Section 106(1)", "Section 106(2)", "abeyance", "BNS 281"],
+      "shortSummary": "Causing the death of any person by a rash or negligent act carries up to 5 years imprisonment and fine under BNS Section 106(1). Note: Section 106(2) (hit-and-run) was kept in abeyance.",
+      "detailedExplanation": "Under Section 106(1) of the Bharatiya Nyaya Sanhita (BNS), 2023, whoever causes the death of any person by doing any rash or negligent act not amounting to culpable homicide is punishable with imprisonment of either description for a term up to five years, and shall also be liable to fine. Separately, rash driving endangering human life even without causing death is punishable under BNS Section 281 (up to 6 months imprisonment and/or ₹1,000 fine). IMPORTANT COMMENCEMENT NOTE: Under Ministry of Home Affairs Gazette Notification S.O. 850(E) dated 23 February 2024, Section 106(2) (which proposed up to 10 years imprisonment for escaping and failing to report a fatal hit-and-run) was NOT brought into force on 1 July 2024 and remains in abeyance pending a separate government notification.",
+      "shouldDo": [
+        "Maintain safe speed limits, lane discipline, and heightened vigilance around pedestrians, cyclists, and school zones.",
+        "If involved in a road accident, stop immediately, arrange medical aid for the injured, and report the incident to police as required under Section 134 of the Motor Vehicles Act, 1988."
+      ],
+      "shouldNotDo": [
+        "Overtake blindly, speed in residential corridors, or use a handheld mobile phone while driving.",
+        "Leave an injured accident victim unattended on the road."
+      ],
+      "rightsAndProtections": [
+        "Criminal liability under Section 106(1) requires proof of a direct rash or negligent act; inevitable accidents without negligence are legally distinct.",
+        "Registered medical practitioners performing medical procedures carry a distinct statutory ceiling of up to 2 years imprisonment and fine under the proviso to Section 106(1)."
+      ],
+      "relevantProvision": "Section 106(1) & Section 281 — Causing death by negligence; rash driving on a public way",
+      "legislationId": "bns-2023",
+      "applicableLegislation": "Bharatiya Nyaya Sanhita (BNS), 2023",
+      "sectionNumber": "Section 106(1) (Sec. 106(2) in abeyance) & Section 281",
+      "supersededProvision": "Replaces Section 304A and Section 279 of the Indian Penal Code, 1860 (IPC)",
+      "classification": "Legal Consequence",
+      "possibleConsequences": "Under BNS Section 106(1): imprisonment up to 5 years AND mandatory fine. Under BNS Section 281 (rash driving without death): imprisonment up to 6 months, or fine up to ₹1,000, or both. Civil compensation claims may separately be filed before the Motor Accident Claims Tribunal (MACT).",
+      "practicalExample": "A commercial delivery van speeds through a red signal at a busy junction and strikes a pedestrian fatally. The driver faces prosecution under BNS Section 106(1) (up to 5 years imprisonment and fine) alongside separate Motor Accident Claims Tribunal liability.",
+      "glossary": [
+        { "term": "Kept in Abeyance", "definition": "A provision passed by Parliament that has not yet been activated by a Gazette commencement notification and therefore does not currently operate as enforceable law." },
+        { "term": "Rash or Negligent Act", "definition": "Reckless conduct with indifference to consequences (rashness) or failure to exercise the standard care expected of a reasonable driver (negligence)." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "effectiveDate": "2024-07-01",
+      "lastVerifiedDate": "2024-11-20",
+      "verificationStatus": "Verified",
+      "featured": true,
+      "priorityRank": 4,
+      "relatedRuleIds": ["MRB-MV-185", "MRB-MV-134A", "MRB-MV-146"]
+    },
+    {
+      "id": "MRB-MV-134A",
+      "title": "Legal protection for Good Samaritans who help road accident victims",
+      "categoryGroupIds": ["general-public", "transportation", "public-social"],
+      "applicableCategories": ["Citizens", "Pedestrians", "Passengers", "Drivers", "Two-wheeler riders", "Delivery partners", "Community members"],
+      "applicablePersons": "Any bystander or passer-by who voluntarily renders emergency assistance to a road accident victim in good faith",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["Good Samaritan", "road accident", "hospital", "emergency help", "Section 134A", "immunity", "eyewitness", "golden hour"],
+      "shortSummary": "A Good Samaritan who voluntarily helps a motor vehicle accident victim in good faith is legally shielded from civil and criminal liability, police harassment, and hospital charges.",
+      "detailedExplanation": "Inserted by the Motor Vehicles (Amendment) Act, 2019 and operationalized through the Protection of Good Samaritans Rules, 2020, Section 134A of the Motor Vehicles Act, 1988 guarantees that a person who in good faith, voluntarily and without expectation of reward, renders emergency medical or non-medical care to an accident victim shall not be liable for any civil or criminal action for injury or death resulting from negligence in acting or failing to act. Hospitals cannot detain the helper or demand registration/admission deposits from them.",
+      "shouldDo": [
+        "Call emergency ambulance services (108 / 112) or help transport an injured person safely to the nearest hospital.",
+        "Request an official acknowledgement from the hospital or police only if you wish to document your assistance."
+      ],
+      "shouldNotDo": [
+        "Feel pressured by hospital reception or police staff to pay treatment fees or stay unnecessarily after handing over the victim.",
+        "Attempt complex medical procedures beyond basic first aid when professional emergency care is accessible."
+      ],
+      "rightsAndProtections": [
+        "Complete immunity from civil or criminal liability for good-faith emergency assistance under Section 134A.",
+        "Right to remain anonymous — you are not legally compelled to disclose your name, address, or phone number at the hospital or police station.",
+        "If you voluntarily agree to be an eyewitness, police examination must be scheduled at a time and place convenient to you, typically on a single occasion."
+      ],
+      "relevantProvision": "Section 134A — Protection of Good Samaritans (read with Good Samaritan Rules, 2020)",
+      "legislationId": "mva-1988",
+      "applicableLegislation": "Motor Vehicles Act, 1988 (as amended in 2019)",
+      "sectionNumber": "Section 134A",
+      "supersededProvision": "Codifies Supreme Court directions in SaveLIFE Foundation v. Union of India (2016)",
+      "classification": "Legal Right",
+      "possibleConsequences": "Hospitals or public officials who harass a Good Samaritan or violate the statutory Rules are liable to administrative and disciplinary action by state health and police authorities.",
+      "practicalExample": "An auto-rickshaw driver sees a motorcyclist injured on a highway and drives the victim to the nearest private hospital. Under Section 134A, the hospital must admit the victim immediately for emergency stabilization and cannot ask the auto-rickshaw driver to pay admission fees or force him to reveal his personal details.",
+      "glossary": [
+        { "term": "Good Samaritan", "definition": "A person who, in good faith and without expectation of payment or reward, renders emergency medical or non-medical care at the scene of an accident or transports the victim to a hospital." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/1798",
+      "effectiveDate": "2020-10-01",
+      "lastVerifiedDate": "2024-11-15",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 5,
+      "relatedRuleIds": ["MRB-MV-185", "MRB-BNS-106"]
+    },
+    {
+      "id": "MRB-MV-129",
+      "title": "Mandatory BIS-certified protective helmet for two-wheeler riders and pillion passengers",
+      "categoryGroupIds": ["transportation"],
+      "applicableCategories": ["Two-wheeler riders", "Delivery partners", "Passengers", "Vehicle owners"],
+      "applicablePersons": "Every person over 4 years of age driving or riding (including pillion riders) on a motorcycle or scooter in a public place",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["helmet", "ISI mark", "BIS", "pillion rider", "two-wheeler", "Section 129", "Section 194D", "licence suspension"],
+      "shortSummary": "Both the rider and any pillion passenger above 4 years of age must wear a properly fastened protective helmet conforming to Bureau of Indian Standards (BIS) specifications.",
+      "detailedExplanation": "Under Section 129 of the Motor Vehicles Act, 1988 (as amended in 2019), every person above four years of age driving or riding — or being carried on — a motorcycle of any class in a public place must wear protective headgear conforming to Bureau of Indian Standards (IS 4151) securely fastened with the chin strap. The statute provides a specific religious exemption for a person who is a Sikh while wearing a turban in a public place.",
+      "shouldDo": [
+        "Wear a genuine ISI/BIS-certified helmet with the strap securely fastened before starting your journey.",
+        "Ensure your pillion passenger (over 4 years old) also wears a certified helmet.",
+        "Replace helmets that have suffered an impact or have damaged straps."
+      ],
+      "shouldNotDo": [
+        "Ride with an unstrapped helmet, a non-standard plastic cap, or carry the helmet on your arm.",
+        "Allow a pillion passenger above 4 years of age to ride without a helmet."
+      ],
+      "rightsAndProtections": [
+        "Explicit statutory exemption under Section 129 for Sikh riders wearing a turban.",
+        "State governments may make limited rules for additional safety measures for children under 4 years of age under Section 129 proviso."
+      ],
+      "relevantProvision": "Section 129 & Section 194D — Wearing of protective headgear and penalty for contravention",
+      "legislationId": "mva-1988",
+      "applicableLegislation": "Motor Vehicles Act, 1988 (as amended in 2019)",
+      "sectionNumber": "Section 129 & Section 194D",
+      "supersededProvision": "Penalty enhanced by inserting Section 194D via Motor Vehicles (Amendment) Act, 2019",
+      "classification": "Legal Obligation",
+      "possibleConsequences": "Under Section 194D: fine of ₹1,000 AND disqualification from holding a driving licence for a period of 3 months (subject to applicable state compounding notifications).",
+      "practicalExample": "A food delivery partner rides a scooter wearing a helmet, while a colleague rides pillion without one. Traffic police stop them under Section 129 read with Section 194D, because the statutory mandate applies equally to both rider and pillion passenger above 4 years old.",
+      "glossary": [
+        { "term": "BIS Standard (IS 4151)", "definition": "The Bureau of Indian Standards safety specification indicated by the official ISI mark certifying impact absorption and strap strength." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/1798",
+      "effectiveDate": "2019-09-01",
+      "lastVerifiedDate": "2024-11-15",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 9,
+      "relatedRuleIds": ["MRB-MV-146", "MRB-MV-185", "MRB-GP-PRERIDE"]
+    },
+    {
+      "id": "MRB-MV-146",
+      "title": "Mandatory third-party motor insurance before using any vehicle on public roads",
+      "categoryGroupIds": ["transportation"],
+      "applicableCategories": ["Vehicle owners", "Drivers", "Two-wheeler riders", "Commercial vehicle drivers", "Auto-rickshaw drivers", "Taxi drivers", "Bus drivers", "Truck drivers"],
+      "applicablePersons": "All owners and drivers of motor vehicles used in a public place in India",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["motor insurance", "third party insurance", "Section 146", "Section 196", "DigiLocker", "uninsured vehicle", "vehicle owner"],
+      "shortSummary": "No person may drive or allow anyone else to drive a motor vehicle in a public place without a valid policy of insurance covering third-party risks.",
+      "detailedExplanation": "Section 146 of the Motor Vehicles Act, 1988 makes third-party liability insurance compulsory for every motor vehicle operated on Indian public roads. This insurance protects pedestrians, passengers, and other road users by ensuring compensation in the event of injury, death, or third-party property damage. Under Rule 139 of the Central Motor Vehicles Rules, 1989 (as amended in 2018), motorists may produce their insurance certificate, driving licence, RC, and PUC either in physical form or electronically via DigiLocker or the mParivahan app.",
+      "shouldDo": [
+        "Renew at least third-party motor insurance before the policy expiry date.",
+        "Store verified electronic copies of your insurance policy, RC, PUC, and driving licence in DigiLocker or mParivahan."
+      ],
+      "shouldNotDo": [
+        "Drive a newly purchased or lapsed-policy vehicle on public roads without active third-party coverage.",
+        "Lend your uninsured vehicle to a friend, relative, or employee — the vehicle owner is also liable under Section 196."
+      ],
+      "rightsAndProtections": [
+        "Police and transport officers must accept electronic vehicle documents presented through DigiLocker or mParivahan as legally valid equivalents to physical originals under Rule 139 of CMVR, 1989."
+      ],
+      "relevantProvision": "Section 146 & Section 196 — Necessity for insurance against third-party risk",
+      "legislationId": "mva-1988",
+      "applicableLegislation": "Motor Vehicles Act, 1988 (read with Central Motor Vehicles Rules, 1989)",
+      "sectionNumber": "Section 146 & Section 196",
+      "supersededProvision": "Penalties revised by Motor Vehicles (Amendment) Act, 2019",
+      "classification": "Legal Obligation",
+      "possibleConsequences": "Under Section 196: First offence punishable with imprisonment up to 3 months, or fine of ₹2,000, or both. Subsequent offence punishable with imprisonment up to 3 months, or fine of ₹4,000, or both. In an accident, an uninsured owner may also face direct personal financial liability before the Motor Accident Claims Tribunal.",
+      "practicalExample": "A car owner forgets to renew her annual motor policy and lends the car to her brother. Even though she is not driving, allowing an uninsured vehicle onto a public road violates Section 146, exposing both driver and owner to penalties under Section 196.",
+      "glossary": [
+        { "term": "Third-Party Risk", "definition": "Legal liability toward anyone outside the insurer-insured contract — such as pedestrians, other drivers, or property owners harmed in an accident." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/1798",
+      "effectiveDate": "2019-09-01",
+      "lastVerifiedDate": "2024-11-15",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 12,
+      "relatedRuleIds": ["MRB-MV-129", "MRB-BNS-106"]
+    },
+    {
+      "id": "MRB-MH-RENT-55",
+      "title": "Landlords in Maharashtra must execute and register tenancy or leave-and-licence agreements in writing",
+      "categoryGroupIds": ["public-social", "general-public"],
+      "applicableCategories": ["Landlords", "Tenants", "Residents", "Housing societies"],
+      "applicablePersons": "Landlords, licensors, tenants, and licensees letting premises within the State of Maharashtra",
+      "jurisdiction": "State of Maharashtra",
+      "jurisdictionType": "State (Maharashtra)",
+      "keywords": ["rent agreement", "leave and licence", "Maharashtra Rent Control Act", "Section 55", "registration", "landlord", "tenant", "notarized", "Pune", "Mumbai"],
+      "shortSummary": "In Maharashtra, every tenancy or leave-and-licence agreement must be in writing and registered under the Registration Act, 1908. The legal responsibility to register lies on the landlord.",
+      "detailedExplanation": "Section 55(1) of the Maharashtra Rent Control Act, 1999 mandates that any agreement for leave and licence or letting of any premises entered into after commencement of the Act must be in writing and registered under the Registration Act, 1908 — even if the tenure is 11 months. Merely printing an agreement on stamp paper and notarizing it does NOT satisfy Section 55. Under Section 55(2), the duty to get the agreement registered rests squarely on the landlord. If an agreement is not registered, the law presumes that the tenant's contentions about the terms and conditions of the tenancy prevail unless proved otherwise.",
+      "shouldDo": [
+        "Execute a written Leave and Licence or tenancy agreement and register it through the Maharashtra IGR e-Registration portal or Sub-Registrar office.",
+        "Clearly specify monthly rent/licence fee, security deposit refund terms, notice period, and maintenance responsibilities in the registered instrument.",
+        "Submit police verification details if mandated by local Police Commissionerate notifications (e.g., Mumbai or Pune Police portals)."
+      ],
+      "shouldNotDo": [
+        "Rely on oral agreements or merely notarized 11-month stamp-paper agreements in Maharashtra.",
+        "Assume this specific Section 55 rule applies identically in other Indian states — tenancy registration rules vary by state law."
+      ],
+      "rightsAndProtections": [
+        "Under Section 55(2), in the absence of a written registered agreement, the tenant's version of the terms and conditions prevails unless the landlord proves otherwise.",
+        "Registered leave-and-licence agreements provide landlords faster statutory eviction remedies before the Competent Authority under Section 24 of the Act upon expiry of licence."
+      ],
+      "relevantProvision": "Section 55 — Tenancy agreement to be compulsorily registered",
+      "legislationId": "mrca-1999",
+      "applicableLegislation": "Maharashtra Rent Control Act, 1999",
+      "sectionNumber": "Section 55",
+      "supersededProvision": "Replaces Bombay Rents, Hotel and Lodging House Rates Control Act, 1947 in Maharashtra",
+      "classification": "Legal Obligation",
+      "possibleConsequences": "Under Section 55(3), any landlord who contravenes the registration obligation is punishable with imprisonment up to 3 months, or fine not exceeding ₹5,000, or both — plus loss of evidentiary advantage in disputes.",
+      "practicalExample": "A flat owner in Mumbai lets out an apartment for 11 months using only a notarized agreement to save registration fees. Six months later, a dispute erupts over the security deposit and rent escalation. Under Section 55 of the Maharashtra Rent Control Act, the landlord faces statutory penalty exposure and the tenant's stated terms carry evidentiary presumption.",
+      "glossary": [
+        { "term": "Leave and Licence Agreement", "definition": "A legal contract granting permission (licence) to occupy premises for a fixed period without transferring permanent tenancy rights." },
+        { "term": "Notarization vs. Registration", "definition": "Notarization only attests signatures before a notary public; Registration records the instrument officially with the State Government under the Registration Act, 1908." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/16009",
+      "effectiveDate": "2000-03-31",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": true,
+      "priorityRank": 5,
+      "relatedRuleIds": ["MRB-GP-INVENTORY", "MRB-BSA-63"]
+    },
+    {
+      "id": "MRB-CPA-002",
+      "title": "Six statutory consumer rights and protection against unfair trade practices",
+      "categoryGroupIds": ["general-public", "professional-business"],
+      "applicableCategories": ["Consumers", "Citizens", "Residents", "Tourists", "Shopkeepers", "Business owners"],
+      "applicablePersons": "All consumers buying goods or availing services (offline or online) and sellers/service providers in India",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["consumer rights", "bill", "cash memo", "defective goods", "MRP", "refund", "e-Daakhil", "unfair trade practice", "Consumer Protection Act"],
+      "shortSummary": "Consumers have six statutory rights including safety, information, choice, and redressal. Refusing to issue a bill or refusing return of defective goods constitutes an unfair trade practice.",
+      "detailedExplanation": "Under Section 2(9) of the Consumer Protection Act, 2019, every consumer in India is guaranteed six core rights: (1) right to be protected against hazardous goods/services; (2) right to be informed of quality, quantity, potency, purity, standard, and price; (3) right to assured access to a variety of goods/services at competitive prices; (4) right to be heard; (5) right to seek redressal against unfair or restrictive trade practices; and (6) right to consumer awareness. Under Section 2(47), failing to issue a cash memo/bill, refusing to take back defective goods or withdraw deficient services and refund within the stipulated period (or 30 days), or disclosing consumer personal data without consent constitutes an 'unfair trade practice'.",
+      "shouldDo": [
+        "Always collect a proper GST invoice, cash memo, or digital receipt when purchasing goods or services.",
+        "Preserve warranty cards, product packaging, screenshots of online listings, and written communication if a dispute arises.",
+        "File complaints online through the official e-Daakhil / e-Jagriti portal or call the National Consumer Helpline (1915) for mediation."
+      ],
+      "shouldNotDo": [
+        "Shopkeepers and sellers must not refuse to issue a bill or put blanket 'No refund even for defective goods' disclaimers to override statutory rights.",
+        "Do not charge above the printed Maximum Retail Price (MRP) on packaged commodities (separately prohibited under the Legal Metrology (Packaged Commodities) Rules, 2011)."
+      ],
+      "rightsAndProtections": [
+        "Right to file a consumer complaint in the District Commission where YOU reside or work — not only where the seller is located (Section 34(2)).",
+        "Zero court fee for consumer claims up to ₹5 lakh before the District Commission (per Consumer Protection Rules, 2020).",
+        "District Commissions hear claims where consideration paid does not exceed ₹50 lakh (2021 revised pecuniary jurisdiction)."
+      ],
+      "relevantProvision": "Sections 2(9), 2(47), 34 & 35 — Consumer rights, unfair trade practices, and complaint filing",
+      "legislationId": "cpa-2019",
+      "applicableLegislation": "Consumer Protection Act, 2019",
+      "sectionNumber": "Sections 2(9), 2(47) & 35",
+      "supersededProvision": "Replaces the Consumer Protection Act, 1986",
+      "classification": "Legal Right",
+      "possibleConsequences": "Consumer Commissions may order replacement of goods, full refund with interest, compensation for mental agony/loss, discontinuation of unfair practices, and punitive costs. The Central Consumer Protection Authority (CCPA) may also impose penalties up to ₹10 lakh for misleading advertisements.",
+      "practicalExample": "A resident buys a new mixer-grinder that fails within five days. The shopkeeper points to a wall sign saying 'Goods once sold will not be taken back.' Under Section 2(47)(viii) of the Consumer Protection Act, 2019, refusing to take back defective goods and refund or replace them is an actionable unfair trade practice regardless of store signage.",
+      "glossary": [
+        { "term": "Unfair Trade Practice", "definition": "Any deceptive or unfair method used to promote sales, including false quality claims, refusing bills, or refusing to remedy defective goods." },
+        { "term": "Pecuniary Jurisdiction", "definition": "The monetary limit determining whether a complaint goes to the District (up to ₹50 lakh), State (₹50 lakh–₹2 crore), or National Commission (above ₹2 crore)." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/15256",
+      "effectiveDate": "2020-07-20",
+      "lastVerifiedDate": "2024-11-16",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 7,
+      "relatedRuleIds": ["MRB-BSA-63", "MRB-IT-66D"]
+    },
+    {
+      "id": "MRB-POSH-004",
+      "title": "Protection against workplace sexual harassment — including for domestic workers",
+      "categoryGroupIds": ["household-domestic", "professional-business"],
+      "applicableCategories": ["Domestic workers", "Maids", "Housekeepers", "Cooks", "Caretakers", "Employees", "Employers", "Office professionals", "Factory workers", "Business owners"],
+      "applicablePersons": "All women working in organized or unorganized workplaces, explicitly including domestic workers employed in private households, and all employers",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["POSH Act", "workplace harassment", "Internal Committee", "Local Committee", "domestic workers", "maids", "employer duty", "SHe-Box"],
+      "shortSummary": "Every employer with 10 or more employees must form an Internal Committee. Women in smaller workplaces or domestic workers in private homes have the right to file complaints before the District Local Committee.",
+      "detailedExplanation": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH Act) protects every woman at a workplace irrespective of age or employment status (permanent, temporary, contractual, intern, or domestic worker). Under Section 2(e) and Section 2(o)(vi), a 'dwelling place or house' is expressly recognized as a workplace for domestic workers. Employers with 10 or more employees must constitute an Internal Committee (IC) under Section 4. Where there are fewer than 10 employees, or if the complaint is against the employer directly, or involves a domestic worker, the woman may approach the District Officer's Local Committee (LC) under Section 6.",
+      "shouldDo": [
+        "Employers with 10+ staff must form a compliant Internal Committee (headed by a senior woman employee with an external member), display anti-harassment notices, and conduct awareness workshops.",
+        "Aggrieved women (including domestic workers) should file a written complaint within 3 months of the incident (extendable by another 3 months for sufficient cause) with the IC, District Local Committee, or via the Government SHe-Box portal."
+      ],
+      "shouldNotDo": [
+        "Employers must not fail to constitute an IC where 10 or more workers are employed, nor retaliate against a complainant.",
+        "No person may publish or reveal the identity, address, or inquiry details of the complainant, respondent, or witnesses (prohibited under Section 16)."
+      ],
+      "rightsAndProtections": [
+        "Express statutory coverage of domestic workers (maids, cooks, housekeepers, caretakers) before the District Local Committee.",
+        "Right to interim relief during inquiry (such as transfer or up to 3 months paid leave) and strict confidentiality of proceedings.",
+        "Inquiries must be completed within 90 days under Section 11(4)."
+      ],
+      "relevantProvision": "Sections 2(e), 4, 6 & 26 — Coverage of domestic workers, Internal Committee, Local Committee, and employer penalties",
+      "legislationId": "posh-2013",
+      "applicableLegislation": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+      "sectionNumber": "Sections 2(e), 4, 6 & 26",
+      "supersededProvision": "Codifies and expands the Supreme Court Vishaka Guidelines (1997)",
+      "classification": "Legal Obligation",
+      "possibleConsequences": "Under Section 26, an employer failing to constitute an Internal Committee or comply with recommendations faces a fine up to ₹50,000; repeat conviction attracts double penalty and potential cancellation of business licence or registration. Criminal provisions under BNS 2023 (such as Section 75) may also apply concurrently.",
+      "practicalExample": "A cook employed in a private apartment faces repeated unwelcome advances from a household resident. Because a private house is a 'workplace' for domestic workers under Section 2(o)(vi) of the POSH Act, she can file a formal complaint with the District Officer's Local Committee (LC) as well as report criminal harassment to police.",
+      "glossary": [
+        { "term": "Local Committee (LC)", "definition": "A statutory committee constituted by the District Collector/Magistrate in every district to receive workplace harassment complaints from domestic workers and small establishments (<10 staff)." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/2104",
+      "effectiveDate": "2013-12-09",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 8,
+      "relatedRuleIds": ["MRB-MH-DOM-11", "MRB-BNSS-173"]
+    },
+    {
+      "id": "MRB-MH-DOM-11",
+      "title": "Welfare board registration and social security benefits for domestic workers in Maharashtra",
+      "categoryGroupIds": ["household-domestic"],
+      "applicableCategories": ["Domestic workers", "Maids", "Housekeepers", "Cooks", "Caretakers", "Employers"],
+      "applicablePersons": "Domestic workers aged 18 to 60 employed for wages in households within the State of Maharashtra",
+      "jurisdiction": "State of Maharashtra",
+      "jurisdictionType": "State (Maharashtra)",
+      "keywords": ["domestic worker", "Maharashtra", "welfare board", "registration", "maternity benefit", "medical assistance", "maid", "housekeeper"],
+      "shortSummary": "Domestic workers aged 18 to 60 in Maharashtra have the statutory right to register as beneficiaries with the District Domestic Labour Welfare Board to access notified welfare schemes.",
+      "detailedExplanation": "Under Section 11 of the Maharashtra Domestic Workers Welfare Board Act, 2008 (Maharashtra Act No. 1 of 2009), any domestic worker who has completed 18 years of age and has not completed 60 years of age and is engaged in household work for wages in Maharashtra may apply for registration as a beneficiary with the District Domestic Labour Welfare Board. Registered beneficiaries become eligible for schemes notified by the Board under Section 10, which may include immediate accident assistance, maternity benefits, medical reimbursement, educational assistance for children, and funeral assistance, subject to active state budget notifications.",
+      "shouldDo": [
+        "Domestic workers in Maharashtra should apply for registration with the District Domestic Labour Welfare Board (through the Labour Commissioner's office or official state labour portal) with identity, age, and work-verification documents.",
+        "Household employers can support their domestic workers by providing truthful employment confirmation letters needed for welfare registration."
+      ],
+      "shouldNotDo": [
+        "Do not assume this specific state Act operates outside Maharashtra; workers in other states should check their respective State Labour Department and the central e-Shram portal."
+      ],
+      "rightsAndProtections": [
+        "Statutory recognition of domestic workers (full-time or part-time) working in one or more households.",
+        "Issuance of a registered beneficiary identity card enabling access to notified Maharashtra welfare schemes."
+      ],
+      "relevantProvision": "Section 10 & Section 11 — Welfare functions and registration of domestic workers as beneficiaries",
+      "legislationId": "mdwwba-2008",
+      "applicableLegislation": "Maharashtra Domestic Workers Welfare Board Act, 2008",
+      "sectionNumber": "Sections 10 & 11",
+      "supersededProvision": "State-specific social welfare enactment for Maharashtra",
+      "classification": "Legal Right",
+      "possibleConsequences": "Non-registration is not a criminal offence for the worker, but unregistered workers cannot claim statutory Board welfare disbursements. Fraudulent misrepresentation to obtain benefits may lead to cancellation of registration.",
+      "practicalExample": "A 34-year-old housemaid working across three flats in Thane registers with the District Domestic Labour Welfare Board under Section 11 with confirmation from her employers, obtaining a beneficiary card to apply for children's educational assistance and notified healthcare schemes.",
+      "glossary": [
+        { "term": "Beneficiary Registration", "definition": "Official enrolment with a statutory labour welfare board that records a worker's identity and qualifies them for government-administered social security schemes." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/16220",
+      "effectiveDate": "2009-01-14",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 14,
+      "relatedRuleIds": ["MRB-POSH-004"]
+    },
+    {
+      "id": "MRB-RTE-017",
+      "title": "Absolute prohibition of physical punishment and mental harassment of children in schools",
+      "categoryGroupIds": ["education", "public-social"],
+      "applicableCategories": ["School students", "Teachers", "School management", "Educational institutions", "Parents and guardians", "Children"],
+      "applicablePersons": "All elementary schools, teachers, principals, school staff, and students across India",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["corporal punishment", "beating students", "school harassment", "RTE Section 17", "teachers", "school management", "child rights"],
+      "shortSummary": "No child in a school shall be subjected to physical punishment or mental harassment. Contravention attracts mandatory disciplinary action under service rules, alongside criminal liability if injury occurs.",
+      "detailedExplanation": "Section 17(1) of the Right of Children to Free and Compulsory Education (RTE) Act, 2009 explicitly prohibits physical punishment (corporal punishment such as hitting, slapping, ear-pulling, forced kneeling) and mental harassment (humiliation, shaming, discriminatory remarks) of any child in school. Under Section 17(2), whoever contravenes this prohibition is liable to disciplinary action under the service rules applicable to them. In addition, Section 75 of the Juvenile Justice (Care and Protection of Children) Act, 2015 criminalizes cruelty to a child by any person having actual charge or control over the child.",
+      "shouldDo": [
+        "Teachers and school staff must use positive, non-violent disciplinary and counselling methods.",
+        "Parents and students can report corporal punishment to the School Management Committee (SMC), District Education Officer, or the National/State Commission for Protection of Child Rights (NCPCR/SCPCR)."
+      ],
+      "shouldNotDo": [
+        "Inflict physical blows, painful postures, detention without food/water, or public humiliation on students.",
+        "Ignore or conceal complaints of classroom physical abuse by staff."
+      ],
+      "rightsAndProtections": [
+        "Every elementary school child has a statutory right to a safe, violence-free learning environment under RTE Section 17.",
+        "Complaints of child abuse can also be escalated to Childline (1098)."
+      ],
+      "relevantProvision": "Section 17 — Prohibition of physical punishment and mental harassment to child",
+      "legislationId": "rte-2009",
+      "applicableLegislation": "Right of Children to Free and Compulsory Education Act, 2009",
+      "sectionNumber": "Section 17",
+      "supersededProvision": "Operates alongside Section 75 of the Juvenile Justice Act, 2015",
+      "classification": "Legal Prohibition",
+      "possibleConsequences": "Disciplinary proceedings (suspension, increment stoppage, or termination) under applicable service rules (RTE Section 17(2)). Where assault or cruelty occurs, criminal prosecution under Section 75 of the Juvenile Justice Act, 2015 (imprisonment up to 3 years and/or ₹1 lakh fine; enhanced if committed by institutional staff) and BNS 2023 voluntarily causing hurt provisions.",
+      "practicalExample": "A school teacher strikes an 11-year-old student with a wooden ruler for incomplete homework, causing bruising. Beyond disciplinary proceedings mandated under RTE Section 17(2), parents may file a complaint with the Child Welfare Committee and police under the Juvenile Justice Act.",
+      "glossary": [
+        { "term": "Corporal Punishment", "definition": "Any intentional infliction of physical pain or discomfort upon a child as a form of discipline or penalty." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/2086",
+      "effectiveDate": "2010-04-01",
+      "lastVerifiedDate": "2024-11-16",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 10,
+      "relatedRuleIds": ["MRB-RTE-013", "MRB-POCSO-019"]
+    },
+    {
+      "id": "MRB-RTE-013",
+      "title": "Prohibition on charging capitation fees or conducting admission screening tests",
+      "categoryGroupIds": ["education"],
+      "applicableCategories": ["School management", "Educational institutions", "Parents and guardians", "School students"],
+      "applicablePersons": "Elementary schools, school management committees, and parents seeking admission for children",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["capitation fee", "school donation", "admission interview", "screening procedure", "RTE Section 13", "parents", "school admission"],
+      "shortSummary": "Schools are legally prohibited from collecting capitation fees (unauthorized donations) or subjecting children or their parents to admission screening tests or interviews.",
+      "detailedExplanation": "Under Section 13(1) of the Right of Children to Free and Compulsory Education (RTE) Act, 2009, no school or person shall, while admitting a child to elementary education, collect any capitation fee (any kind of donation or contribution other than the fee notified by the school) or subject the child or their parents or guardians to any screening procedure (such as written tests or interviews to select children over others, rather than a transparent random method where applications exceed seats).",
+      "shouldDo": [
+        "Schools must publish transparent fee structures and follow non-discriminatory, random selection methods if applications exceed available seats.",
+        "Parents should request official receipts for every rupee paid during school admission and report unlawful donation demands to the District Education Officer."
+      ],
+      "shouldNotDo": [
+        "Demand cash donations, 'building funds' tied to admission, or conduct parent interviews to filter elementary school applicants."
+      ],
+      "rightsAndProtections": [
+        "Parents and children are protected from arbitrary rejection based on parent education, income, or toddler admission tests.",
+        "Children from disadvantaged groups and weaker sections also hold statutory admission entitlements under Section 12(1)(c) of the RTE Act, subject to state rules."
+      ],
+      "relevantProvision": "Section 13 — No capitation fee and screening procedure for admission",
+      "legislationId": "rte-2009",
+      "applicableLegislation": "Right of Children to Free and Compulsory Education Act, 2009",
+      "sectionNumber": "Section 13",
+      "supersededProvision": "Statutory prohibition enacted under RTE Act, 2009",
+      "classification": "Legal Prohibition",
+      "possibleConsequences": "Under Section 13(2): Receiving a capitation fee attracts a fine up to ten times the capitation fee charged. Subjecting a child or parent to a screening procedure attracts a fine up to ₹25,000 for the first contravention and up to ₹50,000 for each subsequent contravention.",
+      "practicalExample": "A private elementary school asks parents to sit for an English-proficiency interview and pay an unreceipted ₹50,000 'development donation' to confirm Class 1 admission. Both actions directly contravene Section 13 of the RTE Act.",
+      "glossary": [
+        { "term": "Capitation Fee", "definition": "Any kind of donation, contribution, or payment demanded in connection with admission, other than the officially notified tuition/school fee." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/2086",
+      "effectiveDate": "2010-04-01",
+      "lastVerifiedDate": "2024-11-16",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 15,
+      "relatedRuleIds": ["MRB-RTE-017", "MRB-POCSO-019"]
+    },
+    {
+      "id": "MRB-POCSO-019",
+      "title": "Mandatory duty to report sexual offences against children",
+      "categoryGroupIds": ["education", "public-social", "general-public"],
+      "applicableCategories": ["Teachers", "Professors", "School management", "Educational institutions", "Parents and guardians", "Citizens", "Neighbours", "Community members", "Children"],
+      "applicablePersons": "Any person — especially teachers, principals, institutional heads, doctors, and citizens — who has knowledge or apprehension of a sexual offence against a child below 18 years",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["POCSO", "mandatory reporting", "Section 19", "Section 21", "child protection", "school principal", "teacher duty", "1098"],
+      "shortSummary": "Any person who has knowledge or reasonable apprehension that a sexual offence against a child (under 18) has been or is likely to be committed is legally obligated to report it to police.",
+      "detailedExplanation": "Under Section 19(1) of the Protection of Children from Sexual Offences (POCSO) Act, 2012, any person who has apprehension that an offence under the Act is likely to be committed, or has knowledge that such an offence has been committed, MUST report the matter to the Special Juvenile Police Unit (SJPU) or the local police. No internal institutional committee or school principal may 'handle the matter quietly' in-house instead of reporting to police. Good-faith reporters are explicitly protected from civil or criminal liability under Section 19(7).",
+      "shouldDo": [
+        "Report any disclosure or knowledge of child sexual abuse immediately to the local police, Special Juvenile Police Unit, or Childline (1098).",
+        "Protect the child's identity, dignity, and emotional safety; never disclose the child's name or identifying details to media or unauthorized persons."
+      ],
+      "shouldNotDo": [
+        "Conceal an allegation to protect an institution's reputation or attempt informal private settlements.",
+        "Interrogate or repeatedly question the child before trained police or child welfare authorities record the statement."
+      ],
+      "rightsAndProtections": [
+        "Section 19(7) grants full legal immunity from civil or criminal liability to any person who reports an offence in good faith.",
+        "Children themselves cannot be penalized under Section 21 for failing to report an offence."
+      ],
+      "relevantProvision": "Section 19 & Section 21 — Reporting of offences and punishment for failure to report",
+      "legislationId": "pocso-2012",
+      "applicableLegislation": "Protection of Children from Sexual Offences (POCSO) Act, 2012",
+      "sectionNumber": "Sections 19 & 21",
+      "supersededProvision": "Special Central Statute for protection of persons under 18 years",
+      "classification": "Legal Obligation",
+      "possibleConsequences": "Under Section 21(1), failure to report an offence under Section 19(1) is punishable with imprisonment up to 6 months, or fine, or both. Under Section 21(2), any person in charge of a company or institution (such as a school principal or trustee) who fails to report an offence committed by a subordinate faces imprisonment up to 1 year and fine.",
+      "practicalExample": "A student confides to a teacher that a school bus attendant behaved inappropriately. The teacher informs the principal, who merely dismisses the attendant quietly without informing police. Under Section 21(2) of the POCSO Act, failing to report the offence to police is itself a punishable criminal offence.",
+      "glossary": [
+        { "term": "Special Juvenile Police Unit (SJPU)", "definition": "A dedicated police unit trained specifically to handle child-related matters with sensitivity under the Juvenile Justice and POCSO Acts." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/2079",
+      "effectiveDate": "2012-11-14",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 11,
+      "relatedRuleIds": ["MRB-RTE-017", "MRB-BNSS-173"]
+    },
+    {
+      "id": "MRB-MWPSC-004",
+      "title": "Right of senior citizens and parents to claim maintenance and protect conditional property transfers",
+      "categoryGroupIds": ["public-social"],
+      "applicableCategories": ["Senior citizens", "Parents", "Children", "Community members"],
+      "applicablePersons": "Parents (of any age) and senior citizens (aged 60 years and above) who are unable to maintain themselves, and their adult children or property-holding relatives",
+      "jurisdiction": "Whole of India (administered under State Rules)",
+      "jurisdictionType": "Central",
+      "keywords": ["senior citizens", "parents maintenance", "Section 4", "Section 23", "property transfer void", "elder care", "Maintenance Tribunal"],
+      "shortSummary": "Senior citizens (60+) and parents unable to maintain themselves can claim monthly maintenance before a Maintenance Tribunal and seek cancellation of property transfers made on condition of care.",
+      "detailedExplanation": "Under Sections 4 and 5 of the Maintenance and Welfare of Parents and Senior Citizens Act, 2007, a senior citizen (60 years or older) or parent who is unable to maintain themselves from their own earnings or property has a statutory right to claim maintenance from adult children (or, for childless senior citizens, from relatives who possess or would inherit their property). Maintenance includes food, clothing, residence, and medical attendance. Furthermore, under Section 23, if a senior citizen transferred property (by gift or otherwise) after commencement of the Act subject to the condition that the transferee would provide basic amenities and physical needs, and the transferee refuses or fails to do so, the Maintenance Tribunal may declare the transfer void.",
+      "shouldDo": [
+        "If drafting a gift deed or family property transfer in favour of children or relatives, explicitly record the condition of providing basic amenities and physical care if intended.",
+        "File maintenance applications before the Sub-Divisional Officer's Maintenance Tribunal (no advocate is required under Section 17, keeping proceedings affordable and swift)."
+      ],
+      "shouldNotDo": [
+        "Adult children must not abandon elderly parents; abandonment of a senior citizen by a person responsible for their care is a punishable criminal offence under Section 24."
+      ],
+      "rightsAndProtections": [
+        "Tribunals are required to decide maintenance applications within 90 days of service of notice (extendable once by 30 days in exceptional circumstances).",
+        "Maximum statutory monthly maintenance allowance under Section 9(2) may be prescribed by the State Government up to ₹10,000 per month (parents may separately also pursue maintenance under BNSS Section 144 without that ceiling)."
+      ],
+      "relevantProvision": "Sections 4, 5, 23 & 24 — Maintenance of parents/senior citizens, voidable property transfers, and penalty for abandonment",
+      "legislationId": "mwpsc-2007",
+      "applicableLegislation": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+      "sectionNumber": "Sections 4, 5, 23 & 24",
+      "supersededProvision": "Operates alongside Section 144 of BNSS, 2023 (formerly CrPC Section 125)",
+      "classification": "Legal Right",
+      "possibleConsequences": "Under Section 24, intentionally exposing or abandoning a senior citizen in any place attracts imprisonment up to 3 months, or fine up to ₹5,000, or both. Failure to pay Tribunal-ordered maintenance can result in warrant for recovery and imprisonment up to 1 month per unpaid month.",
+      "practicalExample": "A 72-year-old retired widower transfers his house to his son via a gift deed containing a condition that the son will provide shelter and medical care. After registration, the son refuses to support him. Under Section 23, the father can apply to the Maintenance Tribunal to declare the gift deed void and reclaim ownership.",
+      "glossary": [
+        { "term": "Maintenance Tribunal", "definition": "A fast-track quasi-judicial forum presided over by an officer not below the rank of Sub-Divisional Officer (SDO) to resolve elder maintenance disputes without lengthy civil trials." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/2033",
+      "effectiveDate": "2008-02-22",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 9,
+      "relatedRuleIds": ["MRB-BSA-63"]
+    },
+    {
+      "id": "MRB-MH-SHOP-12",
+      "title": "Working hours, paid weekly holiday, and double-rate overtime in Maharashtra shops and commercial establishments",
+      "categoryGroupIds": ["professional-business"],
+      "applicableCategories": ["Employees", "Employers", "Shopkeepers", "Business owners", "Office professionals", "Security guards"],
+      "applicablePersons": "Workers and employers in shops and commercial establishments employing 10 or more workers within the State of Maharashtra",
+      "jurisdiction": "State of Maharashtra",
+      "jurisdictionType": "State (Maharashtra)",
+      "keywords": ["working hours", "overtime", "weekly off", "Maharashtra Shops and Establishments Act", "Section 12", "Section 14", "shopkeepers", "double wages"],
+      "shortSummary": "In Maharashtra establishments covered by the Act (10+ workers), daily work cannot exceed 9 hours (48 hours/week), workers get at least one paid weekly holiday, and overtime must be paid at twice the ordinary wage rate.",
+      "detailedExplanation": "Under the Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017 (which applies in full to establishments with 10 or more workers; smaller establishments file simple intimation under Section 7), Section 12 stipulates that no adult worker shall be required or allowed to work more than 9 hours in any day and 48 hours in any week, with a rest interval of at least half an hour after 5 continuous hours of work. Under Section 14, every worker is entitled to at least one paid weekly holiday, and under Section 15, any work beyond 9 hours a day or 48 hours a week must be paid at twice the ordinary rate of wages (subject to quarterly overtime limits).",
+      "shouldDo": [
+        "Employers in Maharashtra with 10+ workers must register online under Section 6, maintain attendance/wage registers, grant a paid weekly off, and pay 2x overtime wages.",
+        "Establishments with fewer than 10 workers in Maharashtra must still submit online intimation under Section 7."
+      ],
+      "shouldNotDo": [
+        "Require covered workers to work continuously for more than 5 hours without a rest break or deny paid weekly holidays.",
+        "Apply Maharashtra-specific thresholds to shops located in other states — every Indian state enacts its own Shops and Establishments Act."
+      ],
+      "rightsAndProtections": [
+        "At least one paid day off every week with no deduction from monthly wages.",
+        "Double ordinary wage rate for permitted overtime hours (capped at 125 hours per quarter under Section 15).",
+        "Entitlement to earned leave, casual leave, and festival holidays under Section 18."
+      ],
+      "relevantProvision": "Sections 12, 14 & 15 — Daily/weekly working hours, weekly holiday, and overtime wages",
+      "legislationId": "msea-2017",
+      "applicableLegislation": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "sectionNumber": "Sections 12, 14 & 15",
+      "supersededProvision": "Replaces the Maharashtra Shops and Establishments Act, 1948",
+      "classification": "Legal Obligation",
+      "possibleConsequences": "Under Section 29, contravention of the Act or Rules is punishable with a fine extending up to ₹1,00,000, and for continuing contravention, an additional fine up to ₹2,000 per day.",
+      "practicalExample": "A retail showroom in Nagpur with 18 employees schedules staff for 11-hour shifts six days a week during the festive season without paying overtime. Under Sections 12 and 15 of the Maharashtra Shops and Establishments Act, 2017, the extra 2 hours per day must be compensated at double the ordinary hourly wage.",
+      "glossary": [
+        { "term": "Commercial Establishment", "definition": "Any business, trade, profession, office, consultancy, or service establishment (excluding factories governed by the Factories Act) operating within the state." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/16248",
+      "effectiveDate": "2017-12-19",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 13,
+      "relatedRuleIds": ["MRB-POSH-004"]
+    },
+    {
+      "id": "MRB-IT-66D",
+      "title": "Prohibition of digital impersonation, OTP scams, and online identity theft",
+      "categoryGroupIds": ["general-public", "professional-business"],
+      "applicableCategories": ["Citizens", "Consumers", "Office professionals", "Freelancers", "Business owners", "College students"],
+      "applicablePersons": "All internet, phone, UPI, and computer users across India (and offshore offenders targeting systems in India under Section 75)",
+      "jurisdiction": "Whole of India (including extra-territorial offences under Section 75)",
+      "jurisdictionType": "Central",
+      "keywords": ["cyber fraud", "OTP scam", "phishing", "identity theft", "IT Act 66C", "IT Act 66D", "1930", "impersonation", "digital arrest scam"],
+      "shortSummary": "Fraudulently using another person's password or digital credentials (Sec. 66C) or cheating by impersonation via phone, message, or computer resource (Sec. 66D) is a punishable cyber offence.",
+      "detailedExplanation": "Under Section 66C of the Information Technology Act, 2000, fraudulently or dishonestly making use of the electronic signature, password, or any other unique identification feature of another person is a criminal offence. Under Section 66D, cheating by personation using any communication device or computer resource — including fake KYC calls, phishing links, UPI collect scams, fake job portals, or 'digital arrest' impersonation calls — carries severe criminal penalties alongside cheating offences under Section 318 of the Bharatiya Nyaya Sanhita (BNS), 2023.",
+      "shouldDo": [
+        "Report financial cyber fraud immediately by calling the National Cyber Crime Helpline 1930 or filing a report on cybercrime.gov.in — early reporting helps freeze fraudulent fund transfers.",
+        "Notify your bank immediately to block compromised cards or UPI handles and preserve call logs, transaction UTR numbers, and message screenshots."
+      ],
+      "shouldNotDo": [
+        "Share OTPs, UPI PINs, screen-sharing access, or Aadhaar/PAN images with unverified callers claiming to be police, customs, or bank officials.",
+        "Use another person's digital login credentials or impersonate an official or brand online."
+      ],
+      "rightsAndProtections": [
+        "Victims can report cybercrime online from home at cybercrime.gov.in or via Zero FIR at any police station under BNSS Section 173.",
+        "RBI's limited customer liability circular protects bank customers in unauthorized electronic transactions when reported promptly without customer negligence."
+      ],
+      "relevantProvision": "Sections 66C & 66D — Punishment for identity theft and cheating by personation using computer resource",
+      "legislationId": "ita-2000",
+      "applicableLegislation": "Information Technology Act, 2000 (read with BNS, 2023 Section 318)",
+      "sectionNumber": "Sections 66C & 66D",
+      "supersededProvision": "Inserted by Information Technology (Amendment) Act, 2008",
+      "classification": "Legal Prohibition",
+      "possibleConsequences": "Imprisonment of either description for a term up to 3 years AND fine extending up to ₹1,00,000 under Section 66C and Section 66D, in addition to applicable BNS cheating and organized cyber-fraud charges.",
+      "practicalExample": "A fraudster poses as an electricity board officer on WhatsApp and tricks a senior citizen into installing a remote screen-sharing app to 'avoid disconnection,' stealing ₹45,000 via UPI. The act constitutes cheating by personation under IT Act Section 66D and cheating under BNS Section 318.",
+      "glossary": [
+        { "term": "Cheating by Personation", "definition": "Deceiving someone by pretending to be another individual, official, or organization to gain money, data, or advantage." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/1999",
+      "effectiveDate": "2009-10-27",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 6,
+      "relatedRuleIds": ["MRB-BSA-63", "MRB-BNSS-173", "MRB-CPA-002"]
+    },
+    {
+      "id": "MRB-BSA-63",
+      "title": "Preserving digital records (WhatsApp, UPI logs, emails, CCTV) as admissible court evidence",
+      "categoryGroupIds": ["general-public", "professional-business", "public-social"],
+      "applicableCategories": ["Citizens", "Consumers", "Employees", "Business owners", "Freelancers", "Landlords", "Tenants", "Housing societies"],
+      "applicablePersons": "Any person relying on electronic or digital communications in civil or criminal legal proceedings in India",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["digital evidence", "WhatsApp screenshot", "CCTV", "BSA Section 63", "Section 65B", "certificate", "email proof", "hash value"],
+      "shortSummary": "Electronic outputs (messages, emails, CCTV clips, digital invoices) are admissible in Indian courts under Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 when accompanied by a statutory certificate.",
+      "detailedExplanation": "Under Section 63 of the Bharatiya Sakshya Adhiniyam (BSA), 2023 (which replaced Section 65B of the Indian Evidence Act, 1872), information contained in an electronic record that is printed on paper or stored/copied in optical or magnetic media is admissible as documentary evidence without producing the original server, provided the conditions of Section 63(2) are met and a mandatory certificate under Section 63(4) (in the Schedule format, Part A by the person in charge of the device and Part B by an expert where applicable, including hash value where generated) is submitted.",
+      "shouldDo": [
+        "Keep the original device (phone, laptop, DVR) intact and avoid editing, cropping, or deleting original message threads or metadata if a legal dispute is anticipated.",
+        "Export full chat transcripts, full email headers, and official bank PDF statements rather than relying solely on cropped screenshots.",
+        "Work with your advocate to attach the prescribed BSA Section 63(4) certificate when filing digital records in court."
+      ],
+      "shouldNotDo": [
+        "Alter timestamps, forward-strip files, or discard the original source device before proper forensic or certified extraction.",
+        "Assume an uncertified screenshot printed from a phone will automatically be accepted as proof in trial."
+      ],
+      "rightsAndProtections": [
+        "Electronic and digital records now have explicit statutory recognition as primary documentary evidence under Sections 57 and 61–63 of the BSA, 2023."
+      ],
+      "relevantProvision": "Section 63 — Admissibility of electronic records",
+      "legislationId": "bsa-2023",
+      "applicableLegislation": "Bharatiya Sakshya Adhiniyam (BSA), 2023",
+      "sectionNumber": "Section 63",
+      "supersededProvision": "Replaces Section 65B of the Indian Evidence Act, 1872",
+      "classification": "Legal Obligation",
+      "possibleConsequences": "Failure to accompany secondary electronic outputs with a compliant Section 63(4) certificate can render crucial digital proof legally inadmissible during court proceedings.",
+      "practicalExample": "A freelance designer seeks to recover unpaid invoices from a client who confirmed delivery over email and WhatsApp. By keeping the original device intact and filing the printed emails and WhatsApp exports together with a Section 63(4) certificate, the digital records become legally admissible evidence.",
+      "glossary": [
+        { "term": "Section 63(4) Certificate", "definition": "A formal statutory declaration prescribed in the Schedule to the BSA, 2023 confirming how an electronic record was produced, the device used, and that the device was operating properly." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/20063",
+      "effectiveDate": "2024-07-01",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 11,
+      "relatedRuleIds": ["MRB-IT-66D", "MRB-CPA-002", "MRB-MH-RENT-55"]
+    },
+    {
+      "id": "MRB-BNS-034",
+      "title": "Right of private defence of body and property (subject to strict proportionality)",
+      "categoryGroupIds": ["general-public", "public-social"],
+      "applicableCategories": ["Citizens", "Residents", "Tourists", "Foreign visitors", "Pedestrians", "Security guards", "Shopkeepers"],
+      "applicablePersons": "Every person in India facing an imminent, unlawful threat to body or property when public authority protection is not immediately available",
+      "jurisdiction": "Whole of India",
+      "jurisdictionType": "Central",
+      "keywords": ["self defence", "private defence", "BNS 34", "BNS 37", "proportional force", "security guards", "personal safety"],
+      "shortSummary": "Nothing is an offence if done lawfully in the exercise of the right of private defence — provided the force used is strictly necessary, proportionate, and ceases once the danger ends.",
+      "detailedExplanation": "Sections 34 to 44 of the Bharatiya Nyaya Sanhita (BNS), 2023 grant every person the right to defend their own body, the body of any other person, and movable or immovable property against specified offences. However, Section 37 imposes vital legal limits: there is NO right of private defence when there is time to seek recourse to public authorities, and the right in NO case extends to inflicting more harm than is necessary for the purpose of defence. It is a protective shield, never a licence for retaliation or vigilante punishment.",
+      "shouldDo": [
+        "Seek help from police (112) or public authorities whenever there is time and safe opportunity to do so.",
+        "Use only the minimum reasonable force necessary to repel an active, immediate unlawful attack, and stop immediately once the threat subsides."
+      ],
+      "shouldNotDo": [
+        "Chase or beat an unarmed retreating intruder after the immediate threat has passed — that becomes retaliation and a criminal offence.",
+        "Exercise private defence against a lawful act of a public servant acting in good faith under colour of office unless there is reasonable apprehension of death or grievous hurt (Section 37(1))."
+      ],
+      "rightsAndProtections": [
+        "Under Section 34, lawful acts committed in genuine private defence are completely exempted from criminal liability.",
+        "Section 35 allows defending not only yourself, but also another person facing unlawful aggression."
+      ],
+      "relevantProvision": "Sections 34, 35 & 37 — Things done in private defence and statutory limits on force",
+      "legislationId": "bns-2023",
+      "applicableLegislation": "Bharatiya Nyaya Sanhita (BNS), 2023",
+      "sectionNumber": "Sections 34–37",
+      "supersededProvision": "Replaces Sections 96–99 of the Indian Penal Code, 1860 (IPC)",
+      "classification": "Legal Right",
+      "possibleConsequences": "Exceeding the legally permissible limit of private defence (such as inflicting fatal or grievous harm when unnecessary or retaliating after danger ends) results in criminal prosecution for hurt, culpable homicide, or murder under the BNS.",
+      "practicalExample": "A shopkeeper is attacked by a person wielding an iron rod during an attempted robbery. Pushing the attacker back and disarming him to escape safely falls within private defence under BNS Sections 34–37; however, continuing to assault the person after he is disarmed and subdued exceeds the legal right.",
+      "glossary": [
+        { "term": "Proportionality", "definition": "The legal principle that defensive force must not exceed what is strictly necessary to neutralize an immediate threat." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "effectiveDate": "2024-07-01",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 12,
+      "relatedRuleIds": ["MRB-BNSS-173", "MRB-BNSS-47"]
+    },
+    {
+      "id": "MRB-GP-INVENTORY",
+      "title": "Maintain a dated move-in property inventory and digital rent receipt log",
+      "categoryGroupIds": ["public-social", "general-public"],
+      "applicableCategories": ["Tenants", "Landlords", "Residents", "Housing societies"],
+      "applicablePersons": "Tenants and landlords entering residential or commercial rental arrangements (Recommended Good Practice — not a standalone statutory requirement)",
+      "jurisdiction": "Whole of India (Good Practice Recommendation)",
+      "jurisdictionType": "Advisory (Good Practice)",
+      "keywords": ["security deposit", "move-in checklist", "inventory", "rent receipt", "good practice", "tenant tips", "landlord tips"],
+      "shortSummary": "Although not mandated as a standalone statute, documenting the flat's condition with dated photos and paying rent via traceable bank/UPI transfers prevents most security-deposit disputes.",
+      "detailedExplanation": "IMPORTANT DISTINCTION: Maintaining a photo-documented move-in inventory is a Good Practice rather than a legal obligation imposed by Parliament. However, in everyday Indian tenancy disputes — particularly over security deposit deductions for alleged wear-and-tear — clear written and photographic records signed by both landlord and tenant at handover dramatically reduce friction and serve as reliable supporting evidence if civil proceedings ever arise under contract law and BSA 2023.",
+      "shouldDo": [
+        "Walk through the premises together on move-in day, noting existing paint scuffs, appliance serial numbers, meter readings, and keys handed over.",
+        "Email the dated inventory list and photographs to the other party so both sides hold an identical timestamped record.",
+        "Pay rent and security deposits through UPI, NEFT, or cheque with clear narration rather than unreceipted cash."
+      ],
+      "shouldNotDo": [
+        "Do not confuse this practical safeguard with statutory registration — in states like Maharashtra, registering the Leave and Licence agreement itself IS a mandatory legal obligation (see MRB-MH-RENT-55)."
+      ],
+      "rightsAndProtections": [
+        "While voluntary, written move-in records support fair resolution under the Indian Contract Act, 1872 and evidentiary rules under BSA 2023 Section 63."
+      ],
+      "relevantProvision": "Recommended Civic & Contractual Good Practice (supported by evidentiary principles in BSA, 2023)",
+      "legislationId": "bsa-2023",
+      "applicableLegislation": "Not a statutory mandate — General Contract & Evidentiary Good Practice",
+      "sectionNumber": "Advisory (Non-Statutory)",
+      "supersededProvision": "Not applicable",
+      "classification": "Good Practice",
+      "possibleConsequences": "No statutory penalty applies for skipping a move-in checklist, but omitting documentation frequently leads to avoidable disputes over security deposit refunds at vacating time.",
+      "practicalExample": "Before moving into a rented flat in Pune, a tenant photographs a pre-existing cracked bathroom tile and records the electricity meter reading, emailing both to the landlord on day one. Eleven months later, both parties settle the full security deposit smoothly without disagreement.",
+      "glossary": [
+        { "term": "Good Practice vs. Legal Obligation", "definition": "MY RULE BOOK separates practical recommendations (Good Practice) from legally enforceable duties (Legal Obligation) so citizens never confuse advice with mandatory law." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/",
+      "effectiveDate": "Not applicable (Advisory)",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 16,
+      "relatedRuleIds": ["MRB-MH-RENT-55", "MRB-BSA-63"]
+    },
+    {
+      "id": "MRB-GP-PRERIDE",
+      "title": "Perform a daily pre-ride safety inspection and keep DigiLocker documents ready",
+      "categoryGroupIds": ["transportation"],
+      "applicableCategories": ["Delivery partners", "Two-wheeler riders", "Cyclists", "Auto-rickshaw drivers", "Taxi drivers", "Commercial vehicle drivers"],
+      "applicablePersons": "Daily commuters, cyclists, and gig delivery partners (Good Practice recommendation alongside statutory document rules)",
+      "jurisdiction": "Whole of India (Good Practice Recommendation)",
+      "jurisdictionType": "Advisory (Good Practice)",
+      "keywords": ["delivery partners", "cyclists", "safety check", "brakes", "reflectors", "DigiLocker", "mParivahan", "good practice"],
+      "shortSummary": "Running a two-minute check of brakes, tyres, lights, and mirrors before starting shifts is a vital safety habit — distinct from mandatory statutory duties like helmets and insurance.",
+      "detailedExplanation": "Performing a daily mechanical inspection before commuting or starting a delivery shift is a Good Practice recommendation rather than a criminal statutory obligation. Combined with keeping verified digital copies of your licence, RC, insurance, and PUC synced in DigiLocker or mParivahan (which ARE legally recognized under Rule 139 of the Central Motor Vehicles Rules, 1989), this habit reduces roadside breakdowns, accidents, and unnecessary delays during traffic checks.",
+      "shouldDo": [
+        "Check front and rear brakes, tyre pressure, headlights, brake lights, and rear-view mirrors before setting out.",
+        "For cyclists riding after dusk, use bright front/rear lights and reflective tape for visibility.",
+        "Keep DigiLocker or mParivahan updated offline on your phone for instant document presentation."
+      ],
+      "shouldNotDo": [
+        "Do not rush through traffic signals to meet delivery timers — platform incentives never override traffic law or personal safety."
+      ],
+      "rightsAndProtections": [
+        "Traffic police are legally required to accept digital driving licences and vehicle documents fetched via DigiLocker/mParivahan under Rule 139 of CMVR, 1989."
+      ],
+      "relevantProvision": "Recommended Road Safety Good Practice (alongside Rule 139, Central Motor Vehicles Rules, 1989)",
+      "legislationId": "mva-1988",
+      "applicableLegislation": "Advisory Good Practice (Document validity governed by Central Motor Vehicles Rules, 1989)",
+      "sectionNumber": "Advisory / Rule 139 CMVR",
+      "supersededProvision": "Not applicable",
+      "classification": "Good Practice",
+      "possibleConsequences": "No penalty applies to a personal inspection routine itself, though operating a mechanically defective vehicle with non-functioning lights or brakes can attract separate Motor Vehicles Act fines.",
+      "practicalExample": "Before starting evening shifts in Bengaluru, a delivery partner checks his brake light and tyre tread in 90 seconds, catching a burnt tail-lamp bulb before riding onto an unlit ring road.",
+      "glossary": [
+        { "term": "mParivahan / DigiLocker", "definition": "Official Government of India mobile platforms whose issued electronic driving licences and RCs carry the same legal validity as physical originals." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/1798",
+      "effectiveDate": "Not applicable (Advisory)",
+      "lastVerifiedDate": "2024-11-18",
+      "verificationStatus": "Verified",
+      "featured": false,
+      "priorityRank": 17,
+      "relatedRuleIds": ["MRB-MV-129", "MRB-MV-146", "MRB-GIG-114"]
+    },
+    {
+      "id": "MRB-GIG-114",
+      "title": "Social security framework for gig and platform workers under the Code on Social Security, 2020",
+      "categoryGroupIds": ["transportation", "professional-business"],
+      "applicableCategories": ["Delivery partners", "Taxi drivers", "Auto-rickshaw drivers", "Freelancers", "Contractors"],
+      "applicablePersons": "App-based delivery partners, ride-hailing drivers, and platform workers across India (Subject to active Central/State commencement notifications)",
+      "jurisdiction": "Central & State-Dependent — Verify Active Gazette Notification",
+      "jurisdictionType": "Central (Pending Full Rules)",
+      "keywords": ["gig workers", "platform workers", "delivery partners", "Code on Social Security 2020", "Section 114", "e-Shram", "verification required"],
+      "shortSummary": "Parliament enacted statutory recognition for gig and platform workers under Section 114 of the Code on Social Security, 2020, but operational welfare schemes depend on ongoing Central and State notifications.",
+      "detailedExplanation": "Sections 2(35), 2(60), and 114 of the Code on Social Security, 2020 formally define 'gig worker' and 'platform worker' and empower the Central Government to frame welfare schemes covering life and disability cover, accident insurance, health and maternity benefits, and old-age protection funded in part by aggregator contributions. HOWEVER, because commencement of specific sections of the Four Labour Codes and state-specific platform worker laws (such as Rajasthan or Karnataka state enactments) varies by notification date and state jurisdiction, MY RULE BOOK marks operational benefit entitlements here as requiring verification against the latest official Gazette and e-Shram portal before relying on specific payout claims.",
+      "shouldDo": [
+        "Register on the official Government of India e-Shram portal (eshram.gov.in) as an unorganized / platform worker to maintain a verified Universal Account Number (UAN).",
+        "Check your State Labour Department's official website for state-specific gig worker welfare boards or active notifications."
+      ],
+      "shouldNotDo": [
+        "Do not treat unnotified sections of the Code on Social Security, 2020 as automatically enforceable in every state without confirming the active Gazette commencement date."
+      ],
+      "rightsAndProtections": [
+        "Official statutory definitions of gig and platform workers exist in the enacted Code on Social Security, 2020; active state-level welfare schemes must be verified per state."
+      ],
+      "relevantProvision": "Sections 2(35), 2(60) & 114 — Definitions and schemes for gig workers and platform workers",
+      "legislationId": "code-social-security-2020",
+      "applicableLegislation": "Code on Social Security, 2020 (Subject to Central/State commencement rules)",
+      "sectionNumber": "Sections 2(35), 2(60) & 114",
+      "supersededProvision": "Enacted to consolidate 9 central social security laws upon full notification",
+      "classification": "Legal Right",
+      "possibleConsequences": "Operational aggregator compliance penalties take effect strictly according to the applicable notified rules in the relevant jurisdiction.",
+      "practicalExample": "An app-based delivery rider hears on social media that every aggregator must pay a fixed pension starting this month. Before relying on that claim, he verifies whether the relevant Central Rules under Section 114 or a State Gig Workers Act have been formally notified in his state.",
+      "glossary": [
+        { "term": "Commencement Notification", "definition": "An official Gazette publication by the Government specifying the exact date on which an Act passed by Parliament — or specific sections of it — becomes legally operative." }
+      ],
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/16823",
+      "effectiveDate": "Pending full state/central scheme notification",
+      "lastVerifiedDate": "2024-11-20",
+      "verificationStatus": "Verification Required – Do Not Treat as Confirmed Legal Information",
+      "featured": false,
+      "priorityRank": 18,
+      "relatedRuleIds": ["MRB-GP-PRERIDE", "MRB-MV-129"]
+    }
+  ]
+}

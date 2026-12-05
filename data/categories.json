@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "editorialNote": "Categories are organizational tools designed to help citizens discover relevant laws quickly. They do not imply that every occupation is governed by a separate criminal code, nor that every rule listed applies uniformly across all Indian states without territorial exceptions.",
+  "groups": [
+    {
+      "id": "general-public",
+      "code": "A",
+      "name": "General Public",
+      "summary": "Everyday rights, statutory protections, and civic duties applicable to residents, citizens, consumers, and visitors across India.",
+      "occupations": [
+        { "id": "citizens", "name": "Citizens" },
+        { "id": "residents", "name": "Residents" },
+        { "id": "tourists", "name": "Tourists" },
+        { "id": "foreign-visitors", "name": "Foreign visitors" },
+        { "id": "consumers", "name": "Consumers" },
+        { "id": "pedestrians", "name": "Pedestrians" },
+        { "id": "passengers", "name": "Passengers" },
+        { "id": "neighbours", "name": "Neighbours" }
+      ]
+    },
+    {
+      "id": "transportation",
+      "code": "B",
+      "name": "Transportation",
+      "summary": "Road safety mandates, licensing obligations, Good Samaritan protections, and criminal liability for motorists, riders, and fleet operators.",
+      "occupations": [
+        { "id": "drivers", "name": "Drivers" },
+        { "id": "two-wheeler-riders", "name": "Two-wheeler riders" },
+        { "id": "commercial-vehicle-drivers", "name": "Commercial vehicle drivers" },
+        { "id": "auto-rickshaw-drivers", "name": "Auto-rickshaw drivers" },
+        { "id": "taxi-drivers", "name": "Taxi drivers" },
+        { "id": "bus-drivers", "name": "Bus drivers" },
+        { "id": "truck-drivers", "name": "Truck drivers" },
+        { "id": "delivery-partners", "name": "Delivery partners" },
+        { "id": "cyclists", "name": "Cyclists" },
+        { "id": "vehicle-owners", "name": "Vehicle owners" }
+      ]
+    },
+    {
+      "id": "education",
+      "code": "C",
+      "name": "Education",
+      "summary": "Student protections, mandatory child safety reporting, admission prohibitions, and institutional duties across schools and universities.",
+      "occupations": [
+        { "id": "school-students", "name": "School students" },
+        { "id": "college-students", "name": "College students" },
+        { "id": "teachers", "name": "Teachers" },
+        { "id": "professors", "name": "Professors" },
+        { "id": "school-management", "name": "School management" },
+        { "id": "educational-institutions", "name": "Educational institutions" },
+        { "id": "parents-and-guardians", "name": "Parents and guardians" }
+      ]
+    },
+    {
+      "id": "household-domestic",
+      "code": "D",
+      "name": "Household and Domestic Work",
+      "summary": "Workplace harassment safeguards, welfare registration, and fair employment obligations governing domestic help and household employers.",
+      "occupations": [
+        { "id": "domestic-workers", "name": "Domestic workers" },
+        { "id": "maids", "name": "Maids" },
+        { "id": "housekeepers", "name": "Housekeepers" },
+        { "id": "cooks", "name": "Cooks" },
+        { "id": "caretakers", "name": "Caretakers" },
+        { "id": "household-employers", "name": "Employers" }
+      ]
+    },
+    {
+      "id": "professional-business",
+      "code": "E",
+      "name": "Professional and Business",
+      "summary": "Workplace safety committees, working-hour limits, commercial establishment rules, and cyber-fraud liability for workers and enterprises.",
+      "occupations": [
+        { "id": "employees", "name": "Employees" },
+        { "id": "employers", "name": "Employers" },
+        { "id": "business-owners", "name": "Business owners" },
+        { "id": "shopkeepers", "name": "Shopkeepers" },
+        { "id": "contractors", "name": "Contractors" },
+        { "id": "freelancers", "name": "Freelancers" },
+        { "id": "factory-workers", "name": "Factory workers" },
+        { "id": "construction-workers", "name": "Construction workers" },
+        { "id": "security-guards", "name": "Security guards" },
+        { "id": "office-professionals", "name": "Office professionals" }
+      ]
+    },
+    {
+      "id": "public-social",
+      "code": "F",
+      "name": "Public and Social Responsibilities",
+      "summary": "Family maintenance entitlements, tenancy registration laws, child protection duties, and housing-society responsibilities.",
+      "occupations": [
+        { "id": "children", "name": "Children" },
+        { "id": "parents", "name": "Parents" },
+        { "id": "senior-citizens", "name": "Senior citizens" },
+        { "id": "landlords", "name": "Landlords" },
+        { "id": "tenants", "name": "Tenants" },
+        { "id": "public-servants", "name": "Public servants" },
+        { "id": "community-members", "name": "Community members" },
+        { "id": "housing-societies", "name": "Housing societies" }
+      ]
+    }
+  ]
+}

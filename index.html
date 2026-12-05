@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-IN" data-theme="light" data-font-size="medium">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MY RULE BOOK — Know the Law. Know Your Rights. Know Your Responsibilities.</title>
+    <meta
+      name="description"
+      content="Know the Law. Know Your Rights. Know Your Responsibilities. A source-verified Indian public legal-awareness platform, digital newspaper, and offline-capable reference PWA."
+    />
+    <meta property="og:title" content="MY RULE BOOK — Indian Public Legal Reference" />
+    <meta
+      property="og:description"
+      content="Know the Law. Know Your Rights. Know Your Responsibilities. Source-verified laws, rights, and responsibilities across everyday Indian life."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- PWA & Mobile Compliance -->
+    <meta name="theme-color" content="#F6F2E9" id="theme-color-meta" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="My Rule Book" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+
+    <!-- Editorial Typography (Playfair Display + Source Serif 4 + IBM Plex Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Modular Vanilla CSS3 Stylesheets -->
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Offline / Cached Content Notice (Shown automatically when offline or reading cached copy) -->
+    <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
+      <div class="container offline-banner__inner">
+        <span class="offline-banner__text">
+          <strong>Offline Edition:</strong> You are viewing cached legal entries stored on this device. Verify against official government publications once reconnected, as statutory amendments or notifications may have been issued since this copy was cached.
+        </span>
+        <span id="cache-timestamp" class="offline-banner__meta"></span>
+      </div>
+    </div>
+
+    <!-- Edition Masthead & Navigation -->
+    <header class="site-header" id="site-header">
+      <!-- Top Utility Strip: Edition Dateline, Reading Preferences & PWA Install -->
+      <div class="edition-strip">
+        <div class="container edition-strip__inner">
+          <div class="edition-strip__meta">
+            <span id="edition-date">India Edition</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Central &amp; Maharashtra Statutes</span>
+            <span class="sep hide-sm" aria-hidden="true">·</span>
+            <span class="hide-sm">Source-Verified Reference</span>
+          </div>
+
+          <div class="edition-strip__controls" aria-label="Reading preferences and app installation">
+            <div class="font-size-control" role="group" aria-label="Adjust reading text size">
+              <button type="button" class="util-btn" data-font-action="decrease" aria-label="Decrease font size" title="Smaller text">A−</button>
+              <button type="button" class="util-btn" data-font-action="reset" aria-label="Default font size" title="Default text size">A</button>
+              <button type="button" class="util-btn" data-font-action="increase" aria-label="Increase font size" title="Larger text">A+</button>
+            </div>
+
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="util-btn"
+              aria-label="Switch reading mode"
+              aria-pressed="false"
+            >
+              Night Ink
+            </button>
+
+            <button
+              type="button"
+              id="pwa-install-btn"
+              class="util-btn util-btn--install"
+              hidden
+            >
+              Install App
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classic Broadsheet Masthead -->
+      <div class="masthead">
+        <div class="container masthead__inner">
+          <a href="#home" class="masthead__brand" data-nav="home" aria-label="MY RULE BOOK Home">
+            <span class="masthead__emblem" aria-hidden="true">§</span>
+            <span class="masthead__title">MY RULE BOOK</span>
+          </a>
+          <p class="masthead__tagline">
+            Know the Law. Know Your Rights. Know Your Responsibilities.
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Bar -->
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <div class="container primary-nav__inner">
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav-list"
+          >
+            <span class="mobile-menu-toggle__bars" aria-hidden="true"></span>
+            <span>Sections</span>
+          </button>
+
+          <ul id="primary-nav-list" class="primary-nav__list">
+            <li><a href="#home" class="nav-link" data-nav="home">Home</a></li>
+            <li><a href="#categories" class="nav-link" data-nav="categories">Categories</a></li>
+            <li><a href="#rules" class="nav-link" data-nav="rules">All Rules</a></li>
+            <li><a href="#search" class="nav-link" data-nav="search">Search</a></li>
+            <li>
+              <a href="#bookmarks" class="nav-link" data-nav="bookmarks">
+                Bookmarks <span id="nav-bookmark-count" class="nav-count" aria-label="saved rules"></span>
+              </a>
+            </li>
+            <li><a href="#updates" class="nav-link" data-nav="updates">Legal Updates</a></li>
+            <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+          </ul>
+
+          <a href="#search" class="nav-search-shortcut" data-nav="search" aria-label="Open legal search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Lookup</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic Application Container -->
+    <main id="main-content" class="site-main" tabindex="-1">
+      <div class="container">
+        <div class="loading-sheet" role="status">
+          <p class="loading-sheet__title">Loading MY RULE BOOK edition…</p>
+          <p class="loading-sheet__sub">Preparing verified Indian legal records and statutes.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Editorial Footer & Legal Disclaimer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-col--brand">
+            <p class="footer-wordmark">MY RULE BOOK</p>
+            <p class="footer-philosophy">
+              “Every person should understand the laws that affect their everyday life.”
+            </p>
+            <p class="footer-meta">
+              Public Legal-Awareness Reference · India &amp; Maharashtra Edition
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Sections</h2>
+            <ul class="footer-links">
+              <li><a href="#home" data-nav="home">Front Page</a></li>
+              <li><a href="#categories" data-nav="categories">Public Categories</a></li>
+              <li><a href="#rules" data-nav="rules">All Legal Rules</a></li>
+              <li><a href="#search" data-nav="search">Legal Search</a></li>
+              <li><a href="#bookmarks" data-nav="bookmarks">Saved Bookmarks</a></li>
+              <li><a href="#updates" data-nav="updates">Legal Updates</a></li>
+              <li><a href="#about" data-nav="about">About &amp; Verification</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-heading">Primary Sources</h2>
+            <ul class="footer-links">
+              <li>
+                <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">
+                  India Code (Ministry of Law &amp; Justice)
+                </a>
+              </li>
+              <li>
+                <a href="https://egazette.gov.in/" target="_blank" rel="noopener noreferrer">
+                  The Gazette of India (eGazette)
+                </a>
+              </li>
+              <li>
+                <a href="https://legislative.gov.in/" target="_blank" rel="noopener noreferrer">
+                  Legislative Department, Govt. of India
+                </a>
+              </li>
+              <li>
+                <a href="https://www.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">
+                  Government of Maharashtra Portal
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-disclaimer" aria-label="Legal Disclaimer">
+          <p class="footer-disclaimer__label">Legal Disclaimer</p>
+          <p class="footer-disclaimer__text">
+            My Rule Book is an educational and legal-awareness platform intended to simplify information about Indian laws, rights, and responsibilities. The content is provided for general informational purposes and does not constitute legal advice. Legal provisions may change through amendments, notifications, and judicial interpretations. Always refer to the latest official legislation or consult a qualified legal professional for specific legal matters.
+          </p>
+        </div>
+
+        <div class="footer-colophon">
+          <span>MY RULE BOOK · Educational Legal Reference</span>
+          <span>Offline-Capable Progressive Web Application</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- iOS / Manual PWA Install Instructions Dialog -->
+    <div id="ios-install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ios-install-title" hidden>
+      <div class="modal-sheet">
+        <div class="modal-sheet__header">
+          <h2 id="ios-install-title" class="modal-sheet__title">Install MY RULE BOOK</h2>
+          <button type="button" id="close-ios-modal" class="modal-close-btn" aria-label="Close installation guide">Close</button>
+        </div>
+        <div class="modal-sheet__body" id="ios-install-body">
+          <p>Install this reference edition on your device for offline legal access and instant launch from your home screen.</p>
+          <ol class="editorial-ol">
+            <li>Tap the <strong>Share</strong> icon in Safari’s bottom or top toolbar.</li>
+            <li>Scroll through the action sheet and select <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong> in the top-right corner to install <em>My Rule Book</em>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessible Live Announcement Region -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Modular Vanilla ES Module Entry Point -->
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

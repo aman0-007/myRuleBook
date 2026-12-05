@@ -1,0 +1,164 @@
+/**
+ * categories.js — Public Categories & Occupations directory (Groups A–F).
+ * Designed dynamically from data/categories.json so new categories and
+ * occupations can be added without changing application code.
+ */
+
+import { escapeHtml } from './storage.js';
+import { renderRuleRow } from './rules.js';
+
+export function countRulesForGroup(rules, groupId) {
+  return rules.filter((r) => (r.categoryGroupIds || []).includes(groupId)).length;
+}
+
+export function countRulesForOccupation(rules, occupationName) {
+  const lower = occupationName.toLowerCase();
+  return rules.filter((r) =>
+    (r.applicableCategories || []).some((c) => c.toLowerCase() === lower)
+  ).length;
+}
+
+export function renderCategoryGrid(categoriesData, rules) {
+  const groups = categoriesData.groups || [];
+  return `
+    <div class="category-grid">
+      ${groups
+        .map((group) => {
+          const ruleCount = countRulesForGroup(rules, group.id);
+          return `
+            <article class="category-column">
+              <div class="category-column__head">
+                <h3 class="category-column__title">
+                  <a href="#categories/${encodeURIComponent(group.id)}">
+                    ${escapeHtml(group.code)}. ${escapeHtml(group.name)}
+                  </a>
+                </h3>
+                <span class="category-column__count">${ruleCount} ${ruleCount === 1 ? 'rule' : 'rules'}</span>
+              </div>
+              <p class="category-column__desc">${escapeHtml(group.summary)}</p>
+              <ul class="occupation-list" aria-label="${escapeHtml(group.name)} roles">
+                ${group.occupations
+                  .map((occ) => {
+                    const occCount = countRulesForOccupation(rules, occ.name);
+                    return `
+                      <li>
+                        <a
+                          href="#search?occupation=${encodeURIComponent(occ.name)}"
+                          class="occupation-link"
+                          title="Browse rules applicable to ${escapeHtml(occ.name)}"
+                        >${escapeHtml(occ.name)}${occCount > 0 ? ` (${occCount})` : ''}</a>
+                      </li>
+                    `;
+                  })
+                  .join('')}
+              </ul>
+            </article>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+export function renderCategoriesView(state, selectedGroupId = '') {
+  const groups = state.categories.groups || [];
+  const selectedGroup = selectedGroupId
+    ? groups.find((g) => g.id === selectedGroupId)
+    : null;
+
+  if (selectedGroup) {
+    const groupRules = state.rules.filter((r) =>
+      (r.categoryGroupIds || []).includes(selectedGroup.id)
+    );
+
+    return `
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="#categories">Categories</a>
+          <span aria-hidden="true">/</span>
+          <span>${escapeHtml(selectedGroup.code)}. ${escapeHtml(selectedGroup.name)}</span>
+        </nav>
+
+        <header class="page-header">
+          <div class="meta-line">
+            <span>Public Category ${escapeHtml(selectedGroup.code)}</span>
+            <span class="meta-sep">·</span>
+            <span>${selectedGroup.occupations.length} Occupations &amp; Roles</span>
+            <span class="meta-sep">·</span>
+            <span>${groupRules.length} Linked Legal Entries</span>
+          </div>
+          <h1 class="page-header__title">${escapeHtml(selectedGroup.name)}</h1>
+          <p class="page-header__desc">${escapeHtml(selectedGroup.summary)}</p>
+        </header>
+
+        <div class="editorial-note">
+          <strong>Scope Note:</strong> ${escapeHtml(state.categories.editorialNote)}
+        </div>
+
+        <section style="margin-bottom: 2rem;" aria-label="Filter by occupation">
+          <div class="meta-line" style="margin-bottom: 0.65rem;">
+            <span>Browse specific occupation or role within ${escapeHtml(selectedGroup.name)}:</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <a href="#categories/${encodeURIComponent(selectedGroup.id)}" class="util-btn" aria-pressed="true">
+              All in ${escapeHtml(selectedGroup.name)} (${groupRules.length})
+            </a>
+            ${selectedGroup.occupations
+              .map((occ) => {
+                const c = countRulesForOccupation(state.rules, occ.name);
+                return `
+                  <a href="#search?occupation=${encodeURIComponent(occ.name)}" class="util-btn">
+                    ${escapeHtml(occ.name)} (${c})
+                  </a>
+                `;
+              })
+              .join('')}
+          </div>
+        </section>
+
+        <section aria-label="Applicable rules">
+          <div class="section-header">
+            <h2 class="section-title">Applicable Legal Rules</h2>
+            <a href="#categories" class="section-action">All 6 Category Groups →</a>
+          </div>
+          ${
+            groupRules.length > 0
+              ? groupRules.map((rule) => renderRuleRow(rule)).join('')
+              : `
+                <div class="empty-state">
+                  <h3 class="empty-state__title">Verified rules are being added</h3>
+                  <p class="empty-state__desc">Every rule published in MY RULE BOOK undergoes statutory verification before release.</p>
+                </div>
+              `
+          }
+        </section>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="container">
+      <header class="page-header">
+        <div class="meta-line">
+          <span>Public Legal Directory</span>
+          <span class="meta-sep">·</span>
+          <span>6 Major Sections (A–F)</span>
+          <span class="meta-sep">·</span>
+          <span>49 Everyday Occupations &amp; Roles</span>
+        </div>
+        <h1 class="page-header__title">Browse Laws by Public Category &amp; Occupation</h1>
+        <p class="page-header__desc">
+          Locate statutory obligations, prohibitions, rights, and practical protections relevant to your daily role, workplace, commute, or family responsibility.
+        </p>
+      </header>
+
+      <div class="editorial-note">
+        <strong>Editorial Classification Note:</strong> ${escapeHtml(state.categories.editorialNote)}
+      </div>
+
+      ${renderCategoryGrid(state.categories, state.rules)}
+    </div>
+  `;
+}

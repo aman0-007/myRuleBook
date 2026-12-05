@@ -1,0 +1,145 @@
+/**
+ * service-worker.js — MY RULE BOOK Progressive Web App Service Worker
+ * Provides offline legal reference access, precaching of core JSON datasets
+ * and app shell, and transparent offline-cache signaling.
+ */
+
+const CACHE_VERSION = 'mrb-v1.0.0';
+const STATIC_CACHE = `${CACHE_VERSION}-static`;
+const DATA_CACHE = `${CACHE_VERSION}-data`;
+
+const PRECACHE_STATIC_URLS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/assets/icons/icon.svg',
+  '/assets/icons/pwa-192x192.png',
+  '/assets/icons/pwa-512x512.png',
+  '/assets/icons/pwa-maskable-512x512.png',
+  '/assets/icons/apple-touch-icon.png',
+  '/src/assets/images/editorial_law_engraving_1796445096950.jpg',
+];
+
+const PRECACHE_DATA_URLS = [
+  '/data/categories.json',
+  '/data/legislation.json',
+  '/data/rules.json',
+  '/data/updates.json',
+  '/data/articles.json',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    Promise.all([
+      caches.open(STATIC_CACHE).then((cache) =>
+        Promise.allSettled(PRECACHE_STATIC_URLS.map((url) => cache.add(url)))
+      ),
+      caches.open(DATA_CACHE).then((cache) =>
+        Promise.allSettled(PRECACHE_DATA_URLS.map((url) => cache.add(url)))
+      ),
+    ]).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== STATIC_CACHE && k !== DATA_CACHE)
+            .map((k) => caches.delete(k))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+function cloneWithOfflineHeader(cachedResponse) {
+  const headers = new Headers(cachedResponse.headers);
+  headers.set('X-MRB-Cache', 'offline-cache');
+  return new Response(cachedResponse.body, {
+    status: cachedResponse.status,
+    statusText: cachedResponse.statusText,
+    headers,
+  });
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+
+  // 1. Legal JSON Datasets: Network-First so users receive latest verified legal updates,
+  // falling back to cached datasets tagged with X-MRB-Cache header when offline.
+  if (url.origin === self.location.origin && url.pathname.startsWith('/data/')) {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            const copy = networkResponse.clone();
+            caches.open(DATA_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+          if (cached) return cloneWithOfflineHeader(cached);
+          return new Response(JSON.stringify({ error: 'Offline and not cached' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        })
+    );
+    return;
+  }
+
+  // 2. HTML Navigation Requests: Network-First with cached index.html fallback
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            const copy = networkResponse.clone();
+            caches.open(STATIC_CACHE).then((cache) => cache.put('/index.html', copy));
+          }
+          return networkResponse;
+        })
+        .catch(async () => {
+          const cached = await caches.match('/index.html');
+          if (cached) return cached;
+          return new Response(
+            '<!doctype html><html><body style="font-family:Georgia,serif;padding:2rem;background:#F6F2E9;color:#141311;"><h1>MY RULE BOOK — Offline</h1><p>This page is not cached yet. Reconnect once to cache the full edition for offline use.</p></body></html>',
+            { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+          );
+        })
+    );
+    return;
+  }
+
+  // 3. Static Assets & Google Fonts: Stale-While-Revalidate / Cache-First
+  const isSameOriginAsset = url.origin === self.location.origin;
+  const isFontOrigin =
+    url.origin === 'https://fonts.googleapis.com' ||
+    url.origin === 'https://fonts.gstatic.com';
+
+  if (isSameOriginAsset || isFontOrigin) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const networkFetch = fetch(request)
+          .then((response) => {
+            if (response && (response.ok || response.type === 'opaque')) {
+              const copy = response.clone();
+              caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+          .catch(() => cached);
+
+        return cached || networkFetch;
+      })
+    );
+  }
+});

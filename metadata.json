@@ -1,0 +1,6 @@
+{
+  "name": "MY RULE BOOK",
+  "description": "Know the Law. Know Your Rights. Know Your Responsibilities. A source-verified Indian public legal-awareness platform, digital newspaper, and offline-capable reference PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

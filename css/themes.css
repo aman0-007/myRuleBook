@@ -1,0 +1,111 @@
+/* ==========================================================================
+   MY RULE BOOK — Newsprint Themes & Typographic Scale Tokens
+   Light Mode (Archival Newsprint) & Dark Mode (Night Ink)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* 60% Dominant Canvas & 30% Structural Surfaces */
+  --bg-paper: #F6F2E9;
+  --bg-surface: #EFEAE0;
+  --bg-elevated: #FAF8F3;
+  --bg-inset: #E8E1D4;
+
+  /* Printer's Ink Typography */
+  --ink-primary: #141311;
+  --ink-body: #2A2723;
+  --ink-secondary: #4C4740;
+  --ink-muted: #686158;
+
+  /* Editorial Hairline & Double Rules */
+  --rule-hairline: #D2C9BA;
+  --rule-medium: #9C9283;
+  --rule-heavy: #141311;
+
+  /* 10% Curatorial Ink Accents (WCAG AA on #F6F2E9) */
+  --accent-primary: #1B3B5A;
+  --accent-primary-hover: #12283E;
+  --accent-ink-prohibition: #8B1E1E;
+  --accent-ink-right: #184E3B;
+  --accent-ink-obligation: #1B3B5A;
+  --accent-ink-consequence: #7B4411;
+  --accent-ink-practice: #444B54;
+  --accent-ink-warning: #7D3F08;
+  --accent-bg-warning: #EFE4CE;
+
+  /* Subtle archival newsprint grain texture */
+  --paper-grain-opacity: 0.032;
+
+  /* Typography Families (Strict 2+1 Rule) */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Focus ring & interactive states */
+  --focus-ring: #1B3B5A;
+  --selection-bg: #141311;
+  --selection-ink: #F6F2E9;
+  --body-letter-spacing: 0em;
+}
+
+[data-theme="dark"] {
+  /* Warm Obsidian Newsprint — Dark Reading Mode */
+  --bg-paper: #161513;
+  --bg-surface: #1E1C19;
+  --bg-elevated: #24211D;
+  --bg-inset: #2A2722;
+
+  /* High-legibility Ivory Ink with optical compensation */
+  --ink-primary: #EFEAE1;
+  --ink-body: #DAD3C7;
+  --ink-secondary: #B5ADA0;
+  --ink-muted: #928A7E;
+
+  /* Rules */
+  --rule-hairline: #34302A;
+  --rule-medium: #585249;
+  --rule-heavy: #D9D2C5;
+
+  /* Accessible Dark-Mode Curatorial Accents (WCAG AA on #161513) */
+  --accent-primary: #8AB4D8;
+  --accent-primary-hover: #A8CBE8;
+  --accent-ink-prohibition: #E48C8C;
+  --accent-ink-right: #79C7A8;
+  --accent-ink-obligation: #8AB4D8;
+  --accent-ink-consequence: #E0AE75;
+  --accent-ink-practice: #AEB6BF;
+  --accent-ink-warning: #E5B472;
+  --accent-bg-warning: #2A2217;
+
+  --paper-grain-opacity: 0.025;
+
+  --focus-ring: #8AB4D8;
+  --selection-bg: #EFEAE1;
+  --selection-ink: #161513;
+  --body-letter-spacing: 0.01em;
+}
+
+/* Adjustable Reading Font Sizes (Persisted in localStorage) */
+[data-font-size="small"] {
+  --text-base: 0.9375rem;   /* 15px */
+  --text-lead: 1.0625rem;
+  --line-height-body: 1.65;
+}
+
+[data-font-size="medium"] {
+  --text-base: 1.0625rem;   /* 17px */
+  --text-lead: 1.1875rem;
+  --line-height-body: 1.72;
+}
+
+[data-font-size="large"] {
+  --text-base: 1.1875rem;   /* 19px */
+  --text-lead: 1.3125rem;
+  --line-height-body: 1.78;
+}
+
+[data-font-size="xlarge"] {
+  --text-base: 1.3125rem;   /* 21px */
+  --text-lead: 1.4375rem;
+  --line-height-body: 1.82;
+}
