@@ -1,10 +1,10 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "MY RULE BOOK — Indian Public Legal Reference",
   "short_name": "My Rule Book",
   "description": "Know the Law. Know Your Rights. Know Your Responsibilities. Source-verified Indian laws, rights, and responsibilities organized by occupation and everyday life.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "lang": "en-IN",
@@ -14,25 +14,25 @@
   "categories": ["education", "reference", "books", "news"],
   "icons": [
     {
-      "src": "/assets/icons/pwa-192x192.png",
+      "src": "./assets/icons/pwa-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icons/pwa-512x512.png",
+      "src": "./assets/icons/pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icons/pwa-maskable-512x512.png",
+      "src": "./assets/icons/pwa-maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/assets/icons/icon.svg",
+      "src": "./assets/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -42,19 +42,19 @@
     {
       "name": "Search Laws",
       "short_name": "Search",
-      "url": "/#search",
+      "url": "./#search",
       "description": "Search rules by statute, section, or occupation"
     },
     {
       "name": "Saved Bookmarks",
       "short_name": "Bookmarks",
-      "url": "/#bookmarks",
+      "url": "./#bookmarks",
       "description": "Read your saved legal references offline"
     },
     {
       "name": "Legal Updates",
       "short_name": "Updates",
-      "url": "/#updates",
+      "url": "./#updates",
       "description": "View recent statutory amendments and notifications"
     }
   ]

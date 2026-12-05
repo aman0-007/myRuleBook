@@ -73,11 +73,11 @@ async function fetchJsonDataset(path) {
 
 async function loadAllData() {
   const [catRes, legRes, rulesRes, updRes, artRes] = await Promise.all([
-    fetchJsonDataset('/data/categories.json'),
-    fetchJsonDataset('/data/legislation.json'),
-    fetchJsonDataset('/data/rules.json'),
-    fetchJsonDataset('/data/updates.json'),
-    fetchJsonDataset('/data/articles.json'),
+    fetchJsonDataset('./data/categories.json'),
+    fetchJsonDataset('./data/legislation.json'),
+    fetchJsonDataset('./data/rules.json'),
+    fetchJsonDataset('./data/updates.json'),
+    fetchJsonDataset('./data/articles.json'),
   ]);
 
   appState.categories = catRes;
@@ -751,7 +751,7 @@ function initPWA() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('/service-worker.js', { scope: '/' })
+        .register('./service-worker.js', { scope: './' })
         .catch(() => {
           // Graceful degradation if service worker registration is blocked in sandboxed preview
         });

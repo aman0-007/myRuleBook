@@ -11,7 +11,7 @@
       "readTime": "5 min read",
       "jurisdiction": "Whole of India",
       "featured": true,
-      "imageUrl": "/src/assets/images/editorial_law_engraving_1796445096950.jpg",
+      "imageUrl": "./src/assets/images/editorial_law_engraving_1796445096950.jpg",
       "imageCaption": "Fig. 1 — The Supreme Court of India and statutory volumes. India's criminal justice framework transitioned to the Bharatiya Nyaya Sanhita, BNSS, and BSA on 1 July 2024.",
       "relatedRuleIds": ["MRB-BNSS-173", "MRB-BNSS-47", "MRB-BSA-63", "MRB-BNS-106"],
       "body": [

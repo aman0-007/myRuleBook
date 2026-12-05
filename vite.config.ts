@@ -4,6 +4,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       // Copies static PWA assets (manifest, service worker, JSON datasets,
       // icons, and generated images) into dist/ so all root-relative URLs
@@ -35,6 +36,18 @@ export default defineConfig(() => {
             if (fs.existsSync(srcDir)) {
               fs.cpSync(srcDir, destDir, {recursive: true, force: true});
             }
+          }
+
+          // Keep <link rel="manifest" href="./manifest.json"> at root so
+          // relative start_url, scope, and icon paths resolve from app root.
+          const distIndex = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(distIndex)) {
+            const html = fs.readFileSync(distIndex, 'utf8');
+            const fixedHtml = html.replace(
+              /href="\.\/assets\/manifest-[^"]+\.json"/g,
+              'href="./manifest.json"'
+            );
+            fs.writeFileSync(distIndex, fixedHtml);
           }
         },
       },

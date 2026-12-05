@@ -4,28 +4,31 @@
  * and app shell, and transparent offline-cache signaling.
  */
 
-const CACHE_VERSION = 'mrb-v1.0.0';
+const CACHE_VERSION = 'mrb-v1.0.1';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
 const PRECACHE_STATIC_URLS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/assets/icons/icon.svg',
-  '/assets/icons/pwa-192x192.png',
-  '/assets/icons/pwa-512x512.png',
-  '/assets/icons/pwa-maskable-512x512.png',
-  '/assets/icons/apple-touch-icon.png',
-  '/src/assets/images/editorial_law_engraving_1796445096950.jpg',
+  './',
+  './index.html',
+  './manifest.json',
+  './css/themes.css',
+  './css/style.css',
+  './css/responsive.css',
+  './assets/icons/icon.svg',
+  './assets/icons/pwa-192x192.png',
+  './assets/icons/pwa-512x512.png',
+  './assets/icons/pwa-maskable-512x512.png',
+  './assets/icons/apple-touch-icon.png',
+  './src/assets/images/editorial_law_engraving_1796445096950.jpg',
 ];
 
 const PRECACHE_DATA_URLS = [
-  '/data/categories.json',
-  '/data/legislation.json',
-  '/data/rules.json',
-  '/data/updates.json',
-  '/data/articles.json',
+  './data/categories.json',
+  './data/legislation.json',
+  './data/rules.json',
+  './data/updates.json',
+  './data/articles.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -71,10 +74,15 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  const indexFallbackUrl = new URL('./index.html', self.registration.scope).href;
 
   // 1. Legal JSON Datasets: Network-First so users receive latest verified legal updates,
   // falling back to cached datasets tagged with X-MRB-Cache header when offline.
-  if (url.origin === self.location.origin && url.pathname.startsWith('/data/')) {
+  if (
+    url.origin === self.location.origin &&
+    url.pathname.includes('/data/') &&
+    url.pathname.endsWith('.json')
+  ) {
     event.respondWith(
       fetch(request)
         .then((networkResponse) => {
@@ -103,12 +111,12 @@ self.addEventListener('fetch', (event) => {
         .then((networkResponse) => {
           if (networkResponse && networkResponse.ok) {
             const copy = networkResponse.clone();
-            caches.open(STATIC_CACHE).then((cache) => cache.put('/index.html', copy));
+            caches.open(STATIC_CACHE).then((cache) => cache.put(indexFallbackUrl, copy));
           }
           return networkResponse;
         })
         .catch(async () => {
-          const cached = await caches.match('/index.html');
+          const cached = await caches.match(indexFallbackUrl);
           if (cached) return cached;
           return new Response(
             '<!doctype html><html><body style="font-family:Georgia,serif;padding:2rem;background:#F6F2E9;color:#141311;"><h1>MY RULE BOOK — Offline</h1><p>This page is not cached yet. Reconnect once to cache the full edition for offline use.</p></body></html>',
