@@ -4,7 +4,7 @@
  * and app shell, and transparent offline-cache signaling.
  */
 
-const CACHE_VERSION = 'mrb-v1.0.1';
+const CACHE_VERSION = 'mrb-v1.0.2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 

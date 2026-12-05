@@ -34,7 +34,7 @@ export function navigateTo(hash) {
   }
 }
 
-export function updateActiveNav(view) {
+export function updateActiveNav(view, param = '') {
   const mappedView =
     view === 'rule' || view === 'legislation'
       ? 'rules'
@@ -53,6 +53,69 @@ export function updateActiveNav(view) {
       link.removeAttribute('aria-current');
     }
   });
+
+  // Sync mobile bottom tab bar active state
+  const mobileTabTarget =
+    view === 'rules' || view === 'updates' || view === 'about' || view === 'legislation'
+      ? 'more'
+      : view === 'rule'
+      ? 'categories'
+      : view === 'article'
+      ? 'home'
+      : view;
+
+  document.querySelectorAll('#mobile-tab-bar .mobile-tab').forEach((tab) => {
+    const target = tab.getAttribute('data-mobile-nav');
+    const isActive = target === mobileTabTarget;
+    tab.classList.toggle('mobile-tab--active', isActive);
+    if (tab.tagName === 'A') {
+      if (isActive) {
+        tab.setAttribute('aria-current', 'page');
+      } else {
+        tab.removeAttribute('aria-current');
+      }
+    }
+  });
+
+  // Sync mobile app top header (title + contextual Back button vs Brand mark)
+  const headerTitle = document.getElementById('mobile-header-title');
+  const backBtn = document.getElementById('mobile-back-btn');
+  const brandMark = document.getElementById('mobile-brand-mark');
+  const headerSearchBtn = document.getElementById('mobile-header-search-btn');
+
+  const isSubView =
+    view === 'rule' ||
+    view === 'legislation' ||
+    view === 'article' ||
+    (view === 'categories' && Boolean(param)) ||
+    view === 'rules' ||
+    view === 'updates' ||
+    view === 'about';
+
+  if (backBtn && brandMark) {
+    backBtn.hidden = !isSubView;
+    brandMark.hidden = isSubView;
+  }
+
+  if (headerSearchBtn) {
+    headerSearchBtn.hidden = view === 'search';
+  }
+
+  if (headerTitle) {
+    const titles = {
+      home: 'MY RULE BOOK',
+      categories: param ? 'Category Rules' : 'Browse Categories',
+      rules: 'All Legal Rules',
+      rule: 'Legal Reference',
+      legislation: 'Statute Record',
+      article: 'Legal Briefing',
+      search: 'Search Laws',
+      bookmarks: 'Saved Rules',
+      updates: 'Legal Updates',
+      about: 'About & Standards',
+    };
+    headerTitle.textContent = titles[view] || 'MY RULE BOOK';
+  }
 }
 
 export function announceRoute(message) {

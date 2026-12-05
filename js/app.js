@@ -583,7 +583,7 @@ function renderCurrentRoute() {
   if (!main) return;
 
   const { view, param, query } = parseRoute();
-  updateActiveNav(view);
+  updateActiveNav(view, param);
 
   let html = '';
   let pageTitle = 'MY RULE BOOK — Know the Law. Know Your Rights. Know Your Responsibilities.';
@@ -667,20 +667,24 @@ function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   saveTheme(theme);
 
-  const btn = document.getElementById('theme-toggle-btn');
-  if (btn) {
-    const isDark = theme === 'dark';
+  const isDark = theme === 'dark';
+  const themeButtons = [
+    document.getElementById('theme-toggle-btn'),
+    document.getElementById('mobile-theme-toggle-btn'),
+  ].filter(Boolean);
+
+  themeButtons.forEach((btn) => {
     btn.setAttribute('aria-pressed', String(isDark));
     btn.textContent = isDark ? 'Newsprint' : 'Night Ink';
     btn.setAttribute(
       'aria-label',
       isDark ? 'Switch to Newsprint light reading mode' : 'Switch to Night Ink dark reading mode'
     );
-  }
+  });
 
   const themeMeta = document.getElementById('theme-color-meta');
   if (themeMeta) {
-    themeMeta.setAttribute('content', theme === 'dark' ? '#161513' : '#F6F2E9');
+    themeMeta.setAttribute('content', isDark ? '#161513' : '#F6F2E9');
   }
 }
 
@@ -694,13 +698,15 @@ function initReadingPreferences() {
   applyTheme(getSavedTheme());
   applyFontSize(getSavedFontSize());
 
+  const handleToggleTheme = () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  };
+
   const themeBtn = document.getElementById('theme-toggle-btn');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-  }
+  const mobileThemeBtn = document.getElementById('mobile-theme-toggle-btn');
+  if (themeBtn) themeBtn.addEventListener('click', handleToggleTheme);
+  if (mobileThemeBtn) mobileThemeBtn.addEventListener('click', handleToggleTheme);
 
   document.querySelectorAll('[data-font-action]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -769,6 +775,8 @@ function initPWA() {
 
   // In-app PWA Install Prompt (Chromium / Android / Desktop + iOS Safari fallback)
   const installBtn = document.getElementById('pwa-install-btn');
+  const mobileInstallRow = document.getElementById('mobile-install-row');
+  const mobileInstallBtn = document.getElementById('mobile-pwa-install-btn');
   const iosModal = document.getElementById('ios-install-modal');
   const closeIosBtn = document.getElementById('close-ios-modal');
 
@@ -778,35 +786,44 @@ function initPWA() {
 
   const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
 
-  if (installBtn && !isStandalone) {
+  const setInstallVisible = (visible) => {
+    if (installBtn) installBtn.hidden = !visible;
+    if (mobileInstallRow) mobileInstallRow.hidden = !visible;
+  };
+
+  const triggerInstall = async () => {
+    if (deferredInstallPrompt) {
+      await deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        setInstallVisible(false);
+      }
+      deferredInstallPrompt = null;
+    } else if (iosModal) {
+      const sheet = document.getElementById('mobile-more-sheet');
+      if (sheet) sheet.hidden = true;
+      iosModal.hidden = false;
+    }
+  };
+
+  if (!isStandalone) {
     if (isIOS) {
-      installBtn.hidden = false;
-      installBtn.textContent = 'Install App';
+      setInstallVisible(true);
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      installBtn.hidden = false;
+      setInstallVisible(true);
     });
 
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
-      installBtn.hidden = true;
+      setInstallVisible(false);
     });
 
-    installBtn.addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        await deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          installBtn.hidden = true;
-        }
-        deferredInstallPrompt = null;
-      } else if (iosModal) {
-        iosModal.hidden = false;
-      }
-    });
+    if (installBtn) installBtn.addEventListener('click', triggerInstall);
+    if (mobileInstallBtn) mobileInstallBtn.addEventListener('click', triggerInstall);
   }
 
   if (closeIosBtn && iosModal) {
@@ -820,7 +837,143 @@ function initPWA() {
 }
 
 /* ==========================================================================
-   7. Bootstrap Application
+   7. Mobile App Shell Controls, Anti-Zoom & Pull-to-Refresh Prevention
+   ========================================================================== */
+function initMobileAppExperience() {
+  // 1. Mobile Header Back Button
+  const backBtn = document.getElementById('mobile-back-btn');
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        navigateTo('#home');
+      }
+    });
+  }
+
+  // 2. Mobile Bottom Sheet (Menu & Reading Settings)
+  const sheetBackdrop = document.getElementById('mobile-more-sheet');
+  const moreTabBtn = document.getElementById('mobile-more-tab');
+  const displayBtn = document.getElementById('mobile-display-btn');
+  const closeSheetBtn = document.getElementById('close-mobile-sheet');
+
+  const openSheet = () => {
+    if (!sheetBackdrop) return;
+    sheetBackdrop.hidden = false;
+    if (moreTabBtn) moreTabBtn.setAttribute('aria-expanded', 'true');
+  };
+
+  const closeSheet = () => {
+    if (!sheetBackdrop) return;
+    sheetBackdrop.hidden = true;
+    if (moreTabBtn) moreTabBtn.setAttribute('aria-expanded', 'false');
+  };
+
+  if (moreTabBtn) moreTabBtn.addEventListener('click', openSheet);
+  if (displayBtn) displayBtn.addEventListener('click', openSheet);
+  if (closeSheetBtn) closeSheetBtn.addEventListener('click', closeSheet);
+
+  if (sheetBackdrop) {
+    sheetBackdrop.addEventListener('click', (e) => {
+      if (e.target === sheetBackdrop || e.target.closest('.mobile-sheet__link')) {
+        closeSheet();
+      }
+    });
+  }
+
+  window.addEventListener('hashchange', closeSheet);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  // 3. Disable Pinch-Zoom & Double-Tap Zoom (iOS Safari + Android Chrome)
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((evtName) => {
+    document.addEventListener(
+      evtName,
+      (e) => {
+        e.preventDefault();
+      },
+      { passive: false }
+    );
+  });
+
+  let lastTouchEnd = 0;
+  document.addEventListener(
+    'touchend',
+    (e) => {
+      const now = Date.now();
+      const targetTag = (e.target && e.target.tagName) || '';
+      const isFormField = ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(targetTag);
+      if (!isFormField && now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    },
+    { passive: false }
+  );
+
+  // Disable keyboard / trackpad Ctrl+Wheel zoom in PWA window
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  window.addEventListener('keydown', (e) => {
+    if (
+      (e.ctrlKey || e.metaKey) &&
+      (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')
+    ) {
+      e.preventDefault();
+    }
+  });
+
+  // 4. Disable Pull-to-Refresh when pulling downward at top of page
+  let touchStartY = 0;
+  document.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length === 1) {
+        touchStartY = e.touches[0].clientY;
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    'touchmove',
+    (e) => {
+      // Block multi-touch pinch zoom
+      if (e.touches.length > 1) {
+        e.preventDefault();
+        return;
+      }
+
+      const currentY = e.touches[0].clientY;
+      const isPullingDown = currentY > touchStartY;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+
+      // Allow normal downward scrolling inside open scrollable modal/sheet if scrolled past top
+      const insideSheet = e.target && e.target.closest && e.target.closest('.mobile-sheet');
+      if (insideSheet && insideSheet.scrollTop > 0) {
+        return;
+      }
+
+      if (scrollTop <= 0 && isPullingDown) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+}
+
+/* ==========================================================================
+   8. Bootstrap Application
    ========================================================================== */
 function setEditionDate() {
   const el = document.getElementById('edition-date');
@@ -838,6 +991,7 @@ async function initApp() {
   setEditionDate();
   initReadingPreferences();
   initResponsiveNav();
+  initMobileAppExperience();
   syncNavBookmarkCount();
   initPWA();
 

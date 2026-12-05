@@ -12,10 +12,18 @@ import {
 import { renderRuleRow } from './rules.js';
 
 export function syncNavBookmarkCount() {
-  const badge = document.getElementById('nav-bookmark-count');
-  if (!badge) return;
   const count = getBookmarks().length;
-  badge.textContent = count > 0 ? `(${count})` : '';
+
+  const badge = document.getElementById('nav-bookmark-count');
+  if (badge) {
+    badge.textContent = count > 0 ? `(${count})` : '';
+  }
+
+  const mobileBadge = document.getElementById('mobile-bookmark-count');
+  if (mobileBadge) {
+    mobileBadge.textContent = count > 99 ? '99+' : String(count);
+    mobileBadge.hidden = count === 0;
+  }
 }
 
 export function renderBookmarksView(state) {

@@ -2,7 +2,10 @@
 <html lang="en-IN" data-theme="light" data-font-size="medium">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <title>MY RULE BOOK — Know the Law. Know Your Rights. Know Your Responsibilities.</title>
     <meta
       name="description"
@@ -41,6 +44,60 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Native-Style Mobile App Top Header (Shown on mobile viewports <= 768px) -->
+    <header class="mobile-app-header" id="mobile-app-header" aria-label="Mobile application header">
+      <div class="mobile-app-header__left">
+        <button
+          type="button"
+          id="mobile-back-btn"
+          class="mobile-icon-btn"
+          aria-label="Go back"
+          hidden
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <a
+          href="#home"
+          id="mobile-brand-mark"
+          class="mobile-brand-mark"
+          aria-label="MY RULE BOOK Home"
+        >
+          <span aria-hidden="true">§</span>
+        </a>
+      </div>
+
+      <div class="mobile-app-header__center">
+        <span id="mobile-header-title" class="mobile-header-title">MY RULE BOOK</span>
+      </div>
+
+      <div class="mobile-app-header__right">
+        <a
+          href="#search"
+          id="mobile-header-search-btn"
+          class="mobile-icon-btn"
+          aria-label="Search Indian laws"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+        <button
+          type="button"
+          id="mobile-display-btn"
+          class="mobile-icon-btn mobile-icon-btn--text"
+          aria-label="Display settings and menu"
+          aria-haspopup="dialog"
+          aria-controls="mobile-more-sheet"
+        >
+          Aa
+        </button>
+      </div>
+    </header>
 
     <!-- Offline / Cached Content Notice (Shown automatically when offline or reading cached copy) -->
     <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
@@ -223,6 +280,111 @@
         </div>
       </div>
     </footer>
+
+    <!-- Native-Style Mobile Bottom Tab Bar (Shown on mobile viewports <= 768px) -->
+    <nav class="mobile-tab-bar" id="mobile-tab-bar" aria-label="Mobile app navigation">
+      <a href="#home" class="mobile-tab" data-mobile-nav="home">
+        <svg class="mobile-tab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+        <span class="mobile-tab__label">Home</span>
+      </a>
+
+      <a href="#categories" class="mobile-tab" data-mobile-nav="categories">
+        <svg class="mobile-tab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+        </svg>
+        <span class="mobile-tab__label">Browse</span>
+      </a>
+
+      <a href="#search" class="mobile-tab" data-mobile-nav="search">
+        <svg class="mobile-tab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+        </svg>
+        <span class="mobile-tab__label">Search</span>
+      </a>
+
+      <a href="#bookmarks" class="mobile-tab" data-mobile-nav="bookmarks">
+        <span class="mobile-tab__icon-wrap">
+          <svg class="mobile-tab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M6 3h12v18l-6-4-6 4V3z"></path>
+          </svg>
+          <span id="mobile-bookmark-count" class="mobile-tab__count" hidden></span>
+        </span>
+        <span class="mobile-tab__label">Saved</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-more-tab"
+        class="mobile-tab"
+        data-mobile-nav="more"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="mobile-more-sheet"
+      >
+        <svg class="mobile-tab__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <span class="mobile-tab__label">Menu</span>
+      </button>
+    </nav>
+
+    <!-- Mobile App Bottom Sheet (Sections, Reader Controls & Install) -->
+    <div id="mobile-more-sheet" class="mobile-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="mobile-sheet-title" hidden>
+      <div class="mobile-sheet">
+        <div class="mobile-sheet__handle" aria-hidden="true"></div>
+        <div class="mobile-sheet__header">
+          <div>
+            <h2 id="mobile-sheet-title" class="mobile-sheet__title">MY RULE BOOK</h2>
+            <p class="mobile-sheet__sub">Know the Law. Know Your Rights. Know Your Responsibilities.</p>
+          </div>
+          <button type="button" id="close-mobile-sheet" class="modal-close-btn" aria-label="Close menu">Done</button>
+        </div>
+
+        <div class="mobile-sheet__section">
+          <p class="mobile-sheet__label">Reference Sections</p>
+          <ul class="mobile-sheet__nav">
+            <li><a href="#rules" class="mobile-sheet__link">All Legal Rules &amp; Statutes <span aria-hidden="true">→</span></a></li>
+            <li><a href="#updates" class="mobile-sheet__link">Legal Updates &amp; Gazette Watch <span aria-hidden="true">→</span></a></li>
+            <li><a href="#about" class="mobile-sheet__link">About, Verification &amp; Legal Disclaimer <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+
+        <div class="mobile-sheet__section">
+          <p class="mobile-sheet__label">Reading Preferences</p>
+          <div class="mobile-sheet__prefs">
+            <div class="mobile-sheet__pref-row">
+              <span>Text Size</span>
+              <div class="font-size-control" role="group" aria-label="Adjust reading text size">
+                <button type="button" class="util-btn" data-font-action="decrease" aria-label="Decrease font size">A−</button>
+                <button type="button" class="util-btn" data-font-action="reset" aria-label="Default font size">A</button>
+                <button type="button" class="util-btn" data-font-action="increase" aria-label="Increase font size">A+</button>
+              </div>
+            </div>
+            <div class="mobile-sheet__pref-row">
+              <span>Paper Mode</span>
+              <button type="button" id="mobile-theme-toggle-btn" class="util-btn" aria-pressed="false">
+                Night Ink
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-sheet__section" id="mobile-install-row" hidden>
+          <button type="button" id="mobile-pwa-install-btn" class="btn btn--primary" style="width:100%;">
+            Install MY RULE BOOK App
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- iOS / Manual PWA Install Instructions Dialog -->
     <div id="ios-install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ios-install-title" hidden>
