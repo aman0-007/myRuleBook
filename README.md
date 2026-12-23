@@ -28,5 +28,7 @@ npm run lint        # type-check
 ## Editing legal content
 
 1. Edit the JSON in `data/`. Every rule needs a `legislationId` that exists in `legislation.json`.
-2. Set `verificationStatus` to `Verified`, and update `lastVerifiedDate`, only after checking the official text. Otherwise use `Verification Required – Do Not Treat as Confirmed Legal Information`.
+2. Set `verificationStatus` to `Verified`, and update `lastVerifiedDate`, only after checking the official text. Otherwise use `Verification Required – Do Not Treat as Confirmed Legal Information`, with `lastVerifiedDate` set to `null` if the entry has never been checked.
 3. Run `npm run check:data`.
+
+Reading time is worked out from the rule text, so it needs no field in the JSON.

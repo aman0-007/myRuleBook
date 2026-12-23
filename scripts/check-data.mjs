@@ -70,6 +70,7 @@ for (const item of [...rules, ...updates, ...legislations]) {
 
 const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 let stale = 0;
+let unverified = 0;
 for (const rule of rules) {
   if (!CLASSIFICATIONS.includes(rule.classification)) {
     errors.push(`${rule.id}: unknown classification "${rule.classification}"`);
@@ -79,6 +80,12 @@ for (const rule of rules) {
   }
   for (const role of rule.applicableCategories) {
     if (!roles.has(role)) errors.push(`${rule.id}: unknown role "${role}"`);
+  }
+  if (!rule.applicableCategories.length) errors.push(`${rule.id}: no roles`);
+  // null means "never verified", which is only allowed on entries that say so
+  if (rule.lastVerifiedDate === null && rule.verificationStatus !== 'Verified') {
+    unverified += 1;
+    continue;
   }
   const verified = Date.parse(rule.lastVerifiedDate);
   if (Number.isNaN(verified)) errors.push(`${rule.id}: invalid lastVerifiedDate`);
@@ -94,6 +101,7 @@ for (const article of articles) {
 for (const role of roles) {
   if (!usedRoles.has(role)) warnings.push(`role "${role}" has no rules`);
 }
+if (unverified) warnings.push(`${unverified} of ${rules.length} rules have never been verified against the official text`);
 if (stale) warnings.push(`${stale} of ${rules.length} rules were last verified over a year ago`);
 
 warnings.forEach((w) => console.warn(`warning: ${w}`));

@@ -9,10 +9,11 @@ import {
   isBookmarked,
   formatEditorialDate,
   getClassificationModifier,
+  readingTimeLabel,
 } from './storage.js';
 import { CLASSIFICATIONS } from './search.js';
 
-export function renderRuleRow(rule) {
+export function renderRuleRow(rule, hidden = false) {
   const saved = isBookmarked(rule.id);
   const classMod = getClassificationModifier(rule.classification);
   const isStateLaw = String(rule.jurisdictionType || '').toLowerCase().includes('state');
@@ -21,12 +22,13 @@ export function renderRuleRow(rule) {
   const moreRoles = roles.length > 3 ? ` and ${roles.length - 3} more` : '';
 
   return `
-    <article class="rule-row">
+    <article class="rule-row"${hidden ? ' hidden' : ''}>
       <div class="rule-row__header">
         <div class="meta-line">
           <span class="class-label class-label--${classMod}">${escapeHtml(rule.classification)}</span>
           ${isStateLaw ? '<span class="jurisdiction-label jurisdiction-label--state">Maharashtra only</span>' : ''}
           ${isUnverified ? '<span class="verify-flag verify-flag--required">Verification required</span>' : ''}
+          <span class="read-time">${readingTimeLabel(rule)}</span>
         </div>
         <button
           type="button"
@@ -53,8 +55,84 @@ export function renderRuleRow(rule) {
   `;
 }
 
+const PAGE_SIZE = 20;
+
+/* How far each long list was opened, so Back returns to the same place. */
+const openedCounts = new Map();
+
+/* Long lists show the first 20 rules and a button that reveals the next 20. */
 export function renderRuleList(rules) {
-  return `<div class="rule-list">${rules.map((rule) => renderRuleRow(rule)).join('')}</div>`;
+  const limit = openedCounts.get(window.location.hash) || PAGE_SIZE;
+  const remaining = rules.length - limit;
+  return `
+    <div class="rule-list">${rules.map((rule, i) => renderRuleRow(rule, i >= limit)).join('')}</div>
+    ${
+      remaining > 0
+        ? `<button type="button" class="btn show-more-btn" data-show-more>Show more rules (${remaining} left)</button>`
+        : ''
+    }
+  `;
+}
+
+export function initShowMore() {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-show-more]');
+    if (!btn) return;
+    const list = btn.previousElementSibling;
+    const next = [...list.querySelectorAll('.rule-row[hidden]')];
+    const batch = next.slice(0, PAGE_SIZE);
+    batch.forEach((row) => row.removeAttribute('hidden'));
+    openedCounts.set(window.location.hash, list.querySelectorAll('.rule-row:not([hidden])').length);
+    batch[0]?.querySelector('.rule-row__title a')?.focus({ preventScroll: true });
+    const left = next.length - batch.length;
+    if (left > 0) btn.textContent = `Show more rules (${left} left)`;
+    else btn.remove();
+  });
+}
+
+/* Index of every law, state laws first, as a compact list */
+export function renderLawsView(state) {
+  const isState = (act) => act.jurisdictionType.includes('State');
+  const renderGroup = (title, subtitle, acts) => `
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">${title} (${acts.length})</h2>
+          <p class="section-subtitle">${subtitle}</p>
+        </div>
+      </div>
+      <ul class="law-index">
+        ${[...acts]
+          .sort((a, b) => a.shortTitle.localeCompare(b.shortTitle))
+          .map((act) => {
+            const count = state.rules.filter((r) => r.legislationId === act.id).length;
+            return `
+              <li>
+                <a class="law-index__link" href="#legislation/${encodeURIComponent(act.id)}">
+                  <span class="law-index__title">${escapeHtml(act.shortTitle)}</span>
+                  <span class="law-index__summary">${escapeHtml(act.summary)}</span>
+                  <span class="law-index__count">${count} ${count === 1 ? 'rule' : 'rules'}</span>
+                </a>
+              </li>
+            `;
+          })
+          .join('')}
+      </ul>
+    </section>
+  `;
+
+  return `
+    <div class="container">
+      <header class="page-header">
+        <h1 class="page-header__title">Browse by Law</h1>
+        <p class="page-header__desc">
+          The ${state.legislation.length} laws behind the rules in this book. Open one to see its rules.
+        </p>
+      </header>
+      ${renderGroup('Maharashtra laws', 'These apply only in Maharashtra.', state.legislation.filter(isState))}
+      ${renderGroup('All-India laws', 'These apply across the country.', state.legislation.filter((a) => !isState(a)))}
+    </div>
+  `;
 }
 
 export function renderAllRulesView(state, query = {}) {
@@ -97,11 +175,20 @@ export function renderAllRulesView(state, query = {}) {
           `;
         }).join('')}
         <a
+          href="#rules?jurisdiction=central"
+          class="util-btn"
+          aria-pressed="${activeJurisdiction === 'central'}"
+        >
+          All-India laws (${
+            state.rules.filter((r) => String(r.jurisdictionType).toLowerCase().includes('central')).length
+          })
+        </a>
+        <a
           href="#rules?jurisdiction=maharashtra"
           class="util-btn"
           aria-pressed="${activeJurisdiction === 'maharashtra'}"
         >
-          Maharashtra Specific (${
+          Maharashtra laws (${
             state.rules.filter((r) => String(r.jurisdiction).toLowerCase().includes('maharashtra')).length
           })
         </a>
@@ -109,48 +196,10 @@ export function renderAllRulesView(state, query = {}) {
 
       <div class="results-bar">
         <span>Showing <strong>${filtered.length}</strong> ${filtered.length === 1 ? 'entry' : 'entries'}</span>
-        <a href="#search" class="section-action">Open Full Multi-Facet Search →</a>
+        <a href="#laws" class="section-action">Browse by law (${state.legislation.length}) →</a>
       </div>
 
       ${renderRuleList(filtered)}
-
-      <section class="section-block" aria-label="Source-First Legislation Catalog">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Indexed Indian Legislation</h2>
-            <p class="section-subtitle">
-              Every legal rule in this reference book is traceable directly to an official central or state statute below.
-            </p>
-          </div>
-        </div>
-        <div class="card-list">
-          ${state.legislation
-            .map((act) => {
-              const linkedCount = state.rules.filter((r) => r.legislationId === act.id).length;
-              return `
-                <article class="legislation-card">
-                  <div class="meta-line">
-                    <span>${escapeHtml(act.actNumber)}</span>
-                    <span class="jurisdiction-label ${act.jurisdictionType.includes('State') ? 'jurisdiction-label--state' : ''}">
-                      ${escapeHtml(act.jurisdiction)}
-                    </span>
-                    <span>${linkedCount} linked ${linkedCount === 1 ? 'rule' : 'rules'}</span>
-                  </div>
-                  <h3 class="legislation-card__title">
-                    <a href="#legislation/${encodeURIComponent(act.id)}">${escapeHtml(act.shortTitle)}</a>
-                  </h3>
-                  <p class="rule-row__summary">${escapeHtml(act.summary)}</p>
-                  <div class="legislation-card__foot">
-                    <span><strong>In effect:</strong> ${escapeHtml(formatEditorialDate(act.effectiveDate))}</span>
-                    <span><strong>Status:</strong> ${escapeHtml(act.status)}</span>
-                    <span><a href="${safeExternalUrl(act.officialSourceUrl)}" target="_blank" rel="noopener noreferrer">Official source ↗</a></span>
-                  </div>
-                </article>
-              `;
-            })
-            .join('')}
-        </div>
-      </section>
     </div>
   `;
 }
@@ -194,7 +243,7 @@ export function renderRuleDetailView(state, ruleId) {
             <div class="verification-warning-box" role="alert">
               <p class="verification-warning-box__title">${escapeHtml(rule.verificationStatus)}</p>
               <p>
-                Operational enforcement or state-level rules for this provision depend on active government notifications. Do not rely on this entry as confirmed law without checking the official Gazette or State Labour/Government notification linked in the Statutory Dossier.
+                This entry has not been checked line by line against the official text. Sections, penalties and dates may have changed. Confirm them with the official source linked on this page before you rely on it.
               </p>
             </div>
           `
@@ -210,6 +259,7 @@ export function renderRuleDetailView(state, ruleId) {
               <span class="verify-flag ${isUnverified ? 'verify-flag--required' : 'verify-flag--verified'}">
                 ${isUnverified ? 'Verification Required' : `Verified ${escapeHtml(formatEditorialDate(rule.lastVerifiedDate))}`}
               </span>
+              <span class="read-time">${readingTimeLabel(rule)}</span>
             </div>
 
             <h1 class="rule-sheet__title">${escapeHtml(rule.title)}</h1>
@@ -388,7 +438,7 @@ export function renderRuleDetailView(state, ruleId) {
               </div>
               <div class="dossier-dl__row">
                 <dt>Last Verified Date</dt>
-                <dd>${escapeHtml(formatEditorialDate(rule.lastVerifiedDate))}</dd>
+                <dd>${rule.lastVerifiedDate ? escapeHtml(formatEditorialDate(rule.lastVerifiedDate)) : 'Not yet verified'}</dd>
               </div>
               <div class="dossier-dl__row">
                 <dt>Verification Status</dt>
@@ -460,7 +510,7 @@ export function renderLegislationDetailView(state, legislationId) {
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="#home">Home</a>
         <span aria-hidden="true">/</span>
-        <a href="#rules">All Rules &amp; Statutes</a>
+        <a href="#laws">All Laws</a>
         <span aria-hidden="true">/</span>
         <span>${escapeHtml(act.shortTitle)}</span>
       </nav>
@@ -505,7 +555,7 @@ export function renderLegislationDetailView(state, legislationId) {
 
       <section class="section-block" aria-label="Rules traced to this statute">
         <div class="section-header">
-          <h2 class="section-title">Verified Rules Linked to This Statute (${linkedRules.length})</h2>
+          <h2 class="section-title">Rules under this law (${linkedRules.length})</h2>
         </div>
         ${
           linkedRules.length > 0

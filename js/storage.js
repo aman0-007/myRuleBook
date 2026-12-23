@@ -177,6 +177,27 @@ export function formatEditorialDate(dateStr) {
   });
 }
 
+/* Reading time, counted from the text a reader actually reads on the rule page */
+const WORDS_PER_MINUTE = 200;
+
+export function readingTimeLabel(rule) {
+  const text = [
+    rule.title,
+    rule.shortSummary,
+    rule.detailedExplanation,
+    ...(rule.shouldDo || []),
+    ...(rule.shouldNotDo || []),
+    ...(rule.rightsAndProtections || []),
+    rule.possibleConsequences,
+    rule.practicalExample,
+    ...(rule.glossary || []).flatMap((g) => [g.term, g.definition]),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))} min read`;
+}
+
 /* Classification CSS modifier lookup */
 export function getClassificationModifier(classification) {
   switch (classification) {

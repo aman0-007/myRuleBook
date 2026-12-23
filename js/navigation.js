@@ -45,7 +45,7 @@ export function navigateTo(hash) {
 
 export function updateActiveNav(view, param = '') {
   const mappedView =
-    view === 'rule' || view === 'legislation'
+    view === 'rule' || view === 'legislation' || view === 'laws'
       ? 'rules'
       : view === 'article'
       ? 'home'
@@ -65,7 +65,7 @@ export function updateActiveNav(view, param = '') {
 
   // Sync mobile bottom tab bar active state
   const mobileTabTarget =
-    view === 'rules' || view === 'updates' || view === 'about' || view === 'legislation'
+    view === 'rules' || view === 'updates' || view === 'about' || view === 'legislation' || view === 'laws'
       ? 'more'
       : view === 'rule'
       ? 'categories'
@@ -98,6 +98,7 @@ export function updateActiveNav(view, param = '') {
     view === 'article' ||
     (view === 'categories' && Boolean(param)) ||
     view === 'rules' ||
+    view === 'laws' ||
     view === 'updates' ||
     view === 'about';
 
@@ -115,6 +116,7 @@ export function updateActiveNav(view, param = '') {
       home: 'MY RULE BOOK',
       categories: param ? 'Category Rules' : 'Browse Categories',
       rules: 'All Legal Rules',
+      laws: 'Browse by Law',
       rule: 'Legal Reference',
       legislation: 'Statute Record',
       article: 'Legal Briefing',

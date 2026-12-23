@@ -9,6 +9,7 @@ import {
   escapeHtml,
   formatEditorialDate,
   getClassificationModifier,
+  readingTimeLabel,
   getSavedTheme,
   saveTheme,
   getSavedFontSize,
@@ -31,6 +32,8 @@ import { renderCategoryGrid, renderCategoriesView, countDistinctRoles } from './
 import {
   renderRuleList,
   renderAllRulesView,
+  renderLawsView,
+  initShowMore,
   renderRuleDetailView,
   renderLegislationDetailView,
   renderArticleView,
@@ -141,6 +144,7 @@ function renderHomeView(state) {
     <div class="meta-line">
       <span class="class-label class-label--${getClassificationModifier(rule.classification)}">${escapeHtml(rule.classification)}</span>
       <span>${escapeHtml(rule.sectionNumber)}</span>
+      <span class="read-time">${readingTimeLabel(rule)}</span>
     </div>
   `;
 
@@ -275,7 +279,10 @@ function renderHomeView(state) {
             <h2 class="section-title">Rights &amp; Responsibilities</h2>
             <p class="section-subtitle">What the law protects, and what it demands.</p>
           </div>
-          <a href="#rules" class="section-action">All ${state.rules.length} rules →</a>
+          <span class="section-actions">
+            <a href="#laws" class="section-action">Browse by law →</a>
+            <a href="#rules" class="section-action">All ${state.rules.length} rules →</a>
+          </span>
         </div>
         <div class="rights-duties-grid">
           ${renderLedger('Rights', 'Protections the law gives people.', 'rights', keyRights)}
@@ -406,8 +413,8 @@ function renderAboutView(state) {
     },
     {
       num: 'Step 08',
-      title: 'Publish Only After Verification',
-      desc: 'Any provision whose active commencement or state rule cannot be confirmed is labeled “Verification Required – Do Not Treat as Confirmed Legal Information.”',
+      title: 'Label What Is Not Verified',
+      desc: 'Any entry not yet confirmed against the official text is labeled “Verification Required – Do Not Treat as Confirmed Legal Information.”',
     },
   ];
 
@@ -429,7 +436,7 @@ function renderAboutView(state) {
                 Ordinary Indian citizens interact with statutory law every single day — riding a scooter to work, signing a rental agreement in Pune or Mumbai, employing or working as domestic help, buying household appliances, or seeking help at a police station. Yet primary statutes are scattered across dense Gazette documents and specialized legal portals.
               </p>
               <p>
-                MY RULE BOOK organizes verified Indian laws — anchored in the Bharatiya Nyaya Sanhita (BNS), 2023, Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023, Bharatiya Sakshya Adhiniyam (BSA), 2023, central civic statutes, and clearly demarcated Maharashtra state laws — into plain-language reference sheets grouped by occupation and everyday situation.
+                MY RULE BOOK organizes Indian laws — anchored in the Bharatiya Nyaya Sanhita (BNS), 2023, Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023, Bharatiya Sakshya Adhiniyam (BSA), 2023, central civic statutes, and clearly demarcated Maharashtra state laws — into plain-language reference sheets grouped by occupation and everyday situation.
               </p>
             </div>
           </section>
@@ -451,7 +458,7 @@ function renderAboutView(state) {
           <section class="rule-section">
             <h2 class="rule-section__heading">Source-First 8-Step Verification Workflow</h2>
             <p class="prose">
-              Rules are never authored without traceable statutory authority. Each entry follows an eight-step editorial verification process:
+              X
             </p>
             <ol class="workflow-list">
               ${workflowSteps
@@ -476,6 +483,10 @@ function renderAboutView(state) {
               <div class="dossier-dl__row">
                 <dt>Published Rules</dt>
                 <dd>${state.rules.length} structured reference sheets</dd>
+              </div>
+              <div class="dossier-dl__row">
+                <dt>Verified Rules</dt>
+                <dd>${state.rules.filter((r) => r.verificationStatus === 'Verified').length} verified, the rest marked for checking</dd>
               </div>
               <div class="dossier-dl__row">
                 <dt>Indexed Statutes</dt>
@@ -526,6 +537,10 @@ function renderCurrentRoute() {
       html = renderAllRulesView(appState, query);
       pageTitle = 'All Legal Rules — MY RULE BOOK';
       break;
+    case 'laws':
+      html = renderLawsView(appState);
+      pageTitle = 'Browse by Law — MY RULE BOOK';
+      break;
     case 'rule':
       {
         const found = appState.rules.find((r) => r.id === param);
@@ -572,7 +587,7 @@ function renderCurrentRoute() {
   announceRoute(`Navigated to ${pageTitle}`);
 
   // Bind view-specific interactive handlers
-  if (view === 'home' || !['categories', 'rules', 'rule', 'legislation', 'article', 'search', 'bookmarks', 'updates', 'about'].includes(view)) {
+  if (view === 'home' || !['categories', 'rules', 'laws', 'rule', 'legislation', 'article', 'search', 'bookmarks', 'updates', 'about'].includes(view)) {
     const homeForm = document.getElementById('home-search-form');
     const homeInput = document.getElementById('home-search-input');
     if (homeForm && homeInput) {
@@ -953,6 +968,7 @@ async function initApp() {
   initReadingPreferences();
   initResponsiveNav();
   initSkipLink();
+  initShowMore();
   initMobileAppExperience();
   syncNavBookmarkCount();
   initPWA();

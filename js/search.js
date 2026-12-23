@@ -15,6 +15,15 @@ export const CLASSIFICATIONS = [
   'Good Practice',
 ];
 
+/* Matches a term at the start of a word, so "fir" finds "FIR" but not "confirm".
+   A whole-word match counts double, which ranks "FIR" above "fire". */
+function makeTermMatcher(term) {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const start = new RegExp(`(^|[^a-z0-9])${escaped}`);
+  const whole = new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`);
+  return (text) => (whole.test(text) ? 2 : start.test(text) ? 1 : 0);
+}
+
 function buildSearchableText(rule, categoriesMap) {
   const groupNames = (rule.categoryGroupIds || [])
     .map((gid) => categoriesMap.get(gid)?.name || '')
@@ -64,7 +73,8 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
     .trim()
     .toLowerCase()
     .split(/\s+/)
-    .filter(Boolean);
+    .filter(Boolean)
+    .map(makeTermMatcher);
 
   const viewCounts = getViewCounts();
 
@@ -99,7 +109,7 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
     let score = 0;
     if (terms.length > 0) {
       const haystack = buildSearchableText(rule, categoriesMap);
-      const allMatched = terms.every((t) => haystack.includes(t));
+      const allMatched = terms.every((match) => match(haystack));
       if (!allMatched) continue;
 
       const titleLower = rule.title.toLowerCase();
@@ -107,12 +117,12 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
       const kwLower = (rule.keywords || []).join(' ').toLowerCase();
       const occsLower = (rule.applicableCategories || []).join(' ').toLowerCase();
 
-      for (const t of terms) {
-        if (titleLower.includes(t)) score += 10;
-        if (sectionLower.includes(t)) score += 8;
-        if (kwLower.includes(t)) score += 6;
-        if (occsLower.includes(t)) score += 5;
-        score += 1;
+      for (const match of terms) {
+        score += match(titleLower) * 10;
+        score += match(sectionLower) * 8;
+        score += match(kwLower) * 6;
+        score += match(occsLower) * 5;
+        score += match(haystack);
       }
     }
 
@@ -128,7 +138,7 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
       return b.score - a.score;
     }
     if (sortBy === 'verified-desc') {
-      return String(b.rule.lastVerifiedDate).localeCompare(String(a.rule.lastVerifiedDate));
+      return String(b.rule.lastVerifiedDate || '').localeCompare(String(a.rule.lastVerifiedDate || ''));
     }
     if (sortBy === 'popular') {
       return b.views - a.views;
@@ -288,7 +298,7 @@ function renderEmptySearchState(q) {
       <p class="empty-state__desc">
         ${
           q
-            ? `No verified rules matched “${escapeHtml(q)}” with the current filters. Try a broader term such as a statute name (BNS, BNSS, Motor Vehicles Act) or clear one of the active filters.`
+            ? `No rules matched “${escapeHtml(q)}” with the current filters. Try a broader term such as a statute name (BNS, BNSS, Motor Vehicles Act) or clear one of the active filters.`
             : 'No entries match this filter combination. Try resetting your category or jurisdiction filters.'
         }
       </p>
