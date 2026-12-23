@@ -17,26 +17,16 @@ export function renderRuleRow(rule) {
   const classMod = getClassificationModifier(rule.classification);
   const isStateLaw = String(rule.jurisdictionType || '').toLowerCase().includes('state');
   const isUnverified = rule.verificationStatus !== 'Verified';
+  const roles = rule.applicableCategories || [];
+  const moreRoles = roles.length > 3 ? ` and ${roles.length - 3} more` : '';
 
   return `
     <article class="rule-row">
       <div class="rule-row__header">
-        <div>
-          <div class="meta-line">
-            <span class="class-label class-label--${classMod}">${escapeHtml(rule.classification)}</span>
-            <span class="meta-sep">·</span>
-            <span class="jurisdiction-label ${isStateLaw ? 'jurisdiction-label--state' : ''}">${escapeHtml(rule.jurisdiction)}</span>
-            <span class="meta-sep">·</span>
-            <span>${escapeHtml(rule.id)}</span>
-            ${
-              isUnverified
-                ? `<span class="meta-sep">·</span><span class="verify-flag verify-flag--required">${escapeHtml(rule.verificationStatus)}</span>`
-                : `<span class="meta-sep">·</span><span class="verify-flag verify-flag--verified">Verified ${escapeHtml(formatEditorialDate(rule.lastVerifiedDate))}</span>`
-            }
-          </div>
-          <h3 class="rule-row__title">
-            <a href="#rule/${encodeURIComponent(rule.id)}">${escapeHtml(rule.title)}</a>
-          </h3>
+        <div class="meta-line">
+          <span class="class-label class-label--${classMod}">${escapeHtml(rule.classification)}</span>
+          ${isStateLaw ? '<span class="jurisdiction-label jurisdiction-label--state">Maharashtra only</span>' : ''}
+          ${isUnverified ? '<span class="verify-flag verify-flag--required">Verification required</span>' : ''}
         </div>
         <button
           type="button"
@@ -44,27 +34,27 @@ export function renderRuleRow(rule) {
           data-bookmark-toggle="${escapeHtml(rule.id)}"
           aria-pressed="${saved}"
         >
-          ${saved ? 'Saved' : 'Bookmark'}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          <span class="bookmark-inline-btn__label">${saved ? 'Saved' : 'Save'}</span>
         </button>
       </div>
+      <h3 class="rule-row__title">
+        <a href="#rule/${encodeURIComponent(rule.id)}">${escapeHtml(rule.title)}</a>
+      </h3>
       <p class="rule-row__summary">${escapeHtml(rule.shortSummary)}</p>
-      <div class="meta-line">
+      <div class="rule-row__foot">
         <span>
-          <strong>Statute:</strong>
+          <strong>${escapeHtml(rule.sectionNumber)}</strong>,
           <a href="#legislation/${encodeURIComponent(rule.legislationId)}">${escapeHtml(rule.applicableLegislation)}</a>
-          — ${escapeHtml(rule.sectionNumber)}
         </span>
-        <span class="meta-sep">·</span>
-        <span>
-          <strong>Applies to:</strong> ${escapeHtml((rule.applicableCategories || []).slice(0, 4).join(', '))}${
-            (rule.applicableCategories || []).length > 4
-              ? ` +${rule.applicableCategories.length - 4} more`
-              : ''
-          }
-        </span>
+        <span><strong>For:</strong> ${escapeHtml(roles.slice(0, 3).join(', '))}${moreRoles}</span>
       </div>
     </article>
   `;
+}
+
+export function renderRuleList(rules) {
+  return `<div class="rule-list">${rules.map((rule) => renderRuleRow(rule)).join('')}</div>`;
 }
 
 export function renderAllRulesView(state, query = {}) {
@@ -84,20 +74,13 @@ export function renderAllRulesView(state, query = {}) {
   return `
     <div class="container">
       <header class="page-header">
-        <div class="meta-line">
-          <span>Complete Reference Index</span>
-          <span class="meta-sep">·</span>
-          <span>${state.rules.length} Published Rules</span>
-          <span class="meta-sep">·</span>
-          <span>${state.legislation.length} Indexed Statutes</span>
-        </div>
-        <h1 class="page-header__title">All Legal Rules &amp; Civic Responsibilities</h1>
+        <h1 class="page-header__title">All Rules</h1>
         <p class="page-header__desc">
-          Browse every source-verified rule in MY RULE BOOK. Each entry distinguishes clearly between Legal Obligations, Prohibitions, Rights, Consequences, and Good Practices.
+          Every rule in the book, marked as an obligation, prohibition, right, consequence or good practice.
         </p>
       </header>
 
-      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;" role="group" aria-label="Filter by legal classification">
+      <div class="filter-chips" role="group" aria-label="Filter by legal classification">
         <a href="#rules" class="util-btn" aria-pressed="${activeClass === '' && activeJurisdiction === ''}">
           All Rules (${state.rules.length})
         </a>
@@ -129,9 +112,7 @@ export function renderAllRulesView(state, query = {}) {
         <a href="#search" class="section-action">Open Full Multi-Facet Search →</a>
       </div>
 
-      <div>
-        ${filtered.map((rule) => renderRuleRow(rule)).join('')}
-      </div>
+      ${renderRuleList(filtered)}
 
       <section class="section-block" aria-label="Source-First Legislation Catalog">
         <div class="section-header">
@@ -142,7 +123,7 @@ export function renderAllRulesView(state, query = {}) {
             </p>
           </div>
         </div>
-        <div>
+        <div class="card-list">
           ${state.legislation
             .map((act) => {
               const linkedCount = state.rules.filter((r) => r.legislationId === act.id).length;
@@ -150,23 +131,19 @@ export function renderAllRulesView(state, query = {}) {
                 <article class="legislation-card">
                   <div class="meta-line">
                     <span>${escapeHtml(act.actNumber)}</span>
-                    <span class="meta-sep">·</span>
                     <span class="jurisdiction-label ${act.jurisdictionType.includes('State') ? 'jurisdiction-label--state' : ''}">
                       ${escapeHtml(act.jurisdiction)}
                     </span>
-                    <span class="meta-sep">·</span>
                     <span>${linkedCount} linked ${linkedCount === 1 ? 'rule' : 'rules'}</span>
                   </div>
                   <h3 class="legislation-card__title">
                     <a href="#legislation/${encodeURIComponent(act.id)}">${escapeHtml(act.shortTitle)}</a>
                   </h3>
                   <p class="rule-row__summary">${escapeHtml(act.summary)}</p>
-                  <div class="meta-line">
-                    <span><strong>Effective:</strong> ${escapeHtml(formatEditorialDate(act.effectiveDate))}</span>
-                    <span class="meta-sep">·</span>
+                  <div class="legislation-card__foot">
+                    <span><strong>In effect:</strong> ${escapeHtml(formatEditorialDate(act.effectiveDate))}</span>
                     <span><strong>Status:</strong> ${escapeHtml(act.status)}</span>
-                    <span class="meta-sep">·</span>
-                    <a href="${safeExternalUrl(act.officialSourceUrl)}" target="_blank" rel="noopener noreferrer">Official Source ↗</a>
+                    <span><a href="${safeExternalUrl(act.officialSourceUrl)}" target="_blank" rel="noopener noreferrer">Official source ↗</a></span>
                   </div>
                 </article>
               `;
@@ -216,7 +193,7 @@ export function renderRuleDetailView(state, ruleId) {
           ? `
             <div class="verification-warning-box" role="alert">
               <p class="verification-warning-box__title">${escapeHtml(rule.verificationStatus)}</p>
-              <p style="margin:0;font-size:0.93rem;">
+              <p>
                 Operational enforcement or state-level rules for this provision depend on active government notifications. Do not rely on this entry as confirmed law without checking the official Gazette or State Labour/Government notification linked in the Statutory Dossier.
               </p>
             </div>
@@ -228,12 +205,8 @@ export function renderRuleDetailView(state, ruleId) {
         <article class="rule-sheet">
           <header class="rule-sheet__header">
             <div class="meta-line">
-              <span><strong>${escapeHtml(rule.id)}</strong></span>
-              <span class="meta-sep">·</span>
               <span class="class-label class-label--${classMod}">${escapeHtml(rule.classification)}</span>
-              <span class="meta-sep">·</span>
               <span class="jurisdiction-label ${isStateLaw ? 'jurisdiction-label--state' : ''}">${escapeHtml(rule.jurisdiction)}</span>
-              <span class="meta-sep">·</span>
               <span class="verify-flag ${isUnverified ? 'verify-flag--required' : 'verify-flag--verified'}">
                 ${isUnverified ? 'Verification Required' : `Verified ${escapeHtml(formatEditorialDate(rule.lastVerifiedDate))}`}
               </span>
@@ -263,21 +236,21 @@ export function renderRuleDetailView(state, ruleId) {
           <section class="rule-section">
             <h2 class="rule-section__heading">Detailed Explanation</h2>
             <div class="prose">
-              <p class="drop-cap">${escapeHtml(rule.detailedExplanation)}</p>
+              <p>${escapeHtml(rule.detailedExplanation)}</p>
             </div>
           </section>
 
           <section class="rule-section">
-            <h2 class="rule-section__heading">Practical Guidance: Duties &amp; Prohibitions</h2>
+            <h2 class="rule-section__heading">Practical Guidance</h2>
             <div class="guidance-grid">
               <div class="guidance-box">
-                <h3 class="guidance-box__title guidance-box__title--do">What You Should Do</h3>
+                <h3 class="guidance-box__title">What You Should Do</h3>
                 <ul class="editorial-ul">
                   ${(rule.shouldDo || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
                 </ul>
               </div>
-              <div class="guidance-box">
-                <h3 class="guidance-box__title guidance-box__title--dont">What You Should Not Do</h3>
+              <div class="guidance-box guidance-box--dont">
+                <h3 class="guidance-box__title">What You Should Not Do</h3>
                 <ul class="editorial-ul">
                   ${(rule.shouldNotDo || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
                 </ul>
@@ -311,7 +284,7 @@ export function renderRuleDetailView(state, ruleId) {
             <h2 class="rule-section__heading">Practical Real-World Example</h2>
             <div class="example-box">
               <p class="example-box__label">Everyday Indian Scenario</p>
-              <p style="margin:0;">${escapeHtml(rule.practicalExample)}</p>
+              <p>${escapeHtml(rule.practicalExample)}</p>
             </div>
           </section>
 
@@ -338,10 +311,10 @@ export function renderRuleDetailView(state, ruleId) {
           }
 
           <section class="rule-section">
-            <h2 class="rule-section__heading">Applicable Categories &amp; Keywords</h2>
-            <div style="margin-bottom:0.85rem;">
-              <span class="meta-line" style="margin-bottom:0.35rem;">Relevant Roles &amp; Occupations:</span>
-              <div style="display:flex;flex-wrap:wrap;gap:0.45rem 0.8rem;">
+            <h2 class="rule-section__heading">Who and What This Covers</h2>
+            <div class="tag-group">
+              <p class="tag-group__label">Roles</p>
+              <div class="tag-group__items">
                 ${(rule.applicableCategories || [])
                   .map(
                     (cat) =>
@@ -350,20 +323,20 @@ export function renderRuleDetailView(state, ruleId) {
                   .join('')}
               </div>
             </div>
-            <div>
-              <span class="meta-line" style="margin-bottom:0.35rem;">Search Keywords:</span>
-              <div class="meta-line">
+            <div class="tag-group">
+              <p class="tag-group__label">Keywords</p>
+              <div class="tag-group__items">
                 ${(rule.keywords || [])
                   .map(
                     (kw) =>
-                      `<a href="#search?q=${encodeURIComponent(kw)}">${escapeHtml(kw)}</a>`
+                      `<a href="#search?q=${encodeURIComponent(kw)}" class="occupation-link">${escapeHtml(kw)}</a>`
                   )
-                  .join(' <span class="meta-sep">·</span> ')}
+                  .join('')}
               </div>
             </div>
           </section>
 
-          <div class="editorial-note" style="margin-bottom:0;">
+          <div class="editorial-note">
             <strong>Legal Disclaimer:</strong> My Rule Book is an educational and legal-awareness platform. This summary does not constitute legal advice. Always verify current statutory text via official government publications or consult a qualified advocate.
           </div>
         </article>
@@ -371,11 +344,11 @@ export function renderRuleDetailView(state, ruleId) {
         <!-- Statutory Source-First Sidebar Dossier -->
         <aside aria-label="Statutory Reference Dossier">
           <div class="statute-dossier">
-            <h2 class="statute-dossier__title">Statutory Reference Dossier</h2>
+            <h2 class="statute-dossier__title">Legal Details</h2>
             <dl class="dossier-dl">
               <div class="dossier-dl__row">
                 <dt>Rule ID</dt>
-                <dd style="font-family:var(--font-mono);">${escapeHtml(rule.id)}</dd>
+                <dd>${escapeHtml(rule.id)}</dd>
               </div>
               <div class="dossier-dl__row">
                 <dt>Legal Classification</dt>
@@ -407,7 +380,7 @@ export function renderRuleDetailView(state, ruleId) {
               }
               <div class="dossier-dl__row">
                 <dt>Jurisdiction &amp; Applicability</dt>
-                <dd>${escapeHtml(rule.jurisdiction)}<br /><span style="font-size:0.84rem;color:var(--ink-secondary);">${escapeHtml(rule.applicablePersons)}</span></dd>
+                <dd>${escapeHtml(rule.jurisdiction)}<br />${escapeHtml(rule.applicablePersons)}</dd>
               </div>
               <div class="dossier-dl__row">
                 <dt>Effective Date</dt>
@@ -439,18 +412,17 @@ export function renderRuleDetailView(state, ruleId) {
           ${
             relatedRules.length > 0
               ? `
-                <section style="margin-top:2rem;" aria-label="Related legal rules">
-                  <p class="featured-column__kicker">Related Legal Rules</p>
+                <section class="related-rules" aria-label="Related legal rules">
+                  <h2 class="featured-column__kicker">Related Rules</h2>
                   ${relatedRules
                     .map(
                       (rel) => `
                         <div class="featured-item">
                           <div class="meta-line">
                             <span class="class-label class-label--${getClassificationModifier(rel.classification)}">${escapeHtml(rel.classification)}</span>
-                            <span class="meta-sep">·</span>
                             <span>${escapeHtml(rel.sectionNumber)}</span>
                           </div>
-                          <h3 class="featured-item__title" style="font-size:1.05rem;">
+                          <h3 class="featured-item__title">
                             <a href="#rule/${encodeURIComponent(rel.id)}">${escapeHtml(rel.title)}</a>
                           </h3>
                         </div>
@@ -496,33 +468,31 @@ export function renderLegislationDetailView(state, legislationId) {
       <header class="page-header">
         <div class="meta-line">
           <span>${escapeHtml(act.actNumber)}</span>
-          <span class="meta-sep">·</span>
           <span class="jurisdiction-label ${act.jurisdictionType.includes('State') ? 'jurisdiction-label--state' : ''}">
             ${escapeHtml(act.jurisdiction)}
           </span>
-          <span class="meta-sep">·</span>
           <span>Effective ${escapeHtml(formatEditorialDate(act.effectiveDate))}</span>
         </div>
         <h1 class="page-header__title">${escapeHtml(act.shortTitle)}</h1>
         <p class="page-header__desc">${escapeHtml(act.summary)}</p>
       </header>
 
-      <div class="statute-dossier" style="margin-bottom:2rem;">
+      <div class="statute-dossier">
         <h2 class="statute-dossier__title">Source-First Statute Record</h2>
-        <dl class="dossier-dl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
-          <div class="dossier-dl__row" style="border-bottom:0;padding:0;">
+        <dl class="dossier-dl dossier-dl--wide">
+          <div class="dossier-dl__row">
             <dt>Enactment &amp; Commencement</dt>
             <dd>Enacted: ${escapeHtml(formatEditorialDate(act.enactedDate))}<br />Effective: ${escapeHtml(formatEditorialDate(act.effectiveDate))}</dd>
           </div>
-          <div class="dossier-dl__row" style="border-bottom:0;padding:0;">
+          <div class="dossier-dl__row">
             <dt>Current Legal Status</dt>
             <dd>${escapeHtml(act.status)}</dd>
           </div>
-          <div class="dossier-dl__row" style="border-bottom:0;padding:0;">
+          <div class="dossier-dl__row">
             <dt>Repeals / Supersedes</dt>
             <dd>${escapeHtml(act.replaces)}</dd>
           </div>
-          <div class="dossier-dl__row" style="border-bottom:0;padding:0;">
+          <div class="dossier-dl__row">
             <dt>Official Government Publication</dt>
             <dd>
               <a href="${safeExternalUrl(act.officialSourceUrl)}" target="_blank" rel="noopener noreferrer">
@@ -533,13 +503,13 @@ export function renderLegislationDetailView(state, legislationId) {
         </dl>
       </div>
 
-      <section aria-label="Rules traced to this statute">
+      <section class="section-block" aria-label="Rules traced to this statute">
         <div class="section-header">
           <h2 class="section-title">Verified Rules Linked to This Statute (${linkedRules.length})</h2>
         </div>
         ${
           linkedRules.length > 0
-            ? linkedRules.map((rule) => renderRuleRow(rule)).join('')
+            ? renderRuleList(linkedRules)
             : `<p>No citizen rules are currently published under this statute.</p>`
         }
       </section>
@@ -578,12 +548,9 @@ export function renderArticleView(state, articleId) {
         <article>
           <header class="rule-sheet__header">
             <div class="meta-line">
-              <span>${escapeHtml(article.kicker)}</span>
-              <span class="meta-sep">·</span>
+              <span class="kicker">${escapeHtml(article.kicker)}</span>
               <span>${escapeHtml(article.jurisdiction)}</span>
-              <span class="meta-sep">·</span>
               <span>${escapeHtml(formatEditorialDate(article.publishedDate))}</span>
-              <span class="meta-sep">·</span>
               <span>${escapeHtml(article.readTime)}</span>
             </div>
             <h1 class="rule-sheet__title">${escapeHtml(article.title)}</h1>
@@ -604,11 +571,11 @@ export function renderArticleView(state, articleId) {
               : ''
           }
 
-          <div class="prose" style="margin-bottom:2rem;">
+          <div class="prose prose--article">
             ${(article.body || [])
               .map(
                 (para, idx) =>
-                  `<p class="${idx === 0 ? 'drop-cap' : ''}">${escapeHtml(para)}</p>`
+                  `<p${idx === 0 ? ' class="drop-cap"' : ''}>${escapeHtml(para)}</p>`
               )
               .join('')}
           </div>
@@ -619,17 +586,16 @@ export function renderArticleView(state, articleId) {
         </article>
 
         <aside aria-label="Referenced legal rules">
-          <p class="featured-column__kicker">Referenced Statutory Rules</p>
+          <h2 class="featured-column__kicker">Rules in This Article</h2>
           ${relatedRules
             .map(
               (rel) => `
                 <div class="featured-item">
                   <div class="meta-line">
                     <span class="class-label class-label--${getClassificationModifier(rel.classification)}">${escapeHtml(rel.classification)}</span>
-                    <span class="meta-sep">·</span>
                     <span>${escapeHtml(rel.sectionNumber)}</span>
                   </div>
-                  <h3 class="featured-item__title" style="font-size:1.05rem;">
+                  <h3 class="featured-item__title">
                     <a href="#rule/${encodeURIComponent(rel.id)}">${escapeHtml(rel.title)}</a>
                   </h3>
                   <p class="featured-item__summary">${escapeHtml(rel.shortSummary)}</p>

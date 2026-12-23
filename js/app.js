@@ -7,7 +7,6 @@
 
 import {
   escapeHtml,
-  safeExternalUrl,
   formatEditorialDate,
   getClassificationModifier,
   getSavedTheme,
@@ -30,7 +29,7 @@ import {
 } from './navigation.js';
 import { renderCategoryGrid, renderCategoriesView, countDistinctRoles } from './categories.js';
 import {
-  renderRuleRow,
+  renderRuleList,
   renderAllRulesView,
   renderRuleDetailView,
   renderLegislationDetailView,
@@ -44,7 +43,7 @@ import {
   syncNavBookmarkCount,
   initGlobalBookmarkDelegation,
 } from './bookmarks.js';
-import { renderLegalUpdatesView } from './legal-updates.js';
+import { renderLegalUpdatesView, renderUpdateCard } from './legal-updates.js';
 
 const appState = {
   categories: { groups: [], editorialNote: '' },
@@ -94,43 +93,86 @@ async function loadAllData() {
 }
 
 /* ==========================================================================
-   2. Homepage (All 10 Broadsheet Editorial Sections)
+   2. Homepage
    ========================================================================== */
 function renderHomeView(state) {
   const leadArticle = state.articles.find((a) => a.featured) || state.articles[0];
-  const featuredRules = state.rules.filter((r) => r.featured).slice(0, 4);
+  const otherArticles = state.articles.filter((a) => a !== leadArticle);
 
-  const keyRights = state.rules
-    .filter((r) => r.classification === 'Legal Right')
-    .slice(0, 4);
-  const keyDuties = state.rules
-    .filter(
+  // Each rule appears once in the editorial sections, so scrolling always
+  // brings something new.
+  const shown = new Set();
+  const take = (list, count) => {
+    const picked = list.filter((r) => !shown.has(r.id)).slice(0, count);
+    picked.forEach((r) => shown.add(r.id));
+    return picked;
+  };
+
+  const featuredRules = take(state.rules.filter((r) => r.featured), 3);
+  const keyRights = take(
+    state.rules.filter((r) => r.classification === 'Legal Right'),
+    3
+  );
+  const keyDuties = take(
+    state.rules.filter(
       (r) =>
         r.classification === 'Legal Obligation' ||
         r.classification === 'Legal Prohibition'
-    )
-    .slice(0, 4);
-
-  const recentlyVerified = [...state.rules]
-    .filter((r) => r.verificationStatus === 'Verified')
-    .sort((a, b) => String(b.lastVerifiedDate).localeCompare(String(a.lastVerifiedDate)))
-    .slice(0, 5);
+    ),
+    3
+  );
+  const recentlyVerified = take(
+    state.rules
+      .filter((r) => r.verificationStatus === 'Verified')
+      .sort((a, b) => String(b.lastVerifiedDate).localeCompare(String(a.lastVerifiedDate))),
+    3
+  );
 
   const viewCounts = getViewCounts();
+  const popularityScore = (r) =>
+    (Number(viewCounts[r.id]) || 0) * 10 + (30 - (r.priorityRank || 20));
   const popularlyViewed = [...state.rules]
-    .sort((a, b) => {
-      const scoreA = (Number(viewCounts[a.id]) || 0) * 10 + (30 - (a.priorityRank || 20));
-      const scoreB = (Number(viewCounts[b.id]) || 0) * 10 + (30 - (b.priorityRank || 20));
-      return scoreB - scoreA;
-    })
-    .slice(0, 6);
+    .sort((a, b) => popularityScore(b) - popularityScore(a))
+    .slice(0, 5);
 
-  const latestUpdates = state.updates.slice(0, 4);
+  const latestUpdates = state.updates.slice(0, 3);
+
+  const renderRuleMeta = (rule) => `
+    <div class="meta-line">
+      <span class="class-label class-label--${getClassificationModifier(rule.classification)}">${escapeHtml(rule.classification)}</span>
+      <span>${escapeHtml(rule.sectionNumber)}</span>
+    </div>
+  `;
+
+  const renderLedger = (heading, sub, modifier, rules) => `
+    <div class="ledger-col ledger-col--${modifier}">
+      <div class="ledger-col__head">
+        <h3 class="ledger-col__heading">${heading}</h3>
+        <p class="ledger-col__sub">${sub}</p>
+      </div>
+      <ul class="ledger-list">
+        ${rules
+          .map(
+            (r) => `
+              <li class="ledger-list__item">
+                ${renderRuleMeta(r)}
+                <a href="#rule/${encodeURIComponent(r.id)}" class="ledger-list__title">${escapeHtml(r.title)}</a>
+                <p class="ledger-list__desc">${escapeHtml(r.shortSummary)}</p>
+              </li>
+            `
+          )
+          .join('')}
+      </ul>
+    </div>
+  `;
 
   return `
-    <div class="container">
-      <!-- 3. Prominent Editorial Search Bar -->
-      <section class="search-deck" aria-label="Search legal encyclopedia">
+    <section class="hero" aria-label="Search the rule book">
+      <div class="container">
+        <h1 class="hero__title">Find the law that applies to you</h1>
+        <p class="hero__sub">
+          ${state.rules.length} everyday rules from ${state.legislation.length} Indian and Maharashtra laws, explained in plain English.
+        </p>
         <form class="search-form" id="home-search-form" role="search">
           <label for="home-search-input" class="sr-only">
             Search Indian laws, rights, occupations, or legal section numbers
@@ -139,39 +181,27 @@ function renderHomeView(state) {
             type="search"
             id="home-search-input"
             class="search-form__input"
-            placeholder="Search by law, occupation, section, or situation (e.g., Zero FIR, Section 185, tenants, domestic workers)…"
+            placeholder="Try “helmet” or “rent”"
             autocomplete="off"
           />
-          <button type="submit" class="search-form__submit">Search Laws</button>
+          <button type="submit" class="search-form__submit">Search</button>
         </form>
         <div class="search-hints">
-          <span>Quick index:</span>
-          <a href="#search?q=BNS" class="search-hint-btn">BNS 2023</a>
-          <a href="#search?q=Zero%20FIR" class="search-hint-btn">Zero FIR (BNSS 173)</a>
-          <a href="#search?jurisdiction=maharashtra" class="search-hint-btn">Maharashtra Statutes</a>
-          <a href="#search?occupation=Drivers" class="search-hint-btn">Drivers &amp; Riders</a>
-          <a href="#search?occupation=Domestic%20workers" class="search-hint-btn">Domestic Workers</a>
-          <a href="#search?occupation=Tenants" class="search-hint-btn">Tenants &amp; Landlords</a>
+          <a href="#search?q=Zero%20FIR" class="search-hint-btn">Zero FIR</a>
+          <a href="#search?occupation=Drivers" class="search-hint-btn">Drivers</a>
+          <a href="#search?occupation=Tenants" class="search-hint-btn">Tenants</a>
+          <a href="#search?occupation=Domestic%20workers" class="search-hint-btn">Domestic workers</a>
+          <a href="#search?jurisdiction=maharashtra" class="search-hint-btn">Maharashtra laws</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 5. Front Page Hero: Lead Legal Awareness Feature + Featured Legal Rules -->
-      <section class="frontpage-hero" aria-label="Lead report and featured legal rules">
+    <section class="band" aria-label="Lead story and key rules">
+      <div class="container frontpage-hero">
         ${
           leadArticle
             ? `
               <article class="lead-feature">
-                <div class="meta-line">
-                  <span><strong>${escapeHtml(leadArticle.kicker)}</strong></span>
-                  <span class="meta-sep">·</span>
-                  <span>${escapeHtml(leadArticle.jurisdiction)}</span>
-                  <span class="meta-sep">·</span>
-                  <span>${escapeHtml(leadArticle.readTime)}</span>
-                </div>
-                <h1 class="lead-feature__headline">
-                  <a href="#article/${encodeURIComponent(leadArticle.id)}">${escapeHtml(leadArticle.title)}</a>
-                </h1>
-                <p class="lead-feature__deck">${escapeHtml(leadArticle.deck)}</p>
                 ${
                   leadArticle.imageUrl
                     ? `
@@ -179,194 +209,127 @@ function renderHomeView(state) {
                         <img
                           src="${escapeHtml(leadArticle.imageUrl)}"
                           alt="${escapeHtml(leadArticle.imageCaption || leadArticle.title)}"
-                          referrerPolicy="no-referrer"
+                          width="1376"
+                          height="768"
                         />
-                        <figcaption>${escapeHtml(leadArticle.imageCaption || '')}</figcaption>
                       </figure>
                     `
                     : ''
                 }
+                <div class="meta-line">
+                  <span class="kicker">${escapeHtml(leadArticle.kicker)}</span>
+                  <span>${escapeHtml(leadArticle.readTime)}</span>
+                </div>
+                <h2 class="lead-feature__headline">
+                  <a href="#article/${encodeURIComponent(leadArticle.id)}">${escapeHtml(leadArticle.title)}</a>
+                </h2>
+                <p class="lead-feature__deck">${escapeHtml(leadArticle.deck)}</p>
                 <div class="lead-feature__footer">
+                  <a href="#article/${encodeURIComponent(leadArticle.id)}" class="btn btn--primary">Read the article</a>
                   <span class="meta-line">
-                    By ${escapeHtml(leadArticle.author)}
-                    <span class="meta-sep">·</span>
-                    Published ${escapeHtml(formatEditorialDate(leadArticle.publishedDate))}
+                    <span>${escapeHtml(leadArticle.author)}</span>
+                    <span>${escapeHtml(formatEditorialDate(leadArticle.publishedDate))}</span>
                   </span>
-                  <a href="#article/${encodeURIComponent(leadArticle.id)}" class="btn btn--primary">
-                    Read Full Briefing
-                  </a>
                 </div>
               </article>
             `
             : ''
         }
 
-        <aside class="featured-column" aria-label="Featured legal rules">
-          <h2 class="featured-column__kicker">Featured Legal Rules</h2>
+        <aside class="featured-column" aria-label="Key rules">
+          <h2 class="featured-column__kicker">Start with these rules</h2>
           ${featuredRules
-            .map((rule) => {
-              const mod = getClassificationModifier(rule.classification);
-              return `
+            .map(
+              (rule) => `
                 <article class="featured-item">
-                  <div class="meta-line">
-                    <span class="class-label class-label--${mod}">${escapeHtml(rule.classification)}</span>
-                    <span class="meta-sep">·</span>
-                    <span>${escapeHtml(rule.sectionNumber)}</span>
-                    <span class="meta-sep">·</span>
-                    <span>${escapeHtml(rule.jurisdiction)}</span>
-                  </div>
+                  ${renderRuleMeta(rule)}
                   <h3 class="featured-item__title">
                     <a href="#rule/${encodeURIComponent(rule.id)}">${escapeHtml(rule.title)}</a>
                   </h3>
                   <p class="featured-item__summary">${escapeHtml(rule.shortSummary)}</p>
-                  <div class="meta-line">
-                    <a href="#legislation/${encodeURIComponent(rule.legislationId)}">${escapeHtml(rule.applicableLegislation)}</a>
-                  </div>
                 </article>
-              `;
-            })
+              `
+            )
             .join('')}
         </aside>
-      </section>
+      </div>
+    </section>
 
-      <!-- 4. Browse by Public Category -->
-      <section class="section-block" aria-label="Browse by category">
+    <section class="band band--alt" aria-label="Browse by category">
+      <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Browse by Public Category &amp; Occupation</h2>
-            <p class="section-subtitle">
-              Discover laws organized by daily roles across India — from motorists and students to domestic workers, tenants, and shopkeepers.
-            </p>
+            <h2 class="section-title">Browse by Category</h2>
+            <p class="section-subtitle">Pick the part of daily life you need a rule for.</p>
           </div>
-          <a href="#categories" class="section-action">Open Full Category Directory →</a>
+          <a href="#categories" class="section-action">See all roles →</a>
         </div>
-        <div class="editorial-note">
-          <strong>Editorial Scope:</strong> ${escapeHtml(state.categories.editorialNote)}
-        </div>
-        ${renderCategoryGrid(state.categories, state.rules)}
-      </section>
+        ${renderCategoryGrid(state.categories, state.rules, { compact: true })}
+      </div>
+    </section>
 
-      <!-- 6. Important Rights & Responsibilities Ledger -->
-      <section class="section-block" aria-label="Important rights and responsibilities">
+    <section class="band" aria-label="Rights and responsibilities">
+      <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Important Rights &amp; Responsibilities</h2>
-            <p class="section-subtitle">
-              Core statutory protections guaranteed by law alongside binding legal duties and prohibitions.
-            </p>
+            <h2 class="section-title">Rights &amp; Responsibilities</h2>
+            <p class="section-subtitle">What the law protects, and what it demands.</p>
           </div>
-          <a href="#rules" class="section-action">View All ${state.rules.length} Rules →</a>
+          <a href="#rules" class="section-action">All ${state.rules.length} rules →</a>
         </div>
-
         <div class="rights-duties-grid">
-          <div class="ledger-col">
-            <h3 class="ledger-col__heading">Know Your Rights &amp; Protections</h3>
-            <p class="ledger-col__sub">Statutory rights and legal shields enforceable across India and Maharashtra.</p>
-            <ul class="ledger-list">
-              ${keyRights
-                .map(
-                  (r) => `
-                    <li class="ledger-list__item">
-                      <div class="meta-line">
-                        <span class="class-label class-label--right">${escapeHtml(r.classification)}</span>
-                        <span class="meta-sep">·</span>
-                        <span>${escapeHtml(r.sectionNumber)}</span>
-                      </div>
-                      <a href="#rule/${encodeURIComponent(r.id)}" class="ledger-list__title">${escapeHtml(r.title)}</a>
-                      <p class="ledger-list__desc">${escapeHtml(r.shortSummary)}</p>
-                    </li>
-                  `
-                )
-                .join('')}
-            </ul>
-          </div>
-
-          <div class="ledger-col">
-            <h3 class="ledger-col__heading">Know Your Duties &amp; Prohibitions</h3>
-            <p class="ledger-col__sub">Mandatory legal obligations and statutory prohibitions carrying penalties.</p>
-            <ul class="ledger-list">
-              ${keyDuties
-                .map(
-                  (r) => `
-                    <li class="ledger-list__item">
-                      <div class="meta-line">
-                        <span class="class-label class-label--${getClassificationModifier(r.classification)}">${escapeHtml(r.classification)}</span>
-                        <span class="meta-sep">·</span>
-                        <span>${escapeHtml(r.sectionNumber)}</span>
-                      </div>
-                      <a href="#rule/${encodeURIComponent(r.id)}" class="ledger-list__title">${escapeHtml(r.title)}</a>
-                      <p class="ledger-list__desc">${escapeHtml(r.shortSummary)}</p>
-                    </li>
-                  `
-                )
-                .join('')}
-            </ul>
-          </div>
+          ${renderLedger('Rights', 'Protections the law gives people.', 'rights', keyRights)}
+          ${renderLedger('Duties and prohibitions', 'What the law requires or forbids.', 'duties', keyDuties)}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 7. Recently Added or Verified Rules & 10. Popularly Viewed Rules -->
-      <section class="section-block" aria-label="Recently verified and popularly viewed rules">
-        <div class="two-col-asymmetric">
-          <div>
-            <div class="section-header">
-              <div>
-                <h2 class="section-title">Recently Verified Rules</h2>
-                <p class="section-subtitle">Cross-checked against India Code and Gazette commencement notices.</p>
-              </div>
-              <a href="#search?sort=verified-desc" class="section-action">All Verified →</a>
-            </div>
-            ${recentlyVerified.map((rule) => renderRuleRow(rule)).join('')}
+    <section class="band band--alt" aria-label="Recently verified and popular rules">
+      <div class="container two-col-asymmetric">
+        <div>
+          <div class="section-header">
+            <h2 class="section-title">Recently Verified</h2>
+            <a href="#search?sort=verified-desc" class="section-action">See more →</a>
           </div>
-
-          <aside aria-label="Popularly viewed rules">
-            <div class="section-header">
-              <h2 class="section-title">Popularly Viewed</h2>
-              <a href="#search?sort=popular" class="section-action">Full Ranking →</a>
-            </div>
-            <ol class="ranked-list">
-              ${popularlyViewed
-                .map(
-                  (rule, index) => `
-                    <li class="ranked-list__item">
-                      <span class="ranked-list__num">${String(index + 1).padStart(2, '0')}</span>
-                      <div>
-                        <a href="#rule/${encodeURIComponent(rule.id)}" class="ranked-list__title">
-                          ${escapeHtml(rule.title)}
-                        </a>
-                        <div class="meta-line">
-                          <span class="class-label class-label--${getClassificationModifier(rule.classification)}">${escapeHtml(rule.classification)}</span>
-                          <span class="meta-sep">·</span>
-                          <span>${escapeHtml(rule.sectionNumber)}</span>
-                        </div>
-                      </div>
-                    </li>
-                  `
-                )
-                .join('')}
-            </ol>
-          </aside>
+          ${renderRuleList(recentlyVerified)}
         </div>
-      </section>
 
-      <!-- 8. Legal Awareness Articles -->
-      <section class="section-block" aria-label="Legal awareness articles">
+        <aside aria-label="Popular rules">
+          <div class="section-header">
+            <h2 class="section-title">Most Viewed</h2>
+            <a href="#search?sort=popular" class="section-action">Full list →</a>
+          </div>
+          <ol class="ranked-list">
+            ${popularlyViewed
+              .map(
+                (rule, index) => `
+                  <li class="ranked-list__item">
+                    <span class="ranked-list__num" aria-hidden="true">${index + 1}</span>
+                    <div>
+                      <a href="#rule/${encodeURIComponent(rule.id)}" class="ranked-list__title">${escapeHtml(rule.title)}</a>
+                      ${renderRuleMeta(rule)}
+                    </div>
+                  </li>
+                `
+              )
+              .join('')}
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Articles">
+      <div class="container">
         <div class="section-header">
-          <div>
-            <h2 class="section-title">Legal Awareness Briefings</h2>
-            <p class="section-subtitle">
-              Plain-English essays unpacking statutory reforms, state property rules, and everyday citizen rights.
-            </p>
-          </div>
+          <h2 class="section-title">Law Explained</h2>
         </div>
         <div class="articles-grid">
-          ${state.articles
+          ${otherArticles
             .map(
               (art) => `
                 <article class="article-card">
                   <div class="meta-line">
-                    <span>${escapeHtml(art.kicker)}</span>
-                    <span class="meta-sep">·</span>
+                    <span class="kicker">${escapeHtml(art.kicker)}</span>
                     <span>${escapeHtml(art.readTime)}</span>
                   </div>
                   <h3 class="article-card__title">
@@ -374,8 +337,6 @@ function renderHomeView(state) {
                   </h3>
                   <p class="article-card__deck">${escapeHtml(art.deck)}</p>
                   <div class="meta-line">
-                    <span>${escapeHtml(art.jurisdiction)}</span>
-                    <span class="meta-sep">·</span>
                     <span>${escapeHtml(formatEditorialDate(art.publishedDate))}</span>
                   </div>
                 </article>
@@ -383,52 +344,23 @@ function renderHomeView(state) {
             )
             .join('')}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 9. Latest Legal Updates -->
-      <section class="section-block" aria-label="Latest legal updates">
+    <section class="band band--alt" aria-label="Latest legal updates">
+      <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Latest Legal Updates &amp; Gazette Watch</h2>
-            <p class="section-subtitle">
-              Verified statutory commencements, rule revisions, and Maharashtra regulatory updates.
-            </p>
+            <h2 class="section-title">Legal Updates</h2>
+            <p class="section-subtitle">New laws and amendments, latest first.</p>
           </div>
-          <a href="#updates" class="section-action">All Legal Updates →</a>
+          <a href="#updates" class="section-action">All updates →</a>
         </div>
-        <div>
-          ${latestUpdates
-            .map((u) => {
-              const isUnverified = u.verificationStatus !== 'Verified';
-              return `
-                <article class="update-entry">
-                  <div class="meta-line">
-                    <span><strong>${escapeHtml(u.type)}</strong></span>
-                    <span class="meta-sep">·</span>
-                    <span>${escapeHtml(u.jurisdiction)}</span>
-                    <span class="meta-sep">·</span>
-                    <span>Effective: ${escapeHtml(formatEditorialDate(u.effectiveDate))}</span>
-                    <span class="meta-sep">·</span>
-                    <span class="verify-flag ${isUnverified ? 'verify-flag--required' : 'verify-flag--verified'}">
-                      ${isUnverified ? 'Verification Required' : 'Verified'}
-                    </span>
-                  </div>
-                  <h3 class="update-entry__title" style="font-size:1.18rem;">
-                    <a href="#updates">${escapeHtml(u.title)}</a>
-                  </h3>
-                  <p class="update-entry__summary">${escapeHtml(u.summary)}</p>
-                  <div class="meta-line">
-                    <span>${escapeHtml(u.applicableLegislation)}</span>
-                    <span class="meta-sep">·</span>
-                    <a href="${safeExternalUrl(u.officialSourceUrl)}" target="_blank" rel="noopener noreferrer">Official Source ↗</a>
-                  </div>
-                </article>
-              `;
-            })
-            .join('')}
+        <div class="card-list">
+          ${latestUpdates.map((u) => renderUpdateCard(u, state.rules, { headingLevel: 3 })).join('')}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   `;
 }
 
@@ -482,11 +414,6 @@ function renderAboutView(state) {
   return `
     <div class="container">
       <header class="page-header">
-        <div class="meta-line">
-          <span>Editorial Charter &amp; Legal Accuracy Standards</span>
-          <span class="meta-sep">·</span>
-          <span>India &amp; Maharashtra Edition</span>
-        </div>
         <h1 class="page-header__title">About MY RULE BOOK</h1>
         <p class="page-header__desc">
           “Every person should understand the laws that affect their everyday life.” MY RULE BOOK combines the clarity of a classic newspaper with the rigor of a source-verified legal encyclopedia.
@@ -498,7 +425,7 @@ function renderAboutView(state) {
           <section class="rule-section">
             <h2 class="rule-section__heading">Purpose &amp; Public Mission</h2>
             <div class="prose">
-              <p class="drop-cap">
+              <p>
                 Ordinary Indian citizens interact with statutory law every single day — riding a scooter to work, signing a rental agreement in Pune or Mumbai, employing or working as domestic help, buying household appliances, or seeking help at a police station. Yet primary statutes are scattered across dense Gazette documents and specialized legal portals.
               </p>
               <p>
@@ -543,7 +470,7 @@ function renderAboutView(state) {
         </div>
 
         <aside>
-          <div class="statute-dossier" style="margin-bottom:1.5rem;">
+          <div class="statute-dossier">
             <h2 class="statute-dossier__title">Edition Coverage</h2>
             <dl class="dossier-dl">
               <div class="dossier-dl__row">
@@ -567,7 +494,7 @@ function renderAboutView(state) {
 
           <div class="verification-warning-box">
             <h2 class="verification-warning-box__title">Official Legal Disclaimer</h2>
-            <p style="margin:0;font-size:0.92rem;line-height:1.6;">
+            <p>
               My Rule Book is an educational and legal-awareness platform intended to simplify information about Indian laws, rights, and responsibilities. The content is provided for general informational purposes and does not constitute legal advice. Legal provisions may change through amendments, notifications, and judicial interpretations. Always refer to the latest official legislation or consult a qualified legal professional for specific legal matters.
             </p>
           </div>
@@ -679,16 +606,16 @@ function applyTheme(theme) {
 
   themeButtons.forEach((btn) => {
     btn.setAttribute('aria-pressed', String(isDark));
-    btn.textContent = isDark ? 'Newsprint' : 'Night Ink';
+    btn.textContent = isDark ? 'Light mode' : 'Dark mode';
     btn.setAttribute(
       'aria-label',
-      isDark ? 'Switch to Newsprint light reading mode' : 'Switch to Night Ink dark reading mode'
+      isDark ? 'Switch to light mode' : 'Switch to dark mode'
     );
   });
 
   const themeMeta = document.getElementById('theme-color-meta');
   if (themeMeta) {
-    themeMeta.setAttribute('content', isDark ? '#161513' : '#F6F2E9');
+    themeMeta.setAttribute('content', isDark ? '#17245B' : '#15266F');
   }
 }
 

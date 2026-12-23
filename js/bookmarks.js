@@ -9,7 +9,7 @@ import {
   toggleBookmark,
   clearRecentlyViewed,
 } from './storage.js';
-import { renderRuleRow } from './rules.js';
+import { renderRuleList } from './rules.js';
 
 export function syncNavBookmarkCount() {
   const count = getBookmarks().length;
@@ -41,16 +41,9 @@ export function renderBookmarksView(state) {
   return `
     <div class="container">
       <header class="page-header">
-        <div class="meta-line">
-          <span>Personal Legal Desk</span>
-          <span class="meta-sep">·</span>
-          <span>Stored Locally on This Device</span>
-          <span class="meta-sep">·</span>
-          <span>Available Offline</span>
-        </div>
         <h1 class="page-header__title">Bookmarks &amp; Reading History</h1>
         <p class="page-header__desc">
-          Save essential laws, statutory rights, and emergency procedures for rapid reference anytime — including when your device is offline.
+          Rules you save stay on this device and open without internet.
         </p>
       </header>
 
@@ -65,12 +58,12 @@ export function renderBookmarksView(state) {
 
         ${
           savedRules.length > 0
-            ? savedRules.map((rule) => renderRuleRow(rule)).join('')
+            ? renderRuleList(savedRules)
             : `
               <div class="empty-state">
                 <h3 class="empty-state__title">No rules bookmarked yet</h3>
                 <p class="empty-state__desc">
-                  Click “Bookmark” on any rule — such as Zero FIR rights, Section 185 traffic rules, or Maharashtra Rent Control registration — to keep it pinned here for instant offline access.
+                  Tap “Save” on any rule — such as Zero FIR rights, Section 185 traffic rules, or Maharashtra Rent Control registration — to keep it pinned here for instant offline access.
                 </p>
                 <a href="#rules" class="btn btn--primary">Explore Verified Rules</a>
               </div>
@@ -93,8 +86,8 @@ export function renderBookmarksView(state) {
 
         ${
           recentRules.length > 0
-            ? recentRules.map((rule) => renderRuleRow(rule)).join('')
-            : `<p style="color:var(--ink-muted);">You have not opened any individual rule sheets yet.</p>`
+            ? renderRuleList(recentRules)
+            : `<p>You have not opened any individual rule sheets yet.</p>`
         }
       </section>
     </div>
@@ -129,7 +122,7 @@ export function initGlobalBookmarkDelegation(onBookmarksChanged) {
         el.setAttribute('aria-pressed', String(saved));
         if (el.classList.contains('bookmark-inline-btn')) {
           el.classList.toggle('bookmark-inline-btn--saved', saved);
-          el.textContent = saved ? 'Saved' : 'Bookmark';
+          el.querySelector('.bookmark-inline-btn__label').textContent = saved ? 'Saved' : 'Save';
         } else {
           el.classList.toggle('btn--saved', saved);
           el.classList.toggle('btn--primary', !saved);

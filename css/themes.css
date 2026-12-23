@@ -1,111 +1,99 @@
 /* ==========================================================================
-   MY RULE BOOK — Newsprint Themes & Typographic Scale Tokens
-   Light Mode (Archival Newsprint) & Dark Mode (Night Ink)
+   MY RULE BOOK — Colour, type and spacing tokens
+   Newsprint white, royal ink blue, marigold accent. Light and dark.
    ========================================================================== */
 
 :root,
 [data-theme="light"] {
-  /* 60% Dominant Canvas & 30% Structural Surfaces */
-  --bg-paper: #F6F2E9;
-  --bg-surface: #EFEAE0;
-  --bg-elevated: #FAF8F3;
-  --bg-inset: #E8E1D4;
+  color-scheme: light;
 
-  /* Printer's Ink Typography */
-  --ink-primary: #141311;
-  --ink-body: #2A2723;
-  --ink-secondary: #4C4740;
-  --ink-muted: #686158;
+  --bg-paper: #F5F4F0;
+  --bg-surface: #ECEBE5;
+  --bg-elevated: #FFFFFF;
+  --bg-band: #FFFFFF;
 
-  /* Editorial Hairline & Double Rules */
-  --rule-hairline: #D2C9BA;
-  --rule-medium: #9C9283;
-  --rule-heavy: #141311;
+  --ink-primary: #14161F;
+  --ink-body: #2B2E3A;
+  --ink-secondary: #4B4F5E;
+  --ink-muted: #636776;
 
-  /* 10% Curatorial Ink Accents (WCAG AA on #F6F2E9) */
-  --accent-primary: #1B3B5A;
-  --accent-primary-hover: #12283E;
-  --accent-ink-prohibition: #8B1E1E;
-  --accent-ink-right: #184E3B;
-  --accent-ink-obligation: #1B3B5A;
-  --accent-ink-consequence: #7B4411;
-  --accent-ink-practice: #444B54;
-  --accent-ink-warning: #7D3F08;
-  --accent-bg-warning: #EFE4CE;
+  --rule-hairline: #DEDCD4;
+  --rule-medium: #8E8F98;
+  --rule-heavy: #14161F;
 
-  /* Subtle archival newsprint grain texture */
-  --paper-grain-opacity: 0.032;
+  /* Brand */
+  --brand: #1F3699;
+  --brand-deep: #15266F;
+  --brand-soft: #C9D2F5;
+  --on-brand: #FFFFFF;
+  --marigold: #F6B026;
 
-  /* Typography Families (Strict 2+1 Rule) */
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --accent-primary: #1F3699;
+  --accent-primary-hover: #15266F;
 
-  /* Focus ring & interactive states */
-  --focus-ring: #1B3B5A;
-  --selection-bg: #141311;
-  --selection-ink: #F6F2E9;
-  --body-letter-spacing: 0em;
+  /* One ink per legal classification */
+  --accent-ink-prohibition: #A3201D;
+  --accent-ink-right: #14603F;
+  --accent-ink-obligation: #1F3699;
+  --accent-ink-consequence: #874206;
+  --accent-ink-practice: #4A4F5C;
+  --accent-ink-warning: #7A4300;
+  --accent-bg-warning: #FFF1CF;
+  --tint: 9%;
+
+  --shadow-card: 0 1px 2px rgba(20, 22, 31, 0.05);
+  --shadow-card-hover: 0 6px 20px rgba(20, 22, 31, 0.1);
+
+  /* Newsreader carries headlines and long reading; Libre Franklin the rest */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius: 10px;
+  --radius-small: 6px;
+  --focus-ring: #1F3699;
 }
 
 [data-theme="dark"] {
-  /* Warm Obsidian Newsprint — Dark Reading Mode */
-  --bg-paper: #161513;
-  --bg-surface: #1E1C19;
-  --bg-elevated: #24211D;
-  --bg-inset: #2A2722;
+  color-scheme: dark;
 
-  /* High-legibility Ivory Ink with optical compensation */
-  --ink-primary: #EFEAE1;
-  --ink-body: #DAD3C7;
-  --ink-secondary: #B5ADA0;
-  --ink-muted: #928A7E;
+  --bg-paper: #11131B;
+  --bg-surface: #232634;
+  --bg-elevated: #1B1E2A;
+  --bg-band: #171A24;
 
-  /* Rules */
-  --rule-hairline: #34302A;
-  --rule-medium: #585249;
-  --rule-heavy: #D9D2C5;
+  --ink-primary: #F3F2EE;
+  --ink-body: #D9DAE0;
+  --ink-secondary: #B6B9C5;
+  --ink-muted: #989CAB;
 
-  /* Accessible Dark-Mode Curatorial Accents (WCAG AA on #161513) */
-  --accent-primary: #8AB4D8;
-  --accent-primary-hover: #A8CBE8;
-  --accent-ink-prohibition: #E48C8C;
-  --accent-ink-right: #79C7A8;
-  --accent-ink-obligation: #8AB4D8;
-  --accent-ink-consequence: #E0AE75;
-  --accent-ink-practice: #AEB6BF;
-  --accent-ink-warning: #E5B472;
-  --accent-bg-warning: #2A2217;
+  --rule-hairline: #303445;
+  --rule-medium: #767B8E;
+  --rule-heavy: #E4E3DE;
 
-  --paper-grain-opacity: 0.025;
+  --brand: #22357F;
+  --brand-deep: #17245B;
+  --brand-soft: #BECAF5;
 
-  --focus-ring: #8AB4D8;
-  --selection-bg: #EFEAE1;
-  --selection-ink: #161513;
-  --body-letter-spacing: 0.01em;
+  --accent-primary: #A3B5FF;
+  --accent-primary-hover: #C3CFFF;
+
+  --accent-ink-prohibition: #FF9D95;
+  --accent-ink-right: #7FD3A8;
+  --accent-ink-obligation: #A3B5FF;
+  --accent-ink-consequence: #F0B27A;
+  --accent-ink-practice: #B9BECB;
+  --accent-ink-warning: #F5C26B;
+  --accent-bg-warning: #33290F;
+  --tint: 16%;
+
+  --shadow-card: none;
+  --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.4);
+
+  --focus-ring: #A3B5FF;
 }
 
-/* Adjustable Reading Font Sizes (Persisted in localStorage) */
-[data-font-size="small"] {
-  --text-base: 0.9375rem;   /* 15px */
-  --text-lead: 1.0625rem;
-  --line-height-body: 1.65;
-}
-
-[data-font-size="medium"] {
-  --text-base: 1.0625rem;   /* 17px */
-  --text-lead: 1.1875rem;
-  --line-height-body: 1.72;
-}
-
-[data-font-size="large"] {
-  --text-base: 1.1875rem;   /* 19px */
-  --text-lead: 1.3125rem;
-  --line-height-body: 1.78;
-}
-
-[data-font-size="xlarge"] {
-  --text-base: 1.3125rem;   /* 21px */
-  --text-lead: 1.4375rem;
-  --line-height-body: 1.82;
-}
+/* Reading size scales the root, so every rem-based size follows it */
+[data-font-size="small"]  { font-size: 93.75%; }
+[data-font-size="medium"] { font-size: 100%; }
+[data-font-size="large"]  { font-size: 112.5%; }
+[data-font-size="xlarge"] { font-size: 125%; }

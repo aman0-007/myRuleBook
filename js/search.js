@@ -5,7 +5,7 @@
  */
 
 import { escapeHtml, getViewCounts } from './storage.js';
-import { renderRuleRow } from './rules.js';
+import { renderRuleList } from './rules.js';
 
 export const CLASSIFICATIONS = [
   'Legal Obligation',
@@ -176,16 +176,9 @@ export function renderSearchView(state, initialQuery = {}) {
   return `
     <div class="container">
       <header class="page-header">
-        <div class="meta-line">
-          <span>Legal Encyclopedia Lookup</span>
-          <span class="meta-sep">·</span>
-          <span>Instant Client-Side Index</span>
-          <span class="meta-sep">·</span>
-          <span>${state.rules.length} Statutory &amp; Civic Entries</span>
-        </div>
-        <h1 class="page-header__title">Search Indian Laws, Rights &amp; Duties</h1>
+        <h1 class="page-header__title">Search the Rule Book</h1>
         <p class="page-header__desc">
-          Search instantly by rule title, occupation (e.g., Drivers, Domestic workers, Tenants), section number (e.g., Section 185, BNSS 173), legislation, keywords, or everyday situations.
+          Search by topic, role, law or section number.
         </p>
       </header>
 
@@ -197,13 +190,13 @@ export function renderSearchView(state, initialQuery = {}) {
             id="live-search-input"
             class="search-form__input"
             value="${escapeHtml(q)}"
-            placeholder="Try: Zero FIR, drunk driving, Maharashtra rent, helmet, POSH, senior citizens, Section 63…"
+            placeholder="Topic, role or section"
             autocomplete="off"
           />
           <button type="submit" class="search-form__submit">Search</button>
         </form>
         <div class="search-hints" aria-label="Quick search examples">
-          <span>Common lookups:</span>
+          <span>Try:</span>
           <button type="button" class="search-hint-btn" data-quick-query="Zero FIR">Zero FIR</button>
           <button type="button" class="search-hint-btn" data-quick-query="Maharashtra">Maharashtra laws</button>
           <button type="button" class="search-hint-btn" data-quick-query="Section 185">Section 185</button>
@@ -215,7 +208,7 @@ export function renderSearchView(state, initialQuery = {}) {
 
       <section class="filter-toolbar" aria-label="Search filters">
         <div class="filter-group">
-          <label for="filter-group">Public Category</label>
+          <label for="filter-group">Category</label>
           <select id="filter-group" class="filter-select">
             <option value="">All Categories</option>
             ${groups
@@ -228,9 +221,9 @@ export function renderSearchView(state, initialQuery = {}) {
         </div>
 
         <div class="filter-group">
-          <label for="filter-occupation">Occupation / Role</label>
+          <label for="filter-occupation">Role</label>
           <select id="filter-occupation" class="filter-select">
-            <option value="">All Occupations &amp; Roles</option>
+            <option value="">All Roles</option>
             ${allOccupations
               .map(
                 (occ) =>
@@ -241,9 +234,9 @@ export function renderSearchView(state, initialQuery = {}) {
         </div>
 
         <div class="filter-group">
-          <label for="filter-classification">Legal Classification</label>
+          <label for="filter-classification">Type of rule</label>
           <select id="filter-classification" class="filter-select">
-            <option value="">All Classifications</option>
+            <option value="">All Types</option>
             ${CLASSIFICATIONS.map(
               (c) => `<option value="${escapeHtml(c)}" ${classification === c ? 'selected' : ''}>${escapeHtml(c)}</option>`
             ).join('')}
@@ -251,9 +244,9 @@ export function renderSearchView(state, initialQuery = {}) {
         </div>
 
         <div class="filter-group">
-          <label for="filter-jurisdiction">Jurisdiction &amp; Sort</label>
+          <label for="filter-jurisdiction">Jurisdiction</label>
           <select id="filter-jurisdiction" class="filter-select">
-            <option value="" ${jurisdiction === '' ? 'selected' : ''}>All Jurisdictions (India + Maharashtra)</option>
+            <option value="" ${jurisdiction === '' ? 'selected' : ''}>All India and state</option>
             <option value="central" ${jurisdiction === 'central' ? 'selected' : ''}>Central — Whole of India</option>
             <option value="maharashtra" ${jurisdiction === 'maharashtra' ? 'selected' : ''}>State of Maharashtra Only</option>
             <option value="advisory" ${jurisdiction === 'advisory' ? 'selected' : ''}>Advisory Good Practice</option>
@@ -265,22 +258,22 @@ export function renderSearchView(state, initialQuery = {}) {
         <span id="search-results-count">
           Showing <strong>${results.length}</strong> ${results.length === 1 ? 'rule' : 'rules'}${q ? ` matching “${escapeHtml(q)}”` : ''}
         </span>
-        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-          <label for="filter-sort" style="font-size:0.75rem;">Sort:</label>
-          <select id="filter-sort" class="filter-select" style="width:auto;min-height:34px;padding:0.25rem 0.55rem;font-size:0.82rem;">
-            <option value="relevance" ${sortBy === 'relevance' ? 'selected' : ''}>Relevance / Editorial Order</option>
+        <div class="results-bar__sort">
+          <label for="filter-sort">Sort</label>
+          <select id="filter-sort" class="filter-select">
+            <option value="relevance" ${sortBy === 'relevance' ? 'selected' : ''}>Relevance</option>
             <option value="verified-desc" ${sortBy === 'verified-desc' ? 'selected' : ''}>Recently Verified</option>
             <option value="popular" ${sortBy === 'popular' ? 'selected' : ''}>Most Viewed</option>
             <option value="title-asc" ${sortBy === 'title-asc' ? 'selected' : ''}>Title (A–Z)</option>
           </select>
-          <button type="button" id="reset-search-filters" class="util-btn">Reset Filters</button>
+          <button type="button" id="reset-search-filters" class="util-btn">Reset</button>
         </div>
       </div>
 
       <div id="search-results-list">
         ${
           results.length > 0
-            ? results.map((rule) => renderRuleRow(rule)).join('')
+            ? renderRuleList(results)
             : renderEmptySearchState(q)
         }
       </div>
@@ -357,7 +350,7 @@ export function bindSearchEvents(state) {
 
     resultsList.innerHTML =
       matches.length > 0
-        ? matches.map((rule) => renderRuleRow(rule)).join('')
+        ? renderRuleList(matches)
         : renderEmptySearchState(options.query.trim());
 
     const emptyReset = document.getElementById('empty-reset-btn');

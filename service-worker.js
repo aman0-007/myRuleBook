@@ -7,7 +7,7 @@
 // `vite build` replaces CACHE_VERSION and PRECACHE_STATIC_URLS in dist/ with a
 // content hash and the real (hashed) file names. The values below apply when the
 // source files are served directly; bump the version when changing them.
-const CACHE_VERSION = 'mrb-v1.1.0';
+const CACHE_VERSION = 'mrb-v1.2.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
@@ -15,6 +15,12 @@ const PRECACHE_STATIC_URLS = [
   './',
   './index.html',
   './manifest.json',
+  './css/fonts.css',
+  './css/fonts/newsreader-latin-wght-normal.woff2',
+  './css/fonts/newsreader-latin-wght-italic.woff2',
+  './css/fonts/newsreader-latin-ext-wght-normal.woff2',
+  './css/fonts/libre-franklin-latin-wght-normal.woff2',
+  './css/fonts/libre-franklin-latin-ext-wght-normal.woff2',
   './css/themes.css',
   './css/style.css',
   './css/responsive.css',
@@ -27,6 +33,8 @@ const PRECACHE_STATIC_URLS = [
   './js/search.js',
   './js/storage.js',
   './assets/icons/icon.svg',
+  './assets/icons/favicon.svg',
+  './assets/icons/favicon.ico',
   './assets/icons/pwa-192x192.png',
   './assets/icons/pwa-512x512.png',
   './assets/icons/pwa-maskable-512x512.png',
@@ -134,7 +142,7 @@ self.addEventListener('fetch', (event) => {
           const cached = await caches.match(indexFallbackUrl);
           if (cached) return cached;
           return new Response(
-            '<!doctype html><html><body style="font-family:Georgia,serif;padding:2rem;background:#F6F2E9;color:#141311;"><h1>MY RULE BOOK — Offline</h1><p>This page is not cached yet. Reconnect once to cache the full edition for offline use.</p></body></html>',
+            '<!doctype html><html><body style="font-family:Georgia,serif;padding:2rem;background:#F5F4F0;color:#14161F;"><h1>MY RULE BOOK — Offline</h1><p>This page is not cached yet. Reconnect once to cache the full edition for offline use.</p></body></html>',
             { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
         })
@@ -142,13 +150,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Static Assets & Google Fonts: Stale-While-Revalidate / Cache-First
+  // 3. Static assets, fonts included: serve from cache, refresh in the background
   const isSameOriginAsset = url.origin === self.location.origin;
-  const isFontOrigin =
-    url.origin === 'https://fonts.googleapis.com' ||
-    url.origin === 'https://fonts.gstatic.com';
-
-  if (isSameOriginAsset || isFontOrigin) {
+  if (isSameOriginAsset) {
     event.respondWith(
       caches.match(request, MATCH_OPTIONS).then((cached) => {
         const networkFetch = fetch(request)
