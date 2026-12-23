@@ -443,7 +443,7 @@
       "id": "MRB-POSH-004",
       "title": "Protection against workplace sexual harassment — including for domestic workers",
       "categoryGroupIds": ["household-domestic", "professional-business"],
-      "applicableCategories": ["Domestic workers", "Maids", "Housekeepers", "Cooks", "Caretakers", "Employees", "Employers", "Office professionals", "Factory workers", "Business owners"],
+      "applicableCategories": ["Domestic workers", "Maids", "Housekeepers", "Cooks", "Caretakers", "Employees", "Employers", "Office professionals", "Factory workers", "Construction workers", "Business owners"],
       "applicablePersons": "All women working in organized or unorganized workplaces, explicitly including domestic workers employed in private households, and all employers",
       "jurisdiction": "Whole of India",
       "jurisdictionType": "Central",
@@ -694,40 +694,40 @@
       "title": "Working hours, paid weekly holiday, and double-rate overtime in Maharashtra shops and commercial establishments",
       "categoryGroupIds": ["professional-business"],
       "applicableCategories": ["Employees", "Employers", "Shopkeepers", "Business owners", "Office professionals", "Security guards"],
-      "applicablePersons": "Workers and employers in shops and commercial establishments employing 10 or more workers within the State of Maharashtra",
+      "applicablePersons": "Workers and employers in shops and commercial establishments employing 20 or more workers within the State of Maharashtra (threshold raised from 10 by the 2025 amendment)",
       "jurisdiction": "State of Maharashtra",
       "jurisdictionType": "State (Maharashtra)",
       "keywords": ["working hours", "overtime", "weekly off", "Maharashtra Shops and Establishments Act", "Section 12", "Section 14", "shopkeepers", "double wages"],
-      "shortSummary": "In Maharashtra establishments covered by the Act (10+ workers), daily work cannot exceed 9 hours (48 hours/week), workers get at least one paid weekly holiday, and overtime must be paid at twice the ordinary wage rate.",
-      "detailedExplanation": "Under the Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017 (which applies in full to establishments with 10 or more workers; smaller establishments file simple intimation under Section 7), Section 12 stipulates that no adult worker shall be required or allowed to work more than 9 hours in any day and 48 hours in any week, with a rest interval of at least half an hour after 5 continuous hours of work. Under Section 14, every worker is entitled to at least one paid weekly holiday, and under Section 15, any work beyond 9 hours a day or 48 hours a week must be paid at twice the ordinary rate of wages (subject to quarterly overtime limits).",
+      "shortSummary": "In Maharashtra establishments covered by the Act (20+ workers since the 2025 amendment), daily work cannot exceed 10 hours (48 hours/week), workers get at least one paid weekly holiday, and overtime must be paid at twice the ordinary wage rate.",
+      "detailedExplanation": "The Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017 was amended in 2025, first by Ordinance No. VIII of 2025 and then by an amending Bill (L.A. Bill No. LXXXIX of 2025), with effect from 1 October 2025. The amendment raised the threshold for full application of the Act from 10 to 20 workers; smaller establishments give an intimation of their business instead of registering. The maximum working day rose from 9 to 10 hours, while the weekly limit stays at 48 hours. A rest interval of at least half an hour is now due after 6 continuous hours of work (previously 5), and the daily spread-over may extend to 12 hours. Workers remain entitled to a paid weekly holiday, and overtime is paid at twice the ordinary rate of wages, with the quarterly overtime cap raised from 125 to 144 hours. MY RULE BOOK has not yet checked this entry line by line against the consolidated Act, so confirm the current text and section numbers before relying on it.",
       "shouldDo": [
-        "Employers in Maharashtra with 10+ workers must register online under Section 6, maintain attendance/wage registers, grant a paid weekly off, and pay 2x overtime wages.",
-        "Establishments with fewer than 10 workers in Maharashtra must still submit online intimation under Section 7."
+        "Employers in Maharashtra with 20+ workers must register online, maintain attendance/wage registers, grant a paid weekly off, and pay 2x overtime wages.",
+        "Establishments with fewer than 20 workers in Maharashtra must still submit an online intimation of their business."
       ],
       "shouldNotDo": [
-        "Require covered workers to work continuously for more than 5 hours without a rest break or deny paid weekly holidays.",
+        "Require covered workers to work continuously for more than 6 hours without a rest break or deny paid weekly holidays.",
         "Apply Maharashtra-specific thresholds to shops located in other states — every Indian state enacts its own Shops and Establishments Act."
       ],
       "rightsAndProtections": [
         "At least one paid day off every week with no deduction from monthly wages.",
-        "Double ordinary wage rate for permitted overtime hours (capped at 125 hours per quarter under Section 15).",
+        "Double ordinary wage rate for permitted overtime hours (capped at 144 hours per quarter under Section 15, raised from 125 in 2025).",
         "Entitlement to earned leave, casual leave, and festival holidays under Section 18."
       ],
       "relevantProvision": "Sections 12, 14 & 15 — Daily/weekly working hours, weekly holiday, and overtime wages",
       "legislationId": "msea-2017",
-      "applicableLegislation": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "applicableLegislation": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017 (as amended in 2025)",
       "sectionNumber": "Sections 12, 14 & 15",
-      "supersededProvision": "Replaces the Maharashtra Shops and Establishments Act, 1948",
+      "supersededProvision": "Replaces the Maharashtra Shops and Establishments Act, 1948. Before 1 October 2025 the limits were 9 hours a day, 125 overtime hours a quarter, and a 10-worker threshold.",
       "classification": "Legal Obligation",
       "possibleConsequences": "Under Section 29, contravention of the Act or Rules is punishable with a fine extending up to ₹1,00,000, and for continuing contravention, an additional fine up to ₹2,000 per day.",
-      "practicalExample": "A retail showroom in Nagpur with 18 employees schedules staff for 11-hour shifts six days a week during the festive season without paying overtime. Under Sections 12 and 15 of the Maharashtra Shops and Establishments Act, 2017, the extra 2 hours per day must be compensated at double the ordinary hourly wage.",
+      "practicalExample": "A retail showroom in Nagpur with 25 employees schedules staff for 11-hour shifts six days a week during the festive season without paying overtime. Those shifts exceed both the 10-hour daily limit and the 48-hour weekly limit, so the excess hours must be compensated at double the ordinary hourly wage and stay within the quarterly overtime cap.",
       "glossary": [
         { "term": "Commercial Establishment", "definition": "Any business, trade, profession, office, consultancy, or service establishment (excluding factories governed by the Factories Act) operating within the state." }
       ],
       "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/16248",
       "effectiveDate": "2017-12-19",
       "lastVerifiedDate": "2024-11-18",
-      "verificationStatus": "Verified",
+      "verificationStatus": "Verification Required – Do Not Treat as Confirmed Legal Information",
       "featured": false,
       "priorityRank": 13,
       "relatedRuleIds": ["MRB-POSH-004"]
@@ -945,35 +945,36 @@
       "title": "Social security framework for gig and platform workers under the Code on Social Security, 2020",
       "categoryGroupIds": ["transportation", "professional-business"],
       "applicableCategories": ["Delivery partners", "Taxi drivers", "Auto-rickshaw drivers", "Freelancers", "Contractors"],
-      "applicablePersons": "App-based delivery partners, ride-hailing drivers, and platform workers across India (Subject to active Central/State commencement notifications)",
-      "jurisdiction": "Central & State-Dependent — Verify Active Gazette Notification",
-      "jurisdictionType": "Central (Pending Full Rules)",
+      "applicablePersons": "App-based delivery partners, ride-hailing drivers, and other gig and platform workers across India",
+      "jurisdiction": "Whole of India (Benefits Depend on Notified Schemes)",
+      "jurisdictionType": "Central",
       "keywords": ["gig workers", "platform workers", "delivery partners", "Code on Social Security 2020", "Section 114", "e-Shram", "verification required"],
-      "shortSummary": "Parliament enacted statutory recognition for gig and platform workers under Section 114 of the Code on Social Security, 2020, but operational welfare schemes depend on ongoing Central and State notifications.",
-      "detailedExplanation": "Sections 2(35), 2(60), and 114 of the Code on Social Security, 2020 formally define 'gig worker' and 'platform worker' and empower the Central Government to frame welfare schemes covering life and disability cover, accident insurance, health and maternity benefits, and old-age protection funded in part by aggregator contributions. HOWEVER, because commencement of specific sections of the Four Labour Codes and state-specific platform worker laws (such as Rajasthan or Karnataka state enactments) varies by notification date and state jurisdiction, MY RULE BOOK marks operational benefit entitlements here as requiring verification against the latest official Gazette and e-Shram portal before relying on specific payout claims.",
+      "shortSummary": "The Code on Social Security, 2020 came into force on 21 November 2025 and gives gig and platform workers legal recognition. The actual benefits depend on the welfare schemes the Government notifies.",
+      "detailedExplanation": "The Code on Social Security, 2020 defines 'gig worker' and 'platform worker' and, under Section 114, empowers the Central Government to frame welfare schemes covering life and disability cover, accident insurance, health and maternity benefits, and old-age protection. The Code was brought into force on 21 November 2025, and the Social Security (Central) Rules, 2026 were reported as notified in May 2026. Section 114(4) provides for aggregators to contribute between 1% and 2% of annual turnover, capped at 5% of the amount paid or payable to their gig and platform workers; the date from which contributions begin is to be notified separately. Being covered by the Code does not by itself create a fixed payout: entitlement depends on the scheme in force, its eligibility conditions, and any state law such as the Rajasthan or Karnataka platform worker enactments. MY RULE BOOK has not yet checked this entry against the Gazette text, so verify current schemes before relying on a specific benefit.",
       "shouldDo": [
         "Register on the official Government of India e-Shram portal (eshram.gov.in) as an unorganized / platform worker to maintain a verified Universal Account Number (UAN).",
         "Check your State Labour Department's official website for state-specific gig worker welfare boards or active notifications."
       ],
       "shouldNotDo": [
-        "Do not treat unnotified sections of the Code on Social Security, 2020 as automatically enforceable in every state without confirming the active Gazette commencement date."
+        "Do not assume a specific pension, insurance, or cash benefit is payable merely because the Code is in force — check that the scheme providing it has been notified and that you meet its conditions."
       ],
       "rightsAndProtections": [
-        "Official statutory definitions of gig and platform workers exist in the enacted Code on Social Security, 2020; active state-level welfare schemes must be verified per state."
+        "Statutory recognition of gig and platform workers under the Code on Social Security, 2020, in force since 21 November 2025.",
+        "Access to welfare schemes framed under Section 114, subject to each scheme's notified eligibility conditions."
       ],
       "relevantProvision": "Sections 2(35), 2(60) & 114 — Definitions and schemes for gig workers and platform workers",
       "legislationId": "code-social-security-2020",
-      "applicableLegislation": "Code on Social Security, 2020 (Subject to Central/State commencement rules)",
+      "applicableLegislation": "Code on Social Security, 2020",
       "sectionNumber": "Sections 2(35), 2(60) & 114",
-      "supersededProvision": "Enacted to consolidate 9 central social security laws upon full notification",
+      "supersededProvision": "The Code consolidates 9 central social security laws; it was enacted in 2020 and brought into force on 21 November 2025",
       "classification": "Legal Right",
-      "possibleConsequences": "Operational aggregator compliance penalties take effect strictly according to the applicable notified rules in the relevant jurisdiction.",
-      "practicalExample": "An app-based delivery rider hears on social media that every aggregator must pay a fixed pension starting this month. Before relying on that claim, he verifies whether the relevant Central Rules under Section 114 or a State Gig Workers Act have been formally notified in his state.",
+      "possibleConsequences": "Aggregators that do not meet their obligations under the Code and its Rules may face penalties under the Code. The amount depends on the provision breached and the rules in force.",
+      "practicalExample": "An app-based delivery rider hears on social media that every aggregator must pay a fixed pension starting this month. The Code is in force, but before relying on that claim he registers on e-Shram and checks whether a scheme under Section 114 or a State Gig Workers Act actually provides that benefit.",
       "glossary": [
         { "term": "Commencement Notification", "definition": "An official Gazette publication by the Government specifying the exact date on which an Act passed by Parliament — or specific sections of it — becomes legally operative." }
       ],
       "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/16823",
-      "effectiveDate": "Pending full state/central scheme notification",
+      "effectiveDate": "2025-11-21",
       "lastVerifiedDate": "2024-11-20",
       "verificationStatus": "Verification Required – Do Not Treat as Confirmed Legal Information",
       "featured": false,

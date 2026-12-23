@@ -304,6 +304,25 @@ function renderEmptySearchState(q) {
   `;
 }
 
+/* Mirror the live search in the URL so Back, reload and sharing restore it.
+   replaceState does not fire hashchange, so the view is not re-rendered. */
+function syncSearchUrl(options) {
+  const params = new URLSearchParams();
+  if (options.query.trim()) params.set('q', options.query.trim());
+  if (options.groupId) params.set('group', options.groupId);
+  if (options.occupation) params.set('occupation', options.occupation);
+  if (options.classification) params.set('classification', options.classification);
+  if (options.jurisdiction) params.set('jurisdiction', options.jurisdiction);
+  if (options.sortBy !== 'relevance') params.set('sort', options.sortBy);
+
+  const qs = params.toString();
+  try {
+    window.history.replaceState(window.history.state, '', qs ? `#search?${qs}` : '#search');
+  } catch {
+    // Browsers may rate-limit history updates; search itself still works
+  }
+}
+
 export function bindSearchEvents(state) {
   const form = document.getElementById('live-search-form');
   const input = document.getElementById('live-search-input');
@@ -328,6 +347,7 @@ export function bindSearchEvents(state) {
       sortBy: sortSel ? sortSel.value : 'relevance',
     };
 
+    syncSearchUrl(options);
     const matches = filterAndSortRules(state.rules, state.categories, options);
     if (countEl) {
       countEl.innerHTML = `Showing <strong>${matches.length}</strong> ${

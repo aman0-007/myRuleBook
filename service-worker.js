@@ -4,7 +4,10 @@
  * and app shell, and transparent offline-cache signaling.
  */
 
-const CACHE_VERSION = 'mrb-v1.0.2';
+// `vite build` replaces CACHE_VERSION and PRECACHE_STATIC_URLS in dist/ with a
+// content hash and the real (hashed) file names. The values below apply when the
+// source files are served directly; bump the version when changing them.
+const CACHE_VERSION = 'mrb-v1.1.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
@@ -15,12 +18,20 @@ const PRECACHE_STATIC_URLS = [
   './css/themes.css',
   './css/style.css',
   './css/responsive.css',
+  './js/app.js',
+  './js/bookmarks.js',
+  './js/categories.js',
+  './js/legal-updates.js',
+  './js/navigation.js',
+  './js/rules.js',
+  './js/search.js',
+  './js/storage.js',
   './assets/icons/icon.svg',
   './assets/icons/pwa-192x192.png',
   './assets/icons/pwa-512x512.png',
   './assets/icons/pwa-maskable-512x512.png',
   './assets/icons/apple-touch-icon.png',
-  './src/assets/images/editorial_law_engraving_1796445096950.jpg',
+  './src/assets/images/editorial_law_engraving_1796445096950.webp',
 ];
 
 const PRECACHE_DATA_URLS = [
@@ -59,6 +70,10 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Hosts may send `Vary: Origin`, which would stop module scripts from matching
+// their precached copies.
+const MATCH_OPTIONS = { ignoreVary: true };
+
 function cloneWithOfflineHeader(cachedResponse) {
   const headers = new Headers(cachedResponse.headers);
   headers.set('X-MRB-Cache', 'offline-cache');
@@ -93,7 +108,7 @@ self.addEventListener('fetch', (event) => {
           return networkResponse;
         })
         .catch(async () => {
-          const cached = await caches.match(request);
+          const cached = await caches.match(request, MATCH_OPTIONS);
           if (cached) return cloneWithOfflineHeader(cached);
           return new Response(JSON.stringify({ error: 'Offline and not cached' }), {
             status: 503,
@@ -135,7 +150,7 @@ self.addEventListener('fetch', (event) => {
 
   if (isSameOriginAsset || isFontOrigin) {
     event.respondWith(
-      caches.match(request).then((cached) => {
+      caches.match(request, MATCH_OPTIONS).then((cached) => {
         const networkFetch = fetch(request)
           .then((response) => {
             if (response && (response.ok || response.type === 'opaque')) {

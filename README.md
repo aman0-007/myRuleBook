@@ -1,0 +1,32 @@
+# My Rule Book
+
+An offline-capable web app that explains Indian and Maharashtra law in plain language. It is an educational reference, not legal advice.
+
+## Run it
+
+Requires Node.js 22.12 or later.
+
+```sh
+npm install
+npm run dev         # http://localhost:3000
+npm run build       # production files in dist/
+npm run preview     # serve the production build
+npm run check:data  # check data/*.json for broken links and invalid values
+npm run lint        # type-check
+```
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `data/` | All content: rules, legislation, updates, articles, categories |
+| `js/` | Plain JavaScript modules, one per screen; `app.js` starts the app |
+| `css/` | Theme colours, main styles, responsive rules |
+| `service-worker.js` | Offline caching |
+| `vite.config.ts` | Build, including the generated list of files to cache offline |
+
+## Editing legal content
+
+1. Edit the JSON in `data/`. Every rule needs a `legislationId` that exists in `legislation.json`.
+2. Set `verificationStatus` to `Verified`, and update `lastVerifiedDate`, only after checking the official text. Otherwise use `Verification Required – Do Not Treat as Confirmed Legal Information`.
+3. Run `npm run check:data`.

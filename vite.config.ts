@@ -1,6 +1,46 @@
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+
+// Vite renames JS and CSS files on each build, so the service worker's precache
+// list is generated from what was actually emitted. Without this the app shell
+// is not available offline after a first visit.
+function injectPrecacheManifest(distDir: string): void {
+  const swPath = path.resolve(distDir, 'service-worker.js');
+  const files = (fs.readdirSync(distDir, {recursive: true}) as string[])
+    .map((file) => file.split(path.sep).join('/'))
+    .filter((file) => fs.statSync(path.resolve(distDir, file)).isFile())
+    .filter((file) => file !== 'service-worker.js')
+    .sort();
+
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(swPath));
+  for (const file of files) {
+    hash.update(file).update(fs.readFileSync(path.resolve(distDir, file)));
+  }
+
+  // Datasets have their own list and cache in the service worker.
+  const urls = ['./', ...files.filter((f) => !f.startsWith('data/')).map((f) => `./${f}`)];
+  const replaceOnce = (source: string, pattern: RegExp, value: string): string => {
+    if (!pattern.test(source)) {
+      throw new Error(`service-worker.js: could not find ${pattern}`);
+    }
+    return source.replace(pattern, () => value);
+  };
+
+  let sw = fs.readFileSync(swPath, 'utf8');
+  sw = replaceOnce(
+    sw,
+    /const CACHE_VERSION = '[^']*';/,
+    `const CACHE_VERSION = 'mrb-${hash.digest('hex').slice(0, 12)}';`
+  );
+  sw = replaceOnce(
+    sw,
+    /const PRECACHE_STATIC_URLS = \[[^\]]*\];/,
+    `const PRECACHE_STATIC_URLS = ${JSON.stringify(urls, null, 2)};`
+  );
+  fs.writeFileSync(swPath, sw);
+}
 
 export default defineConfig(() => {
   return {
@@ -16,14 +56,14 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
           if (!fs.existsSync(distDir)) {
             return;
           }
 
           const filesToCopy = ['manifest.json', 'service-worker.js'];
           for (const file of filesToCopy) {
-            const srcFile = path.resolve(__dirname, file);
+            const srcFile = path.resolve(import.meta.dirname, file);
             if (fs.existsSync(srcFile)) {
               fs.copyFileSync(srcFile, path.resolve(distDir, file));
             }
@@ -31,7 +71,7 @@ export default defineConfig(() => {
 
           const dirsToCopy = ['data', 'assets', 'src/assets'];
           for (const dir of dirsToCopy) {
-            const srcDir = path.resolve(__dirname, dir);
+            const srcDir = path.resolve(import.meta.dirname, dir);
             const destDir = path.resolve(distDir, dir);
             if (fs.existsSync(srcDir)) {
               fs.cpSync(srcDir, destDir, {recursive: true, force: true});
@@ -49,12 +89,14 @@ export default defineConfig(() => {
             );
             fs.writeFileSync(distIndex, fixedHtml);
           }
+
+          injectPrecacheManifest(distDir);
         },
       },
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

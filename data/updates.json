@@ -2,6 +2,36 @@
   "schemaVersion": "1.0.0",
   "updates": [
     {
+      "id": "upd-gig-social-security-watch",
+      "title": "Code on Social Security, 2020 in Force: What It Means for Gig and Platform Workers",
+      "type": "Newly Enforced Legislation",
+      "jurisdiction": "Central — Whole of India",
+      "legislationId": "code-social-security-2020",
+      "applicableLegislation": "Code on Social Security, 2020 — Section 114",
+      "summary": "The Code on Social Security, 2020, one of the four Labour Codes, came into force on 21 November 2025, giving gig and platform workers statutory recognition. The Social Security (Central) Rules, 2026 were reported as notified in May 2026. Specific benefits and the start of aggregator contributions still depend on notified schemes, so workers should register on e-Shram and confirm scheme details with official sources.",
+      "publicationDate": "2025-11-21",
+      "effectiveDate": "2025-11-21",
+      "notificationRef": "Ministry of Labour and Employment — Gazette reference to be confirmed",
+      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/16823",
+      "verificationStatus": "Verification Required – Do Not Treat as Confirmed Legal Information",
+      "relatedRuleIds": ["MRB-GIG-114"]
+    },
+    {
+      "id": "upd-mh-shops-amendment-2025",
+      "title": "Maharashtra Raises Daily Working Hours to 10 and Overtime Cap to 144 Hours for Shops and Establishments",
+      "type": "Statutory Amendment",
+      "jurisdiction": "State of Maharashtra",
+      "legislationId": "msea-2017",
+      "applicableLegislation": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "summary": "With effect from 1 October 2025, the maximum working day rose from 9 to 10 hours (the 48-hour week is unchanged), the quarterly overtime cap rose from 125 to 144 hours, and the threshold for full application of the Act rose from 10 to 20 workers. Smaller establishments file an intimation instead of registering.",
+      "publicationDate": "2025-10-01",
+      "effectiveDate": "2025-10-01",
+      "notificationRef": "Maharashtra Ordinance No. VIII of 2025; L.A. Bill No. LXXXIX of 2025",
+      "officialSourceUrl": "https://bombayhighcourt.gov.in/bhc/libweb/legislation/billstate/2025/LABill2025.89.pdf",
+      "verificationStatus": "Verification Required – Do Not Treat as Confirmed Legal Information",
+      "relatedRuleIds": ["MRB-MH-SHOP-12"]
+    },
+    {
       "id": "upd-2024-criminal-laws",
       "title": "Commencement of Bharatiya Nyaya Sanhita (BNS), BNSS, and BSA, 2023 Across India",
       "type": "Newly Enforced Legislation",
@@ -75,21 +105,6 @@
       "officialSourceUrl": "https://igrmaharashtra.gov.in/",
       "verificationStatus": "Verified",
       "relatedRuleIds": ["MRB-MH-RENT-55"]
-    },
-    {
-      "id": "upd-gig-social-security-watch",
-      "title": "Implementation Watch: Central & State Social Security Rules for Gig and Platform Workers",
-      "type": "Verification Watch",
-      "jurisdiction": "Central & Various States (Check State Gazette)",
-      "legislationId": "code-social-security-2020",
-      "applicableLegislation": "Code on Social Security, 2020 — Chapter IX (Sections 109–114)",
-      "summary": "While Parliament enacted the Code on Social Security, 2020 recognizing gig and platform workers, operational benefits and aggregator contribution rates depend on central commencement notifications and individual state-level welfare legislation/rules. Delivery partners should verify active scheme registration via the official e-Shram portal and their respective State Labour Department.",
-      "publicationDate": "2024-09-01",
-      "effectiveDate": "Pending full statutory notification in several jurisdictions",
-      "notificationRef": "Ministry of Labour and Employment — Statutory Watch",
-      "officialSourceUrl": "https://www.indiacode.nic.in/handle/123456789/16823",
-      "verificationStatus": "Verification Required – Do Not Treat as Confirmed Legal Information",
-      "relatedRuleIds": ["MRB-GIG-114"]
     }
   ]
 }

@@ -18,6 +18,14 @@ export function countRulesForOccupation(rules, occupationName) {
   ).length;
 }
 
+/* Distinct roles: some (e.g. Employers) are listed in more than one group. */
+export function countDistinctRoles(categoriesData) {
+  const names = (categoriesData.groups || []).flatMap((g) =>
+    g.occupations.map((o) => o.name.toLowerCase())
+  );
+  return new Set(names).size;
+}
+
 export function renderCategoryGrid(categoriesData, rules) {
   const groups = categoriesData.groups || [];
   return `
@@ -121,7 +129,7 @@ export function renderCategoriesView(state, selectedGroupId = '') {
         <section aria-label="Applicable rules">
           <div class="section-header">
             <h2 class="section-title">Applicable Legal Rules</h2>
-            <a href="#categories" class="section-action">All 6 Category Groups →</a>
+            <a href="#categories" class="section-action">All ${groups.length} Category Groups →</a>
           </div>
           ${
             groupRules.length > 0
@@ -144,9 +152,9 @@ export function renderCategoriesView(state, selectedGroupId = '') {
         <div class="meta-line">
           <span>Public Legal Directory</span>
           <span class="meta-sep">·</span>
-          <span>6 Major Sections (A–F)</span>
+          <span>${groups.length} Major Sections</span>
           <span class="meta-sep">·</span>
-          <span>49 Everyday Occupations &amp; Roles</span>
+          <span>${countDistinctRoles(state.categories)} Everyday Occupations &amp; Roles</span>
         </div>
         <h1 class="page-header__title">Browse Laws by Public Category &amp; Occupation</h1>
         <p class="page-header__desc">

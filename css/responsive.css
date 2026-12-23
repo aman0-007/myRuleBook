@@ -51,8 +51,20 @@
 
   /* Replace website header & footer with native mobile app chrome */
   .site-header,
-  .site-footer {
+  .footer-grid,
+  .footer-colophon {
     display: none !important;
+  }
+
+  /* Keep only the legal disclaimer from the footer, clear of the tab bar */
+  .site-footer {
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  .footer-disclaimer {
+    border-bottom: 0;
   }
 
   .mobile-app-header {
@@ -79,7 +91,7 @@
 
   .site-main {
     padding-top: calc(52px + env(safe-area-inset-top) + 1.1rem);
-    padding-bottom: calc(56px + env(safe-area-inset-bottom) + 1.5rem);
+    padding-bottom: 1.5rem;
   }
 
   .search-deck {
@@ -96,8 +108,7 @@
   .guidance-grid,
   .category-grid,
   .articles-grid,
-  .workflow-list,
-  .footer-grid {
+  .workflow-list {
     grid-template-columns: 1fr;
   }
 

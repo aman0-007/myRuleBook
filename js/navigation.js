@@ -3,6 +3,15 @@
  * responsive mobile navigation toggle, and accessibility announcements.
  */
 
+/* Malformed percent-encoding (e.g. "#rule/%") must not crash the router. */
+function safeDecode(segment) {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
 export function parseRoute(hashStr = window.location.hash) {
   const cleaned = (hashStr || '#home').replace(/^#\/?/, '');
   if (!cleaned) {
@@ -12,7 +21,7 @@ export function parseRoute(hashStr = window.location.hash) {
   const [pathPart, queryPart] = cleaned.split('?');
   const segments = pathPart.split('/').filter(Boolean);
   const view = segments[0] || 'home';
-  const param = segments[1] ? decodeURIComponent(segments[1]) : '';
+  const param = segments[1] ? safeDecode(segments[1]) : '';
 
   const query = {};
   if (queryPart) {
@@ -126,6 +135,20 @@ export function announceRoute(message) {
       region.textContent = message;
     });
   }
+}
+
+/* The hash belongs to the router, so the skip link moves focus itself
+   instead of navigating to "#main-content". */
+export function initSkipLink() {
+  const skipLink = document.querySelector('.skip-link');
+  const main = document.getElementById('main-content');
+  if (!skipLink || !main) return;
+
+  skipLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: 'start' });
+  });
 }
 
 export function initResponsiveNav() {

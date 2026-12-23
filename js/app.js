@@ -26,8 +26,9 @@ import {
   updateActiveNav,
   announceRoute,
   initResponsiveNav,
+  initSkipLink,
 } from './navigation.js';
-import { renderCategoryGrid, renderCategoriesView } from './categories.js';
+import { renderCategoryGrid, renderCategoriesView, countDistinctRoles } from './categories.js';
 import {
   renderRuleRow,
   renderAllRulesView,
@@ -72,6 +73,7 @@ async function fetchJsonDataset(path) {
 }
 
 async function loadAllData() {
+  appState.loadedFromCache = false;
   const [catRes, legRes, rulesRes, updRes, artRes] = await Promise.all([
     fetchJsonDataset('./data/categories.json'),
     fetchJsonDataset('./data/legislation.json'),
@@ -554,7 +556,7 @@ function renderAboutView(state) {
               </div>
               <div class="dossier-dl__row">
                 <dt>Public Category Groups</dt>
-                <dd>${(state.categories.groups || []).length} groups covering 49 everyday roles</dd>
+                <dd>${(state.categories.groups || []).length} groups covering ${countDistinctRoles(state.categories)} everyday roles</dd>
               </div>
               <div class="dossier-dl__row">
                 <dt>Offline Access</dt>
@@ -598,12 +600,14 @@ function renderCurrentRoute() {
       pageTitle = 'All Legal Rules — MY RULE BOOK';
       break;
     case 'rule':
-      recordRuleView(param);
-      html = renderRuleDetailView(appState, param);
       {
         const found = appState.rules.find((r) => r.id === param);
-        if (found) pageTitle = `${found.title} — MY RULE BOOK`;
+        if (found) {
+          recordRuleView(param);
+          pageTitle = `${found.title} — MY RULE BOOK`;
+        }
       }
+      html = renderRuleDetailView(appState, param);
       break;
     case 'legislation':
       html = renderLegislationDetailView(appState, param);
@@ -752,6 +756,32 @@ function updateOfflineBanner() {
   }
 }
 
+/* On reconnect, actually re-download the datasets. The sync timestamp is only
+   updated by loadAllData() once fresh data has arrived. */
+async function refreshAfterReconnect() {
+  const snapshot = () =>
+    JSON.stringify([
+      appState.categories,
+      appState.legislation,
+      appState.rules,
+      appState.updates,
+      appState.articles,
+    ]);
+  const before = snapshot();
+  try {
+    await loadAllData();
+    if (!routerStarted) {
+      startRouter();
+    } else if (snapshot() !== before) {
+      renderCurrentRoute();
+    }
+  } catch {
+    // Still unreachable: keep showing the copy already on screen, marked as cached
+    appState.loadedFromCache = true;
+  }
+  updateOfflineBanner();
+}
+
 function initPWA() {
   // Register Service Worker
   if ('serviceWorker' in navigator) {
@@ -765,11 +795,7 @@ function initPWA() {
   }
 
   // Online / Offline connectivity listeners
-  window.addEventListener('online', () => {
-    appState.loadedFromCache = false;
-    setLastSyncTimestamp(new Date().toISOString());
-    updateOfflineBanner();
-  });
+  window.addEventListener('online', refreshAfterReconnect);
   window.addEventListener('offline', updateOfflineBanner);
   updateOfflineBanner();
 
@@ -987,10 +1013,19 @@ function setEditionDate() {
   el.textContent = `India Edition · ${today}`;
 }
 
+let routerStarted = false;
+
+function startRouter() {
+  routerStarted = true;
+  window.addEventListener('hashchange', renderCurrentRoute);
+  renderCurrentRoute();
+}
+
 async function initApp() {
   setEditionDate();
   initReadingPreferences();
   initResponsiveNav();
+  initSkipLink();
   initMobileAppExperience();
   syncNavBookmarkCount();
   initPWA();
@@ -1005,8 +1040,7 @@ async function initApp() {
   try {
     await loadAllData();
     updateOfflineBanner();
-    renderCurrentRoute();
-    window.addEventListener('hashchange', renderCurrentRoute);
+    startRouter();
   } catch (err) {
     const main = document.getElementById('main-content');
     if (main) {
