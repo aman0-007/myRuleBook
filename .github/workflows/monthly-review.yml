@@ -1,0 +1,41 @@
+name: Monthly law review
+
+# Opens or updates one issue that lists the rules due for a fresh check
+on:
+  schedule:
+    - cron: '17 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      LABEL: law-review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: List entries due for review
+        run: node scripts/review-due.mjs > due.md
+      - name: Open or update the reminder
+        run: |
+          if [ ! -s due.md ]; then
+            echo "Nothing is due for review."
+            exit 0
+          fi
+          title="Laws to check: $(date -u +'%B %Y')"
+          gh label create "$LABEL" --description "Rules due for a fresh check" --color F6B026 --force
+          issue=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --title "$title" --body-file due.md
+            gh issue comment "$issue" --body "The list was updated for $(date -u +'%B %Y')."
+          else
+            gh issue create --title "$title" --label "$LABEL" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file due.md
+          fi

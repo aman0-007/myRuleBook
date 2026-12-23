@@ -13,6 +13,8 @@ npm run build       # production files in dist/
 npm run preview     # serve the production build
 npm run check:data  # check data/*.json for broken links and invalid values
 npm run lint        # type-check
+npm test            # check that everyday questions find the right rule or guide
+npm run review:due  # list rules and guides due for a fresh legal check
 ```
 
 ## Layout
@@ -34,5 +36,11 @@ npm run lint        # type-check
 2. Set `verificationStatus` to `Verified`, and update `lastVerifiedDate`, only after checking the official text. Otherwise use `Verification Required – Do Not Treat as Confirmed Legal Information`, with `lastVerifiedDate` set to `null` if the entry has never been checked.
 3. Update the translations in `data/i18n/hi.json` and `mr.json`. Each entry maps the exact English text to its translation, so a changed English text needs a new entry. Until it has one, readers see the English.
 4. Run `npm run check:data`. It lists missing translations and rejects any whose numbers differ from the English.
+
+## Automatic checks
+
+- `.github/workflows/checks.yml` runs the data checks, type-check, tests and build on every push and pull request.
+- `.github/workflows/monthly-review.yml` opens or updates a GitHub issue on the 1st of each month, listing unverified rules, rules last checked 11 or more months ago and guides reviewed 5 or more months ago. GitHub runs it only from the default branch, and pauses it after 60 days without repository activity.
+- “Report a mistake” on each rule and guide opens a pre-filled GitHub issue. `js/report.js` has a setting for receiving reports by email instead.
 
 Reading time is worked out from the rule text, so it needs no field in the JSON.

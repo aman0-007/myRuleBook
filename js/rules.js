@@ -12,6 +12,7 @@ import {
   readingTimeLabel,
 } from './storage.js';
 import { getLanguage, t } from './i18n.js';
+import { renderReportBox } from './report.js';
 import { CLASSIFICATIONS } from './search.js';
 
 export function renderRuleRow(rule, hidden = false) {
@@ -396,6 +397,12 @@ export function renderRuleDetailView(state, ruleId) {
           <div class="editorial-note">
             <strong>Legal Disclaimer:</strong> My Rule Book is an educational and legal-awareness platform. This summary does not constitute legal advice. Always verify current statutory text via official government publications or consult a qualified advocate.
           </div>
+          ${renderReportBox({
+            id: rule.id,
+            title: rule.title,
+            section: `${rule.applicableLegislation}, ${rule.sectionNumber}`,
+            checkedOn: rule.lastVerifiedDate,
+          })}
         </article>
 
         <!-- Statutory Source-First Sidebar Dossier -->

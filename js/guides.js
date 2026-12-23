@@ -5,6 +5,7 @@
 
 import { escapeHtml, formatEditorialDate, safeExternalUrl } from './storage.js';
 import { getLanguage, t } from './i18n.js';
+import { renderReportBox } from './report.js';
 import { renderRuleRow } from './rules.js';
 
 export function renderGuideCards(guides, headingLevel = 3) {
@@ -135,6 +136,12 @@ export function renderGuideView(state, guideId) {
           <div class="editorial-note">
             This guide is for general awareness and is not legal advice. In an emergency, call 112. For your own case, speak to a lawyer or call 15100 for free legal aid.
           </div>
+          ${renderReportBox({
+            id: `guide ${guide.id}`,
+            title: guide.title,
+            section: guide.legalBasis,
+            checkedOn: guide.lastReviewedDate,
+          })}
         </article>
 
         <aside class="guide-aside" aria-label="Papers to keep ready">
