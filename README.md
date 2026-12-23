@@ -20,6 +20,8 @@ npm run lint        # type-check
 | Path | Contents |
 |---|---|
 | `data/` | All content: rules, legislation, updates, articles, categories |
+| `data/guides.json` | The step-by-step “What do I do now?” guides |
+| `data/search-words.json` | Everyday words for search: `typed` lists what people type, `means` the words the rules use, `ignore` the words to skip |
 | `data/i18n/` | Hindi and Marathi translations, keyed by the English text |
 | `js/` | Plain JavaScript modules, one per screen; `app.js` starts the app |
 | `css/` | Theme colours, main styles, responsive rules |

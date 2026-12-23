@@ -2,11 +2,13 @@
  * search.js — Instant client-side legal search and multi-facet filtering engine.
  * Searches across rule titles, occupations, categories, legal sections,
  * legislation names, keywords, rights, responsibilities, and situations.
+ * Everyday words and spellings come from data/search-words.json.
  */
 
 import { escapeHtml, getViewCounts } from './storage.js';
 import { getLanguage, t } from './i18n.js';
 import { renderRuleList } from './rules.js';
+import { renderGuideCards } from './guides.js';
 
 export const CLASSIFICATIONS = [
   'Legal Obligation',
@@ -16,32 +18,71 @@ export const CLASSIFICATIONS = [
   'Good Practice',
 ];
 
+const QUICK_QUERIES = [
+  'Police took my bike',
+  'Landlord not returning deposit',
+  'Salary not paid',
+  'Money lost online',
+  'Zero FIR',
+  'Section 185',
+];
+
 /* Matches a term at the start of a word, so "fir" finds "FIR" but not "confirm".
    A whole-word match counts double, which ranks "FIR" above "fire". */
-function makeTermMatcher(term) {
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function makeWordMatcher(word) {
+  const escaped = word.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const start = new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}])${escaped}`, 'u');
   const whole = new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}])${escaped}($|[^\\p{L}\\p{M}\\p{N}])`, 'u');
-  return (text) => (whole.test(text) ? 2 : start.test(text) ? 1 : 0);
+  return (text) => (!start.test(text) ? 0 : whole.test(text) ? 2 : 1);
+}
+
+/* A term also matches the words the rules use for it: "kiraya" finds "rent".
+   The typed word itself counts more than such a match. */
+function makeTermMatcher(word, meanings) {
+  const typed = makeWordMatcher(word);
+  const others = meanings.filter((m) => m.toLowerCase() !== word).map(makeWordMatcher);
+  return (text) => {
+    const direct = typed(text);
+    if (direct === 2) return 2;
+    return Math.max(direct, ...others.map((match) => match(text) * 0.75));
+  };
 }
 
 /* Readers of Hindi or Marathi can search in that language or in English */
 const withTranslation = (texts) =>
   (getLanguage() === 'en' ? texts : texts.flatMap((text) => [text, t(text)])).join(' ').toLowerCase();
 
+/* Search text of each rule and guide, built once per language */
 const searchableCache = new Map();
 
-function getSearchableText(rule, categoriesMap) {
-  const key = `${getLanguage()} ${rule.id}`;
-  if (searchableCache.get(key)?.rule !== rule) {
-    searchableCache.set(key, { rule, text: buildSearchableText(rule, categoriesMap) });
+function getSearchable(item, build) {
+  const key = `${getLanguage()} ${item.id}`;
+  let entry = searchableCache.get(key);
+  if (entry?.item !== item) {
+    entry = { item, fields: build() };
+    searchableCache.set(key, entry);
   }
-  return searchableCache.get(key).text;
+  return entry.fields;
 }
 
-function buildSearchableText(rule, categoriesMap) {
+const getRuleFields = (rule, categories) =>
+  getSearchable(rule, () => ({
+    text: buildSearchableText(rule, categories),
+    title: withTranslation([rule.title]),
+    section: withTranslation([rule.sectionNumber, rule.applicableLegislation]),
+    keywords: withTranslation(rule.keywords || []),
+    roles: withTranslation(rule.applicableCategories || []),
+  }));
+
+const getGuideFields = (guide) =>
+  getSearchable(guide, () => ({
+    headline: withTranslation([guide.title, guide.searchWords]),
+    text: withTranslation([guide.title, guide.summary, guide.searchWords, ...guide.steps.map((s) => s.title)]),
+  }));
+
+function buildSearchableText(rule, categories) {
   const groupNames = (rule.categoryGroupIds || [])
-    .map((gid) => categoriesMap.get(gid)?.name || '');
+    .map((gid) => categories.groups.find((group) => group.id === gid)?.name || '');
 
   return withTranslation([
     rule.id,
@@ -66,7 +107,146 @@ function buildSearchableText(rule, categoriesMap) {
   ].filter(Boolean));
 }
 
-export function filterAndSortRules(rules, categoriesData, options = {}) {
+/* data/search-words.json as a lookup. Entries ending in "*" match any ending. */
+let preparedWords = null;
+
+function prepareWords(searchWords) {
+  if (preparedWords?.source === searchWords) return preparedWords;
+  const exact = new Map();
+  const prefixes = [];
+  for (const { typed, means } of searchWords.groups) {
+    for (const word of typed) {
+      if (word.endsWith('*')) prefixes.push([word.slice(0, -1), means]);
+      else exact.set(word, [...(exact.get(word) || []), ...means]);
+    }
+  }
+  preparedWords = { source: searchWords, exact, prefixes, ignore: new Set(searchWords.ignore) };
+  return preparedWords;
+}
+
+function getMeanings(word, words) {
+  return [
+    ...(words.exact.get(word) || []),
+    ...words.prefixes.filter(([prefix]) => word.startsWith(prefix)).flatMap(([, means]) => means),
+  ];
+}
+
+/* Number of letters to add, remove, replace or swap to turn a into b,
+   or limit + 1 when it takes more than the limit. */
+function editDistance(a, b, limit) {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
+  let beforePrevious = [];
+  let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      row[j] = Math.min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        row[j] = Math.min(row[j], beforePrevious[j - 2] + 1);
+      }
+    }
+    if (Math.min(...row) > limit) return limit + 1;
+    beforePrevious = previous;
+    previous = row;
+  }
+  return previous[b.length];
+}
+
+/* Words that a misspelt word may be corrected to, with how often each occurs */
+let vocabulary = null;
+
+function getVocabulary(state, words) {
+  const language = getLanguage();
+  if (vocabulary?.rules !== state.rules || vocabulary.language !== language) {
+    const counts = new Map();
+    const add = (text) => {
+      for (const word of text.match(/[\p{L}\p{M}]{4,}/gu) || []) {
+        counts.set(word, (counts.get(word) || 0) + 1);
+      }
+    };
+    for (const rule of state.rules) {
+      add(withTranslation([rule.title, ...rule.keywords, ...rule.applicableCategories]));
+    }
+    for (const word of words.exact.keys()) add(word);
+    vocabulary = { rules: state.rules, language, counts };
+  }
+  return vocabulary.counts;
+}
+
+function correctSpelling(word, candidates) {
+  if (word.length < 4 || /\d/.test(word)) return word;
+  const limit = word.length < 8 ? 1 : 2;
+  let best = word;
+  let bestDistance = limit + 1;
+  let bestCount = 0;
+  for (const [candidate, count] of candidates) {
+    const distance = editDistance(word, candidate, limit);
+    if (distance < bestDistance || (distance === bestDistance && distance <= limit && count > bestCount)) {
+      best = candidate;
+      bestDistance = distance;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
+/* Turns what a person typed into matchers. Words such as "my" and "the" are
+   dropped, and a word found nowhere in the book is checked for a spelling slip. */
+export function parseQuery(state, query) {
+  const words = prepareWords(state.searchWords);
+  const typed = query
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .split(/[\s,;!?।"“”]+/)
+    .map((word) => word.replace(/^[.'()]+|[.'()]+$/g, ''))
+    .filter(Boolean);
+  const useful = typed.filter((word) => !words.ignore.has(word));
+
+  let corrected = false;
+  const terms = (useful.length > 0 ? useful : typed).map((word) => {
+    let meanings = getMeanings(word, words);
+    let used = word;
+    if (meanings.length === 0) {
+      const match = makeWordMatcher(word);
+      const known =
+        state.rules.some((rule) => match(getRuleFields(rule, state.categories).text)) ||
+        state.guides.some((guide) => match(getGuideFields(guide).text));
+      if (!known) {
+        used = correctSpelling(word, getVocabulary(state, words));
+        if (used !== word) {
+          corrected = true;
+          meanings = getMeanings(used, words);
+        }
+      }
+    }
+    return { word: used, match: makeTermMatcher(used, meanings) };
+  });
+  return { terms, correctedTo: corrected ? terms.map((term) => term.word).join(' ') : '' };
+}
+
+/* Guides that cover most of the question, best first */
+export function findGuides(state, query) {
+  if (!query.trim()) return [];
+  const { terms } = parseQuery(state, query);
+  return state.guides
+    .map((guide) => {
+      const { headline, text } = getGuideFields(guide);
+      const matched = terms.filter((term) => term.match(headline)).length;
+      const score = terms.reduce((sum, term) => sum + term.match(text) + term.match(headline), 0);
+      return { guide, share: matched / terms.length, score };
+    })
+    .filter((item) => item.share >= 0.6)
+    .sort((a, b) => b.share - a.share || b.score - a.score)
+    .slice(0, 2)
+    .map((item) => item.guide);
+}
+
+const CLOSEST_LIMIT = 10;
+
+/* Returns the matching rules. If no rule matches every word, "closest" is true
+   and the rules are those that match the most telling words. */
+export function searchRules(state, options = {}) {
   const {
     query = '',
     groupId = '',
@@ -76,20 +256,12 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
     verification = '',
     sortBy = 'relevance',
   } = options;
-
-  const categoriesMap = new Map(
-    (categoriesData.groups || []).map((g) => [g.id, g])
-  );
-  const terms = query
-    .trim()
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(makeTermMatcher);
+  const { rules, categories } = state;
+  const { terms, correctedTo } = parseQuery(state, query);
 
   const viewCounts = getViewCounts();
 
-  const scored = [];
+  const candidates = [];
 
   for (const rule of rules) {
     if (groupId && !(rule.categoryGroupIds || []).includes(groupId)) continue;
@@ -118,30 +290,48 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
     if (verification === 'required' && rule.verificationStatus === 'Verified') continue;
 
     let score = 0;
+    let matched = terms;
     if (terms.length > 0) {
-      const haystack = getSearchableText(rule, categoriesMap);
-      const allMatched = terms.every((match) => match(haystack));
-      if (!allMatched) continue;
+      const fields = getRuleFields(rule, categories);
+      matched = terms.filter((term) => term.match(fields.text));
+      if (matched.length === 0) continue;
 
-      const titleLower = withTranslation([rule.title]);
-      const sectionLower = withTranslation([rule.sectionNumber, rule.applicableLegislation]);
-      const kwLower = withTranslation(rule.keywords || []);
-      const occsLower = withTranslation(rule.applicableCategories || []);
-
-      for (const match of terms) {
-        score += match(titleLower) * 10;
-        score += match(sectionLower) * 8;
-        score += match(kwLower) * 6;
-        score += match(occsLower) * 5;
-        score += match(haystack);
+      for (const { match } of matched) {
+        score += match(fields.title) * 10;
+        score += match(fields.section) * 8;
+        score += match(fields.keywords) * 6;
+        score += match(fields.roles) * 5;
+        score += match(fields.text);
       }
     }
 
-    scored.push({
+    candidates.push({
       rule,
       score,
+      matched,
       views: (Number(viewCounts[rule.id]) || 0) + Math.max(0, 25 - (rule.priorityRank || 20)),
     });
+  }
+
+  let scored = candidates.filter((item) => item.matched.length === terms.length);
+  const closest = scored.length === 0 && candidates.length > 0;
+  if (closest) {
+    // A word found in few rules says more about the question than a common one
+    const weights = new Map(
+      terms.map((term) => {
+        const found = candidates.filter((item) => item.matched.includes(term)).length;
+        return [term, found ? Math.log(1 + rules.length / found) : 0];
+      })
+    );
+    const total = [...weights.values()].reduce((sum, weight) => sum + weight, 0);
+    for (const item of candidates) {
+      item.coverage = item.matched.reduce((sum, term) => sum + weights.get(term), 0) / total;
+      item.score *= item.coverage;
+    }
+    scored = candidates
+      .filter((item) => item.coverage >= 0.5)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, CLOSEST_LIMIT);
   }
 
   scored.sort((a, b) => {
@@ -161,7 +351,7 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
     return (a.rule.priorityRank || 99) - (b.rule.priorityRank || 99);
   });
 
-  return scored.map((item) => item.rule);
+  return { rules: scored.map((item) => item.rule), closest: closest && scored.length > 0, correctedTo };
 }
 
 export function renderSearchView(state, initialQuery = {}) {
@@ -185,7 +375,7 @@ export function renderSearchView(state, initialQuery = {}) {
   }
   allOccupations.sort((a, b) => t(a).localeCompare(t(b), getLanguage()));
 
-  const results = filterAndSortRules(state.rules, state.categories, {
+  const results = searchRules(state, {
     query: q,
     groupId,
     occupation,
@@ -199,7 +389,7 @@ export function renderSearchView(state, initialQuery = {}) {
       <header class="page-header">
         <h1 class="page-header__title">Search the Rule Book</h1>
         <p class="page-header__desc">
-          Search by topic, role, law or section number.
+          Search by topic, role, law or section number, or describe your problem.
         </p>
       </header>
 
@@ -211,19 +401,16 @@ export function renderSearchView(state, initialQuery = {}) {
             id="live-search-input"
             class="search-form__input"
             value="${escapeHtml(q)}"
-            placeholder="Topic, role or section"
+            placeholder="Describe your problem"
             autocomplete="off"
           />
           <button type="submit" class="search-form__submit">Search</button>
         </form>
         <div class="search-hints" aria-label="Quick search examples">
           <span>Try:</span>
-          <button type="button" class="search-hint-btn" data-quick-query="Zero FIR">Zero FIR</button>
-          <button type="button" class="search-hint-btn" data-quick-query="Maharashtra">Maharashtra laws</button>
-          <button type="button" class="search-hint-btn" data-quick-query="Section 185">Section 185</button>
-          <button type="button" class="search-hint-btn" data-quick-query="domestic workers">Domestic workers</button>
-          <button type="button" class="search-hint-btn" data-quick-query="Good Samaritan">Good Samaritan</button>
-          <button type="button" class="search-hint-btn" data-quick-query="corporal punishment">School rights</button>
+          ${QUICK_QUERIES.map(
+            (text) => `<button type="button" class="search-hint-btn" data-quick-query="${text}">${text}</button>`
+          ).join('\n          ')}
         </div>
       </section>
 
@@ -277,7 +464,7 @@ export function renderSearchView(state, initialQuery = {}) {
 
       <div class="results-bar">
         <span id="search-results-count">
-          Showing <strong>${results.length}</strong> ${results.length === 1 ? 'rule' : 'rules'}${q ? ` <span>matching</span> “${escapeHtml(q)}”` : ''}
+          ${renderResultCount(results.rules.length, q)}
         </span>
         <div class="results-bar__sort">
           <label for="filter-sort">Sort</label>
@@ -292,13 +479,34 @@ export function renderSearchView(state, initialQuery = {}) {
       </div>
 
       <div id="search-results-list">
-        ${
-          results.length > 0
-            ? renderRuleList(results)
-            : renderEmptySearchState(q)
-        }
+        ${renderResults(state, results, q)}
       </div>
     </div>
+  `;
+}
+
+const renderResultCount = (count, q) =>
+  `Showing <strong>${count}</strong> ${count === 1 ? 'rule' : 'rules'}${
+    q ? ` <span>matching</span> “${escapeHtml(q)}”` : ''
+  }`;
+
+function renderResults(state, results, q) {
+  const guides = findGuides(state, q);
+  const notes = [
+    results.correctedTo && `<span>Spelling corrected to</span> “${escapeHtml(results.correctedTo)}”`,
+    results.closest && '<span>No rule matches every word. These are the closest.</span>',
+  ].filter(Boolean);
+  return `
+    ${
+      guides.length > 0
+        ? `<section class="search-guides" aria-labelledby="search-guides-title">
+            <h2 id="search-guides-title" class="search-guides__title">Guides that may help</h2>
+            ${renderGuideCards(guides)}
+          </section>`
+        : ''
+    }
+    ${notes.length > 0 ? `<p class="search-note">${notes.join('<br />')}</p>` : ''}
+    ${results.rules.length > 0 ? renderRuleList(results.rules) : renderEmptySearchState(q)}
   `;
 }
 
@@ -362,17 +570,10 @@ export function bindSearchEvents(state) {
     };
 
     syncSearchUrl(options);
-    const matches = filterAndSortRules(state.rules, state.categories, options);
-    if (countEl) {
-      countEl.innerHTML = `Showing <strong>${matches.length}</strong> ${
-        matches.length === 1 ? 'rule' : 'rules'
-      }${options.query.trim() ? ` <span>matching</span> “${escapeHtml(options.query.trim())}”` : ''}`;
-    }
-
-    resultsList.innerHTML =
-      matches.length > 0
-        ? renderRuleList(matches)
-        : renderEmptySearchState(options.query.trim());
+    const q = options.query.trim();
+    const results = searchRules(state, options);
+    if (countEl) countEl.innerHTML = renderResultCount(results.rules.length, q);
+    resultsList.innerHTML = renderResults(state, results, q);
 
     const emptyReset = document.getElementById('empty-reset-btn');
     if (emptyReset) {
@@ -409,7 +610,7 @@ export function bindSearchEvents(state) {
 
   document.querySelectorAll('[data-quick-query]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      input.value = btn.getAttribute('data-quick-query') || '';
+      input.value = t(btn.getAttribute('data-quick-query'));
       runLiveUpdate();
       input.focus();
     });

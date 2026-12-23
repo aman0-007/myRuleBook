@@ -7,7 +7,7 @@
 // `vite build` replaces CACHE_VERSION and PRECACHE_STATIC_URLS in dist/ with a
 // content hash and the real (hashed) file names. The values below apply when the
 // source files are served directly; bump the version when changing them.
-const CACHE_VERSION = 'mrb-v1.4.0';
+const CACHE_VERSION = 'mrb-v1.5.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
@@ -29,6 +29,7 @@ const PRECACHE_STATIC_URLS = [
   './js/app.js',
   './js/bookmarks.js',
   './js/categories.js',
+  './js/guides.js',
   './js/i18n.js',
   './js/legal-updates.js',
   './js/navigation.js',
@@ -51,6 +52,8 @@ const PRECACHE_DATA_URLS = [
   './data/rules.json',
   './data/updates.json',
   './data/articles.json',
+  './data/guides.json',
+  './data/search-words.json',
   './data/i18n/hi.json',
   './data/i18n/mr.json',
 ];

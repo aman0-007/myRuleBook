@@ -99,6 +99,32 @@ for (const article of articles) {
   }
 }
 
+/* Guides and everyday search words */
+const guides = load('guides').guides;
+const phoneNumber = /^\d{3,5}$/;
+for (const guide of guides) {
+  const where = `guides/${guide.id}`;
+  for (const field of ['title', 'summary', 'legalBasis', 'searchWords']) {
+    if (!guide[field]) errors.push(`${where}: "${field}" is empty`);
+  }
+  if (!guide.steps.length || guide.steps.some((s) => !s.title || !s.detail)) {
+    errors.push(`${where}: every step needs a title and a detail`);
+  }
+  for (const line of guide.helplines) {
+    if (!phoneNumber.test(line.number)) errors.push(`${where}: helpline "${line.number}" is not a short number`);
+  }
+  for (const id of guide.relatedRuleIds) {
+    if (!rules.some((r) => r.id === id)) errors.push(`${where}: unknown rule "${id}"`);
+  }
+  if (Number.isNaN(Date.parse(guide.lastReviewedDate))) errors.push(`${where}: lastReviewedDate is not a date`);
+}
+const searchWords = load('search-words');
+for (const [i, group] of searchWords.groups.entries()) {
+  if (!group.typed?.length || !group.means?.length) {
+    errors.push(`search-words: group ${i + 1} needs both "typed" and "means"`);
+  }
+}
+
 /* Translations. A text without one shows in English, so that is a warning.
    A translation with other numbers would state a wrong fine, term or section. */
 const TEXT_FIELDS = {
@@ -118,6 +144,12 @@ const texts = new Set([
   ...collect(legislations, TEXT_FIELDS.legislation),
   ...collect(updates, TEXT_FIELDS.updates),
   ...collect(articles, TEXT_FIELDS.articles),
+  ...collect(guides, ['title', 'summary', 'documents', 'avoid', 'goodToKnow', 'legalBasis']),
+  ...guides.flatMap((g) => [
+    ...g.steps.flatMap((s) => [s.title, s.detail]),
+    ...g.helplines.map((line) => line.name),
+    ...g.officialLinks.map((link) => link.name),
+  ]),
   ...groups.flatMap((g) => [g.name, g.summary, ...g.occupations.map((o) => o.name)]),
 ].map((text) => text.replace(/\s+/g, ' ').trim()).filter((text) => /[A-Za-z]/.test(text)));
 

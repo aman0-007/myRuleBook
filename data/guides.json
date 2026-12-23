@@ -1,0 +1,350 @@
+{
+  "guides": [
+    {
+      "id": "traffic-stop",
+      "title": "Police stopped me or took my vehicle",
+      "summary": "What to show, what to ask for, and how to get your licence or vehicle back.",
+      "steps": [
+        {
+          "title": "Stop safely and stay calm",
+          "detail": "Pull over and switch off the engine. You may politely ask the officer's name and which traffic rule you are said to have broken."
+        },
+        {
+          "title": "Show your papers",
+          "detail": "A police officer in uniform can ask for your driving licence, registration (RC), insurance and pollution certificate (PUC). Copies in DigiLocker or mParivahan are valid."
+        },
+        {
+          "title": "Pay a fine only against a challan",
+          "detail": "Ask for a challan or an official receipt for any fine. If someone asks for money without one, note the name, place and time, and report it to the Anti-Corruption Bureau on 1064."
+        },
+        {
+          "title": "If they take your licence, get an acknowledgement",
+          "detail": "The officer must give you a temporary acknowledgement. Read it. After offences such as speeding, jumping a signal or drunk driving, you may not drive until the licence is returned to you."
+        },
+        {
+          "title": "If they take your vehicle, ask why and where",
+          "detail": "Police can detain a vehicle if, for example, the driver has no valid licence or is under age, or the vehicle is not registered or has no required permit. Ask for the reason and the place of storage in writing."
+        },
+        {
+          "title": "Apply to get the vehicle back",
+          "detail": "Take your papers to the transport office (RTO) or the officer named to you and apply for release. They can release the vehicle after checking the papers, and may set conditions."
+        },
+        {
+          "title": "If the challan is wrong, contest it in time",
+          "detail": "You can dispute a challan instead of paying it. Look at the challan for the last date and the way to do it, and do not let that date pass."
+        }
+      ],
+      "documents": [
+        "Driving licence",
+        "Registration certificate (RC)",
+        "Insurance and PUC certificates",
+        "The challan, receipt or acknowledgement you were given"
+      ],
+      "avoid": [
+        "Driving away when told to stop.",
+        "Paying cash without a challan or receipt.",
+        "Arguing, pushing or blocking the officer."
+      ],
+      "helplines": [
+        {
+          "number": "112",
+          "name": "Police and emergency"
+        },
+        {
+          "number": "1064",
+          "name": "Report a bribe demand (Maharashtra)"
+        }
+      ],
+      "officialLinks": [
+        {
+          "name": "Check or pay an e-challan",
+          "url": "https://echallan.parivahan.gov.in/"
+        }
+      ],
+      "goodToKnow": null,
+      "legalBasis": "Motor Vehicles Act, 1988: Sections 130, 158, 206 and 207",
+      "relatedRuleIds": [
+        "MRB-MV-003",
+        "MRB-MV-146",
+        "MRB-MV-190",
+        "MRB-MV-185",
+        "MRB-PCA-007"
+      ],
+      "searchWords": "police took my bike car vehicle seized towed impounded traffic police stopped me challan licence taken get my bike back RTO checking naka nakabandi bribe tow zone",
+      "lastReviewedDate": "2026-12-23"
+    },
+    {
+      "id": "road-accident",
+      "title": "I was in a road accident",
+      "summary": "What to do in the first minutes, whom to tell, and how to claim compensation.",
+      "steps": [
+        {
+          "title": "Call 112 or 108",
+          "detail": "Say where you are and how many people are hurt. Switch on the hazard lights and move people away from moving traffic."
+        },
+        {
+          "title": "Get the injured to hospital first",
+          "detail": "Treatment comes before papers and payment. A passer-by who helps in good faith is protected by law and does not have to pay the hospital. Ask the hospital about cashless treatment for accident victims."
+        },
+        {
+          "title": "Take photos before anything is moved",
+          "detail": "Photograph the vehicles, number plates, damage and road. Write down the names and phone numbers of witnesses. Move a vehicle first only if it blocks help or traffic."
+        },
+        {
+          "title": "Tell the police within 24 hours",
+          "detail": "A driver must report the accident as soon as possible, and within 24 hours at the latest. If a crowd threatens you, go straight to the nearest police station. Ask for a copy of the FIR or report."
+        },
+        {
+          "title": "Inform your insurance company",
+          "detail": "Call the number on your policy the same day. Do not start repairs until the insurer has inspected the vehicle or agreed in writing."
+        },
+        {
+          "title": "Claim compensation within 6 months",
+          "detail": "An injured person, the family of someone who died, or the owner of damaged property can apply to the Motor Accident Claims Tribunal. It may accept a claim up to 12 months later if there was a good reason for the delay."
+        },
+        {
+          "title": "If the other vehicle fled, claim the fixed amount",
+          "detail": "If the vehicle cannot be traced, the government scheme pays ₹2 lakh for a death and ₹50,000 for a grievous injury. Apply at the tehsil or sub-divisional office."
+        }
+      ],
+      "documents": [
+        "Photos of the scene and witness phone numbers",
+        "Copy of the FIR or accident report",
+        "Your licence, RC and insurance policy",
+        "Hospital reports and every bill",
+        "Number and insurer of the other vehicle"
+      ],
+      "avoid": [
+        "Leaving because the injury looks small.",
+        "Signing a settlement or a blank paper at the scene.",
+        "Delaying treatment while deciding who will pay."
+      ],
+      "helplines": [
+        {
+          "number": "112",
+          "name": "Police and emergency"
+        },
+        {
+          "number": "108",
+          "name": "Ambulance"
+        }
+      ],
+      "officialLinks": [],
+      "goodToKnow": null,
+      "legalBasis": "Motor Vehicles Act, 1988: Sections 134, 134A, 161 and 166",
+      "relatedRuleIds": [
+        "MRB-MV-134",
+        "MRB-MV-134A",
+        "MRB-MV-161",
+        "MRB-MV-162",
+        "MRB-MV-146"
+      ],
+      "searchWords": "accident crash hit collision someone hit my car bike hit and run injured ambulance insurance claim compensation apghat hadsa takkar",
+      "lastReviewedDate": "2026-12-23"
+    },
+    {
+      "id": "online-fraud",
+      "title": "I lost money to online fraud",
+      "summary": "Act in the first hour. The sooner you report, the better the chance of stopping the money.",
+      "steps": [
+        {
+          "title": "Call 1930 now",
+          "detail": "This is the national cyber fraud helpline. Keep the transaction number (UTR), amount, time and your bank name ready. Write down the acknowledgement number."
+        },
+        {
+          "title": "Tell your bank",
+          "detail": "Use the number on your card or in the bank's own app. Ask them to block the card, UPI and net banking, and give you a complaint number. How much you get back can depend on how quickly you report."
+        },
+        {
+          "title": "File the complaint online",
+          "detail": "Complete the report at cybercrime.gov.in and save the PDF. You can also give the complaint at any police station, even if it happened elsewhere."
+        },
+        {
+          "title": "Save the proof",
+          "detail": "Take screenshots of chats, call logs, links, profiles and the payment. Do not delete the messages or the app until the police have seen them."
+        },
+        {
+          "title": "Secure your phone and accounts",
+          "detail": "Change your PINs and passwords from another device. Remove any screen-sharing app you were told to install."
+        },
+        {
+          "title": "If the bank does not help, go higher",
+          "detail": "If the bank rejects your complaint or does not reply within 30 days, you can complain free of charge to the RBI Ombudsman at cms.rbi.org.in."
+        }
+      ],
+      "documents": [
+        "Bank statement or message showing the payment",
+        "Transaction number (UTR)",
+        "Screenshots, phone numbers and links",
+        "Acknowledgement and complaint numbers",
+        "Your identity proof"
+      ],
+      "avoid": [
+        "Sending more money to “unlock” or recover the first payment.",
+        "Sharing an OTP, PIN or your screen with anyone.",
+        "Believing a “digital arrest” call. Police do not arrest anyone over a video call."
+      ],
+      "helplines": [
+        {
+          "number": "1930",
+          "name": "Cyber fraud helpline"
+        },
+        {
+          "number": "112",
+          "name": "Police and emergency"
+        }
+      ],
+      "officialLinks": [
+        {
+          "name": "Report cyber crime",
+          "url": "https://cybercrime.gov.in/"
+        },
+        {
+          "name": "Complain to the RBI Ombudsman",
+          "url": "https://cms.rbi.org.in/"
+        }
+      ],
+      "goodToKnow": null,
+      "legalBasis": "Information Technology Act, 2000: Sections 66C and 66D",
+      "relatedRuleIds": [
+        "MRB-IT-66D",
+        "MRB-BNS-318",
+        "MRB-BNSS-173",
+        "MRB-BNSS-173-4",
+        "MRB-TEL-042"
+      ],
+      "searchWords": "online fraud scam money gone deducted from my account upi otp fake call kyc cheated online job loan app investment digital arrest hacked bank account cyber crime whatsapp thagi fasavnuk",
+      "lastReviewedDate": "2026-12-23"
+    },
+    {
+      "id": "deposit-dispute",
+      "title": "My landlord is not returning my deposit",
+      "summary": "How to ask for it in writing, settle it, or take it to court.",
+      "steps": [
+        {
+          "title": "Read your agreement",
+          "detail": "Look for the deposit amount, the date it must be returned, the notice period and what the landlord may deduct."
+        },
+        {
+          "title": "Collect your proof",
+          "detail": "Find the payment record for the deposit, rent receipts, paid bills, and photos from the day you moved in and the day you left."
+        },
+        {
+          "title": "Ask in writing",
+          "detail": "Send a message or email with the amount, your bank details and a clear date, such as 15 days from now. Ask for a list of deductions with bills."
+        },
+        {
+          "title": "Send a legal notice",
+          "detail": "If there is no reply, a lawyer can send a notice by registered post. Keep the receipt. If you cannot afford a lawyer, call 15100 and ask whether you qualify for free legal aid."
+        },
+        {
+          "title": "Try to settle",
+          "detail": "The District Legal Services Authority can place the dispute before mediation or a Lok Adalat. It is cheaper and quicker than a court case."
+        },
+        {
+          "title": "File a civil case",
+          "detail": "A civil court can order the landlord to pay. The right court depends on your city, and some agreements require arbitration, so ask a lawyer. Do not wait: the time limit is usually 3 years."
+        }
+      ],
+      "documents": [
+        "Rent or leave-and-licence agreement",
+        "Proof that you paid the deposit",
+        "Rent receipts and paid electricity bills",
+        "Photos of the house when you moved in and left",
+        "Messages with the landlord and proof of key handover"
+      ],
+      "avoid": [
+        "Handing over the keys without a written record.",
+        "Threatening the landlord or damaging the house.",
+        "Accepting part payment in cash without a receipt."
+      ],
+      "helplines": [
+        {
+          "number": "15100",
+          "name": "Free legal aid"
+        }
+      ],
+      "officialLinks": [],
+      "goodToKnow": "In Maharashtra the landlord must register the agreement. If it was not registered, the law accepts the tenant's version of the terms unless the landlord proves otherwise.",
+      "legalBasis": "Maharashtra Rent Control Act, 1999: Section 55",
+      "relatedRuleIds": [
+        "MRB-MH-RENT-55",
+        "MRB-GP-INVENTORY",
+        "MRB-RENT-016",
+        "MRB-LSA-012"
+      ],
+      "searchWords": "landlord not returning deposit security deposit refund owner not giving money back advance rent house flat room left vacated deduct painting charges makan malik kiraya bhada gharmalak pagdi",
+      "lastReviewedDate": "2026-12-23"
+    },
+    {
+      "id": "arrest",
+      "title": "Police are arresting me or someone in my family",
+      "summary": "The rights you have from the first minute, and what the family should do.",
+      "steps": [
+        {
+          "title": "Stay calm and ask why",
+          "detail": "Do not resist or run. Police must tell you the reason for the arrest, and whether the offence allows bail as a right."
+        },
+        {
+          "title": "Check the officer's name and the arrest memo",
+          "detail": "The officer must wear a clear name tag and prepare a memo of arrest. A family member or a respectable local person signs it as a witness, and so do you. Read it before signing."
+        },
+        {
+          "title": "Have your family told",
+          "detail": "Give the police the name and number of a relative or friend. They must tell that person at once about the arrest and where you are being held."
+        },
+        {
+          "title": "Ask for a lawyer",
+          "detail": "You can meet a lawyer of your choice during questioning, and you cannot be forced to give evidence against yourself. If you cannot pay, ask for a free legal aid lawyer or call 15100."
+        },
+        {
+          "title": "Ask for a medical check",
+          "detail": "A doctor must examine an arrested person soon after the arrest. Show every injury, and ask for a copy of the report. A woman is examined only by or under a woman doctor."
+        },
+        {
+          "title": "Ask about bail",
+          "detail": "If the offence is bailable, the police or court must release you when you offer bail. For other offences, your lawyer applies to the court."
+        },
+        {
+          "title": "See a Magistrate within 24 hours",
+          "detail": "Police must take you to a Magistrate within 24 hours, not counting travel time. Tell the Magistrate about any injury, illness or ill-treatment. The family should ask which court and what time."
+        }
+      ],
+      "documents": [
+        "Identity and address proof",
+        "Phone numbers of your family and lawyer",
+        "Papers of a person who can stand surety",
+        "Prescriptions and regular medicines",
+        "Copy of the FIR, notice or arrest memo"
+      ],
+      "avoid": [
+        "Running away or pushing an officer.",
+        "Signing a blank paper or a statement you have not read.",
+        "Paying anyone to “arrange” your release.",
+        "Ignoring a police notice to appear. Go on the date written on it."
+      ],
+      "helplines": [
+        {
+          "number": "15100",
+          "name": "Free legal aid"
+        },
+        {
+          "number": "112",
+          "name": "Police and emergency"
+        }
+      ],
+      "officialLinks": [],
+      "goodToKnow": "A woman cannot be arrested after sunset and before sunrise, except in exceptional cases with a Magistrate's prior permission, obtained by a woman police officer.",
+      "legalBasis": "Bharatiya Nagarik Suraksha Sanhita, 2023: Sections 35, 36, 38, 43, 47, 48, 53 and 58",
+      "relatedRuleIds": [
+        "MRB-BNSS-47",
+        "MRB-BNSS-43",
+        "MRB-BNSS-038",
+        "MRB-BNSS-478",
+        "MRB-BNSS-035"
+      ],
+      "searchWords": "arrest arrested police took my son brother husband father friend lockup jail custody police came home bail police station called girftar atak jamin zamanat",
+      "lastReviewedDate": "2026-12-23"
+    }
+  ]
+}

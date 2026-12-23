@@ -41,6 +41,7 @@ import {
   bindRuleDetailActions,
 } from './rules.js';
 import { renderSearchView, bindSearchEvents } from './search.js';
+import { renderGuideCards, renderGuidesView, renderGuideView } from './guides.js';
 import {
   renderBookmarksView,
   bindBookmarksPageEvents,
@@ -55,6 +56,8 @@ const appState = {
   rules: [],
   updates: [],
   articles: [],
+  guides: [],
+  searchWords: { ignore: [], groups: [] },
   loadedFromCache: false,
 };
 
@@ -77,12 +80,14 @@ async function fetchJsonDataset(path) {
 
 async function loadAllData() {
   appState.loadedFromCache = false;
-  const [catRes, legRes, rulesRes, updRes, artRes] = await Promise.all([
+  const [catRes, legRes, rulesRes, updRes, artRes, guideRes, wordsRes] = await Promise.all([
     fetchJsonDataset('./data/categories.json'),
     fetchJsonDataset('./data/legislation.json'),
     fetchJsonDataset('./data/rules.json'),
     fetchJsonDataset('./data/updates.json'),
     fetchJsonDataset('./data/articles.json'),
+    fetchJsonDataset('./data/guides.json'),
+    fetchJsonDataset('./data/search-words.json'),
   ]);
 
   appState.categories = catRes;
@@ -90,6 +95,8 @@ async function loadAllData() {
   appState.rules = rulesRes.rules || [];
   appState.updates = updRes.updates || [];
   appState.articles = artRes.articles || [];
+  appState.guides = guideRes.guides || [];
+  appState.searchWords = wordsRes;
 
   if (navigator.onLine && !appState.loadedFromCache) {
     setLastSyncTimestamp(new Date().toISOString());
@@ -187,18 +194,29 @@ function renderHomeView(state) {
             type="search"
             id="home-search-input"
             class="search-form__input"
-            placeholder="Try “helmet” or “rent”"
+            placeholder="Describe your problem"
             autocomplete="off"
           />
           <button type="submit" class="search-form__submit">Search</button>
         </form>
         <div class="search-hints">
-          <a href="#search?q=Zero%20FIR" class="search-hint-btn">Zero FIR</a>
           <a href="#search?occupation=Drivers" class="search-hint-btn">Drivers</a>
           <a href="#search?occupation=Tenants" class="search-hint-btn">Tenants</a>
           <a href="#search?occupation=Domestic%20workers" class="search-hint-btn">Domestic workers</a>
           <a href="#search?jurisdiction=maharashtra" class="search-hint-btn">Maharashtra laws</a>
         </div>
+      </div>
+    </section>
+
+    <section class="band band--alt" aria-labelledby="home-guides-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="home-guides-title">What do I do now?</h2>
+            <p class="section-subtitle">Step-by-step help for common emergencies.</p>
+          </div>
+        </div>
+        ${renderGuideCards(state.guides)}
       </div>
     </section>
 
@@ -561,6 +579,17 @@ function renderCurrentRoute() {
       html = renderArticleView(appState, param);
       pageTitle = 'Legal Awareness Briefing — MY RULE BOOK';
       break;
+    case 'guides':
+      html = renderGuidesView(appState);
+      pageTitle = 'What do I do now? — MY RULE BOOK';
+      break;
+    case 'guide':
+      {
+        const found = appState.guides.find((g) => g.id === param);
+        pageTitle = `${found ? found.title : 'Guides'} — MY RULE BOOK`;
+      }
+      html = renderGuideView(appState, param);
+      break;
     case 'search':
       html = renderSearchView(appState, query);
       pageTitle = 'Search Indian Laws — MY RULE BOOK';
@@ -591,7 +620,7 @@ function renderCurrentRoute() {
   announceRoute(`${t('Navigated to')} ${pageTitle}`);
 
   // Bind view-specific interactive handlers
-  if (view === 'home' || !['categories', 'rules', 'laws', 'rule', 'legislation', 'article', 'search', 'bookmarks', 'updates', 'about'].includes(view)) {
+  if (view === 'home' || !['categories', 'rules', 'laws', 'rule', 'legislation', 'article', 'guides', 'guide', 'search', 'bookmarks', 'updates', 'about'].includes(view)) {
     const homeForm = document.getElementById('home-search-form');
     const homeInput = document.getElementById('home-search-input');
     if (homeForm && homeInput) {
@@ -712,6 +741,7 @@ async function refreshAfterReconnect() {
       appState.rules,
       appState.updates,
       appState.articles,
+      appState.guides,
     ]);
   const before = snapshot();
   try {

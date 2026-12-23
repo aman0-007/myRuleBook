@@ -1932,6 +1932,114 @@ img {
   gap: 0.5rem 1.5rem;
 }
 
+/* Step-by-step guides */
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-cards li {
+  display: flex;
+}
+
+.guide-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.375rem;
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+.guide-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  color: var(--ink-secondary);
+}
+
+.guide-card:hover .guide-card__title {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.guide-card__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.guide-card__summary {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.guide-card__count {
+  margin-top: auto;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.guide-steps {
+  display: grid;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-step {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.guide-step__num {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+}
+
+.guide-step__title {
+  margin: 0.25rem 0 0.375rem;
+  font-size: 1.25rem;
+}
+
+.guide-aside {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.search-guides {
+  margin-bottom: 2rem;
+}
+
+.search-guides__title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.search-note {
+  margin-bottom: 1rem;
+  color: var(--ink-secondary);
+}
+
 .law-index {
   list-style: none;
   margin: 0;

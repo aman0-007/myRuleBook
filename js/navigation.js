@@ -49,6 +49,8 @@ export function updateActiveNav(view, param = '') {
       ? 'rules'
       : view === 'article'
       ? 'home'
+      : view === 'guide'
+      ? 'guides'
       : view;
 
   const navLinks = document.querySelectorAll('.primary-nav__list .nav-link');
@@ -65,7 +67,7 @@ export function updateActiveNav(view, param = '') {
 
   // Sync mobile bottom tab bar active state
   const mobileTabTarget =
-    view === 'rules' || view === 'updates' || view === 'about' || view === 'legislation' || view === 'laws'
+    view === 'rules' || view === 'guides' || view === 'guide' || view === 'updates' || view === 'about' || view === 'legislation' || view === 'laws'
       ? 'more'
       : view === 'rule'
       ? 'categories'
@@ -96,6 +98,8 @@ export function updateActiveNav(view, param = '') {
     view === 'rule' ||
     view === 'legislation' ||
     view === 'article' ||
+    view === 'guides' ||
+    view === 'guide' ||
     (view === 'categories' && Boolean(param)) ||
     view === 'rules' ||
     view === 'laws' ||
@@ -120,6 +124,8 @@ export function updateActiveNav(view, param = '') {
       rule: 'Legal Reference',
       legislation: 'Statute Record',
       article: 'Legal Briefing',
+      guides: 'What to Do Now',
+      guide: 'Step-by-Step Guide',
       search: 'Search Laws',
       bookmarks: 'Saved Rules',
       updates: 'Legal Updates',
