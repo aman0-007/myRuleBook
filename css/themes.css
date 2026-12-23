@@ -45,8 +45,8 @@
   --shadow-card-hover: 0 6px 20px rgba(20, 22, 31, 0.1);
 
   /* Newsreader carries headlines and long reading; Libre Franklin the rest */
-  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-body: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Newsreader', 'Noto Serif Devanagari', Georgia, 'Times New Roman', serif;
+  --font-body: 'Libre Franklin', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --radius: 10px;
   --radius-small: 6px;

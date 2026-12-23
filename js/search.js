@@ -5,6 +5,7 @@
  */
 
 import { escapeHtml, getViewCounts } from './storage.js';
+import { getLanguage, t } from './i18n.js';
 import { renderRuleList } from './rules.js';
 
 export const CLASSIFICATIONS = [
@@ -19,17 +20,30 @@ export const CLASSIFICATIONS = [
    A whole-word match counts double, which ranks "FIR" above "fire". */
 function makeTermMatcher(term) {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const start = new RegExp(`(^|[^a-z0-9])${escaped}`);
-  const whole = new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`);
+  const start = new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}])${escaped}`, 'u');
+  const whole = new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}])${escaped}($|[^\\p{L}\\p{M}\\p{N}])`, 'u');
   return (text) => (whole.test(text) ? 2 : start.test(text) ? 1 : 0);
+}
+
+/* Readers of Hindi or Marathi can search in that language or in English */
+const withTranslation = (texts) =>
+  (getLanguage() === 'en' ? texts : texts.flatMap((text) => [text, t(text)])).join(' ').toLowerCase();
+
+const searchableCache = new Map();
+
+function getSearchableText(rule, categoriesMap) {
+  const key = `${getLanguage()} ${rule.id}`;
+  if (searchableCache.get(key)?.rule !== rule) {
+    searchableCache.set(key, { rule, text: buildSearchableText(rule, categoriesMap) });
+  }
+  return searchableCache.get(key).text;
 }
 
 function buildSearchableText(rule, categoriesMap) {
   const groupNames = (rule.categoryGroupIds || [])
-    .map((gid) => categoriesMap.get(gid)?.name || '')
-    .join(' ');
+    .map((gid) => categoriesMap.get(gid)?.name || '');
 
-  return [
+  return withTranslation([
     rule.id,
     rule.title,
     rule.shortSummary,
@@ -43,16 +57,13 @@ function buildSearchableText(rule, categoriesMap) {
     rule.applicablePersons,
     rule.practicalExample,
     rule.possibleConsequences,
-    groupNames,
+    ...groupNames,
     ...(rule.applicableCategories || []),
     ...(rule.keywords || []),
     ...(rule.shouldDo || []),
     ...(rule.shouldNotDo || []),
     ...(rule.rightsAndProtections || []),
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase();
+  ].filter(Boolean));
 }
 
 export function filterAndSortRules(rules, categoriesData, options = {}) {
@@ -108,14 +119,14 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
 
     let score = 0;
     if (terms.length > 0) {
-      const haystack = buildSearchableText(rule, categoriesMap);
+      const haystack = getSearchableText(rule, categoriesMap);
       const allMatched = terms.every((match) => match(haystack));
       if (!allMatched) continue;
 
-      const titleLower = rule.title.toLowerCase();
-      const sectionLower = `${rule.sectionNumber} ${rule.applicableLegislation}`.toLowerCase();
-      const kwLower = (rule.keywords || []).join(' ').toLowerCase();
-      const occsLower = (rule.applicableCategories || []).join(' ').toLowerCase();
+      const titleLower = withTranslation([rule.title]);
+      const sectionLower = withTranslation([rule.sectionNumber, rule.applicableLegislation]);
+      const kwLower = withTranslation(rule.keywords || []);
+      const occsLower = withTranslation(rule.applicableCategories || []);
 
       for (const match of terms) {
         score += match(titleLower) * 10;
@@ -144,7 +155,7 @@ export function filterAndSortRules(rules, categoriesData, options = {}) {
       return b.views - a.views;
     }
     if (sortBy === 'title-asc') {
-      return a.rule.title.localeCompare(b.rule.title);
+      return t(a.rule.title).localeCompare(t(b.rule.title), getLanguage());
     }
     // Default editorial priority
     return (a.rule.priorityRank || 99) - (b.rule.priorityRank || 99);
@@ -172,7 +183,7 @@ export function renderSearchView(state, initialQuery = {}) {
       }
     }
   }
-  allOccupations.sort((a, b) => a.localeCompare(b));
+  allOccupations.sort((a, b) => t(a).localeCompare(t(b), getLanguage()));
 
   const results = filterAndSortRules(state.rules, state.categories, {
     query: q,
@@ -266,7 +277,7 @@ export function renderSearchView(state, initialQuery = {}) {
 
       <div class="results-bar">
         <span id="search-results-count">
-          Showing <strong>${results.length}</strong> ${results.length === 1 ? 'rule' : 'rules'}${q ? ` matching “${escapeHtml(q)}”` : ''}
+          Showing <strong>${results.length}</strong> ${results.length === 1 ? 'rule' : 'rules'}${q ? ` <span>matching</span> “${escapeHtml(q)}”` : ''}
         </span>
         <div class="results-bar__sort">
           <label for="filter-sort">Sort</label>
@@ -298,7 +309,7 @@ function renderEmptySearchState(q) {
       <p class="empty-state__desc">
         ${
           q
-            ? `No rules matched “${escapeHtml(q)}” with the current filters. Try a broader term such as a statute name (BNS, BNSS, Motor Vehicles Act) or clear one of the active filters.`
+            ? `<strong>“${escapeHtml(q)}”</strong> <span>was not found with the current filters. Try a broader term such as a statute name (BNS, BNSS, Motor Vehicles Act) or clear one of the active filters.</span>`
             : 'No entries match this filter combination. Try resetting your category or jurisdiction filters.'
         }
       </p>
@@ -355,7 +366,7 @@ export function bindSearchEvents(state) {
     if (countEl) {
       countEl.innerHTML = `Showing <strong>${matches.length}</strong> ${
         matches.length === 1 ? 'rule' : 'rules'
-      }${options.query.trim() ? ` matching “${escapeHtml(options.query.trim())}”` : ''}`;
+      }${options.query.trim() ? ` <span>matching</span> “${escapeHtml(options.query.trim())}”` : ''}`;
     }
 
     resultsList.innerHTML =

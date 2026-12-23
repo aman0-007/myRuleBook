@@ -1,6 +1,7 @@
 /**
  * check-data.mjs — Integrity checks for data/*.json (run: npm run check:data).
- * Catches broken links between datasets, unknown roles and invalid values.
+ * Catches broken links between datasets, unknown roles, invalid values, and
+ * Hindi or Marathi translations that are missing or show different numbers.
  */
 import fs from 'node:fs';
 
@@ -95,6 +96,43 @@ for (const rule of rules) {
 for (const article of articles) {
   if (article.imageUrl && !fs.existsSync(new URL(`../${article.imageUrl}`, import.meta.url))) {
     errors.push(`${article.id}: missing image ${article.imageUrl}`);
+  }
+}
+
+/* Translations. A text without one shows in English, so that is a warning.
+   A translation with other numbers would state a wrong fine, term or section. */
+const TEXT_FIELDS = {
+  rules: [
+    'title', 'applicablePersons', 'shortSummary', 'detailedExplanation', 'shouldDo', 'shouldNotDo',
+    'rightsAndProtections', 'possibleConsequences', 'practicalExample', 'supersededProvision',
+    'applicableLegislation', 'sectionNumber', 'relevantProvision', 'jurisdiction', 'keywords',
+  ],
+  legislation: ['shortTitle', 'summary', 'replaces', 'status', 'officialSourceName', 'jurisdiction', 'actNumber'],
+  updates: ['title', 'type', 'summary', 'applicableLegislation', 'notificationRef', 'jurisdiction'],
+  articles: ['title', 'kicker', 'deck', 'author', 'jurisdiction', 'imageCaption', 'body'],
+};
+const collect = (items, fields) => items.flatMap((item) => fields.flatMap((f) => item[f] || []));
+const texts = new Set([
+  ...collect(rules, TEXT_FIELDS.rules),
+  ...rules.flatMap((r) => r.glossary.flatMap((g) => [g.term, g.definition])),
+  ...collect(legislations, TEXT_FIELDS.legislation),
+  ...collect(updates, TEXT_FIELDS.updates),
+  ...collect(articles, TEXT_FIELDS.articles),
+  ...groups.flatMap((g) => [g.name, g.summary, ...g.occupations.map((o) => o.name)]),
+].map((text) => text.replace(/\s+/g, ' ').trim()).filter((text) => /[A-Za-z]/.test(text)));
+
+const numbersIn = (text) => (text.replace(/,/g, '').match(/\d+|#/g) || []).sort().join(' ');
+
+for (const code of ['hi', 'mr']) {
+  const { strings } = load(`i18n/${code}`);
+  for (const [english, translation] of Object.entries(strings)) {
+    if (numbersIn(english) !== numbersIn(translation)) {
+      errors.push(`i18n/${code}: numbers differ for "${english.slice(0, 80)}"`);
+    }
+  }
+  const missing = [...texts].filter((text) => !Object.hasOwn(strings, text));
+  if (missing.length) {
+    warnings.push(`i18n/${code}: ${missing.length} texts are not translated, such as "${missing[0].slice(0, 80)}"`);
   }
 }
 

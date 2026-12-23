@@ -3,6 +3,7 @@
  * commencement notifications, and state-specific regulatory developments.
  */
 
+import { t } from './i18n.js';
 import { escapeHtml, safeExternalUrl, formatEditorialDate } from './storage.js';
 
 export function renderUpdateCard(update, rules, { headingLevel = 2 } = {}) {
@@ -28,8 +29,8 @@ export function renderUpdateCard(update, rules, { headingLevel = 2 } = {}) {
           <a href="#legislation/${encodeURIComponent(update.legislationId)}">${escapeHtml(update.applicableLegislation)}</a>
         </span>
         <span>
-          <strong>Notification:</strong> ${escapeHtml(update.notificationRef)},
-          published ${escapeHtml(formatEditorialDate(update.publicationDate))}.
+          <strong>Notification:</strong> ${escapeHtml(t(update.notificationRef))},
+          ${t('published')} ${escapeHtml(formatEditorialDate(update.publicationDate))}.
           <a href="${safeExternalUrl(update.officialSourceUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>
         </span>
         ${

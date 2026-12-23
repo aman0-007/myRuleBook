@@ -3,6 +3,8 @@
  * popularity view counters, and safe HTML/URL utilities for MY RULE BOOK.
  */
 
+import { getLocale, t } from './i18n.js';
+
 const STORAGE_KEYS = {
   BOOKMARKS: 'mrb_bookmarks_v1',
   RECENTLY_VIEWED: 'mrb_recently_viewed_v1',
@@ -166,11 +168,11 @@ export function getLastSyncTimestamp() {
 
 /* Editorial Date Formatter */
 export function formatEditorialDate(dateStr) {
-  if (!dateStr) return 'Not specified';
+  if (!dateStr) return t('Not specified');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
   const [year, month, day] = dateStr.split('-').map(Number);
   const d = new Date(year, month - 1, day);
-  return d.toLocaleDateString('en-IN', {
+  return d.toLocaleDateString(getLocale(), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

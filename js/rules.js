@@ -11,6 +11,7 @@ import {
   getClassificationModifier,
   readingTimeLabel,
 } from './storage.js';
+import { getLanguage, t } from './i18n.js';
 import { CLASSIFICATIONS } from './search.js';
 
 export function renderRuleRow(rule, hidden = false) {
@@ -19,7 +20,7 @@ export function renderRuleRow(rule, hidden = false) {
   const isStateLaw = String(rule.jurisdictionType || '').toLowerCase().includes('state');
   const isUnverified = rule.verificationStatus !== 'Verified';
   const roles = rule.applicableCategories || [];
-  const moreRoles = roles.length > 3 ? ` and ${roles.length - 3} more` : '';
+  const moreRoles = roles.length > 3 ? ` ${t(`and ${roles.length - 3} more`)}` : '';
 
   return `
     <article class="rule-row"${hidden ? ' hidden' : ''}>
@@ -49,7 +50,7 @@ export function renderRuleRow(rule, hidden = false) {
           <strong>${escapeHtml(rule.sectionNumber)}</strong>,
           <a href="#legislation/${encodeURIComponent(rule.legislationId)}">${escapeHtml(rule.applicableLegislation)}</a>
         </span>
-        <span><strong>For:</strong> ${escapeHtml(roles.slice(0, 3).join(', '))}${moreRoles}</span>
+        <span><strong>For:</strong> ${escapeHtml(roles.slice(0, 3).map(t).join(', '))}${moreRoles}</span>
       </div>
     </article>
   `;
@@ -103,7 +104,7 @@ export function renderLawsView(state) {
       </div>
       <ul class="law-index">
         ${[...acts]
-          .sort((a, b) => a.shortTitle.localeCompare(b.shortTitle))
+          .sort((a, b) => t(a.shortTitle).localeCompare(t(b.shortTitle), getLanguage()))
           .map((act) => {
             const count = state.rules.filter((r) => r.legislationId === act.id).length;
             return `
@@ -211,7 +212,7 @@ export function renderRuleDetailView(state, ruleId) {
       <div class="container">
         <div class="empty-state">
           <h1 class="empty-state__title">Legal Rule Not Found</h1>
-          <p class="empty-state__desc">The requested rule identifier (${escapeHtml(ruleId)}) could not be located in this edition.</p>
+          <p class="empty-state__desc">The requested rule could not be located in this edition.</p>
           <a href="#rules" class="btn">Return to All Rules</a>
         </div>
       </div>
@@ -250,6 +251,12 @@ export function renderRuleDetailView(state, ruleId) {
           : ''
       }
 
+      ${
+        getLanguage() === 'en'
+          ? ''
+          : `<div class="translation-note"><p>This is a translation, made to help you understand. If it differs from the English text, rely on the English and the official source.</p><button type="button" class="util-btn" data-set-language="en" aria-pressed="false">Read in English</button></div>`
+      }
+
       <div class="rule-detail-layout">
         <article class="rule-sheet">
           <header class="rule-sheet__header">
@@ -257,7 +264,7 @@ export function renderRuleDetailView(state, ruleId) {
               <span class="class-label class-label--${classMod}">${escapeHtml(rule.classification)}</span>
               <span class="jurisdiction-label ${isStateLaw ? 'jurisdiction-label--state' : ''}">${escapeHtml(rule.jurisdiction)}</span>
               <span class="verify-flag ${isUnverified ? 'verify-flag--required' : 'verify-flag--verified'}">
-                ${isUnverified ? 'Verification Required' : `Verified ${escapeHtml(formatEditorialDate(rule.lastVerifiedDate))}`}
+                ${isUnverified ? 'Verification Required' : `${t('Verified')} ${escapeHtml(formatEditorialDate(rule.lastVerifiedDate))}`}
               </span>
               <span class="read-time">${readingTimeLabel(rule)}</span>
             </div>
@@ -274,7 +281,7 @@ export function renderRuleDetailView(state, ruleId) {
               >
                 ${saved ? 'Bookmarked for Offline Reading' : 'Bookmark Rule'}
               </button>
-              <button type="button" class="btn btn--subtle" id="copy-citation-btn" data-citation="${escapeHtml(`${rule.title} — ${rule.applicableLegislation}, ${rule.sectionNumber} (${rule.id})`)}">
+              <button type="button" class="btn btn--subtle" id="copy-citation-btn" data-citation="${escapeHtml(`${t(rule.title)} — ${t(rule.applicableLegislation)}, ${t(rule.sectionNumber)} (${rule.id})`)}">
                 Copy Citation
               </button>
               <button type="button" class="btn btn--subtle" id="print-rule-btn">
@@ -342,7 +349,7 @@ export function renderRuleDetailView(state, ruleId) {
             rule.glossary && rule.glossary.length > 0
               ? `
                 <section class="rule-section">
-                  <h2 class="rule-section__heading">Plain-English Legal Terms</h2>
+                  <h2 class="rule-section__heading">Legal Terms Explained</h2>
                   <dl class="glossary-dl">
                     ${rule.glossary
                       .map(
@@ -521,7 +528,7 @@ export function renderLegislationDetailView(state, legislationId) {
           <span class="jurisdiction-label ${act.jurisdictionType.includes('State') ? 'jurisdiction-label--state' : ''}">
             ${escapeHtml(act.jurisdiction)}
           </span>
-          <span>Effective ${escapeHtml(formatEditorialDate(act.effectiveDate))}</span>
+          <span>${t('Effective')} ${escapeHtml(formatEditorialDate(act.effectiveDate))}</span>
         </div>
         <h1 class="page-header__title">${escapeHtml(act.shortTitle)}</h1>
         <p class="page-header__desc">${escapeHtml(act.summary)}</p>
@@ -532,7 +539,7 @@ export function renderLegislationDetailView(state, legislationId) {
         <dl class="dossier-dl dossier-dl--wide">
           <div class="dossier-dl__row">
             <dt>Enactment &amp; Commencement</dt>
-            <dd>Enacted: ${escapeHtml(formatEditorialDate(act.enactedDate))}<br />Effective: ${escapeHtml(formatEditorialDate(act.effectiveDate))}</dd>
+            <dd>${t('Enacted:')} ${escapeHtml(formatEditorialDate(act.enactedDate))}<br />${t('Effective:')} ${escapeHtml(formatEditorialDate(act.effectiveDate))}</dd>
           </div>
           <div class="dossier-dl__row">
             <dt>Current Legal Status</dt>
@@ -606,7 +613,7 @@ export function renderArticleView(state, articleId) {
             <h1 class="rule-sheet__title">${escapeHtml(article.title)}</h1>
             <p class="rule-sheet__summary">${escapeHtml(article.deck)}</p>
             <div class="meta-line">
-              <span>By ${escapeHtml(article.author)}</span>
+              <span>${t('By')} ${escapeHtml(t(article.author))}</span>
             </div>
           </header>
 

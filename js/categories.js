@@ -5,6 +5,7 @@
  */
 
 import { escapeHtml } from './storage.js';
+import { t } from './i18n.js';
 import { renderRuleList } from './rules.js';
 
 export function countRulesForGroup(rules, groupId) {
@@ -70,7 +71,7 @@ export function renderCategoryGrid(categoriesData, rules, { compact = false } = 
                 </div>
               </div>
               <p class="category-column__desc">${escapeHtml(group.summary)}</p>
-              ${compact ? '' : `<ul class="occupation-list" aria-label="${escapeHtml(group.name)} roles">
+              ${compact ? '' : `<ul class="occupation-list" aria-label="${escapeHtml(t(group.name))}">
                 ${group.occupations
                   .map((occ) => {
                     const occCount = countRulesForOccupation(rules, occ.name);
@@ -79,7 +80,7 @@ export function renderCategoryGrid(categoriesData, rules, { compact = false } = 
                         <a
                           href="#search?occupation=${encodeURIComponent(occ.name)}"
                           class="occupation-link"
-                          title="Browse rules applicable to ${escapeHtml(occ.name)}"
+                          title="${escapeHtml(`${t('Rules for')} ${t(occ.name)}`)}"
                         >${escapeHtml(occ.name)}${occCount > 0 ? ` (${occCount})` : ''}</a>
                       </li>
                     `;
@@ -124,7 +125,7 @@ export function renderCategoriesView(state, selectedGroupId = '') {
           <p class="tag-group__label">Narrow to a role</p>
           <div class="filter-chips">
             <a href="#categories/${encodeURIComponent(selectedGroup.id)}" class="util-btn" aria-pressed="true">
-              All in ${escapeHtml(selectedGroup.name)} (${groupRules.length})
+              ${t('All in')} ${escapeHtml(t(selectedGroup.name))} (${groupRules.length})
             </a>
             ${selectedGroup.occupations
               .map((occ) => {

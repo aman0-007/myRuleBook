@@ -20,6 +20,7 @@ import {
   setLastSyncTimestamp,
   getLastSyncTimestamp,
 } from './storage.js';
+import { getLanguage, getLocale, initLanguage, renderLanguageButtons, t } from './i18n.js';
 import {
   parseRoute,
   navigateTo,
@@ -175,8 +176,9 @@ function renderHomeView(state) {
       <div class="container">
         <h1 class="hero__title">Find the law that applies to you</h1>
         <p class="hero__sub">
-          ${state.rules.length} everyday rules from ${state.legislation.length} Indian and Maharashtra laws, explained in plain English.
+          ${state.rules.length} everyday rules from ${state.legislation.length} Indian and Maharashtra laws, explained in plain ${getLanguage() === 'en' ? 'English' : 'language'}.
         </p>
+        <div class="language-switch" role="group" aria-label="Choose a language">${renderLanguageButtons()}</div>
         <form class="search-form" id="home-search-form" role="search">
           <label for="home-search-input" class="sr-only">
             Search Indian laws, rights, occupations, or legal section numbers
@@ -458,7 +460,7 @@ function renderAboutView(state) {
           <section class="rule-section">
             <h2 class="rule-section__heading">Source-First 8-Step Verification Workflow</h2>
             <p class="prose">
-              X
+              Each entry goes through eight steps. An entry that has not passed them all is marked “Verification required”.
             </p>
             <ol class="workflow-list">
               ${workflowSteps
@@ -546,7 +548,7 @@ function renderCurrentRoute() {
         const found = appState.rules.find((r) => r.id === param);
         if (found) {
           recordRuleView(param);
-          pageTitle = `${found.title} — MY RULE BOOK`;
+          pageTitle = `${t(found.title)} — MY RULE BOOK`;
         }
       }
       html = renderRuleDetailView(appState, param);
@@ -581,10 +583,12 @@ function renderCurrentRoute() {
       break;
   }
 
+  // Page names are translated; the brand after the dash is not
+  pageTitle = t(pageTitle.replace(/^(.*)(?= — MY RULE BOOK$)/, (name) => t(name)));
   document.title = pageTitle;
   main.innerHTML = html;
   window.scrollTo({ top: 0, behavior: 'instant' });
-  announceRoute(`Navigated to ${pageTitle}`);
+  announceRoute(`${t('Navigated to')} ${pageTitle}`);
 
   // Bind view-specific interactive handlers
   if (view === 'home' || !['categories', 'rules', 'laws', 'rule', 'legislation', 'article', 'search', 'bookmarks', 'updates', 'about'].includes(view)) {
@@ -684,14 +688,14 @@ function updateOfflineBanner() {
   if (isOffline && tsEl) {
     const lastSync = getLastSyncTimestamp();
     if (lastSync) {
-      const formatted = new Date(lastSync).toLocaleString('en-IN', {
+      const formatted = new Date(lastSync).toLocaleString(getLocale(), {
         day: 'numeric',
         month: 'short',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
       });
-      tsEl.textContent = `Cached copy from ${formatted}`;
+      tsEl.textContent = `${t('Cached copy from')} ${formatted}`;
     } else {
       tsEl.textContent = 'Reading offline cached copy';
     }
@@ -727,13 +731,16 @@ async function refreshAfterReconnect() {
 function initPWA() {
   // Register Service Worker
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
+    const register = () => {
       navigator.serviceWorker
         .register('./service-worker.js', { scope: './' })
         .catch(() => {
           // Graceful degradation if service worker registration is blocked in sandboxed preview
         });
-    });
+    };
+    // Loading a Hindi or Marathi dictionary can take longer than the page itself
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register);
   }
 
   // Online / Offline connectivity listeners
@@ -946,13 +953,24 @@ function initMobileAppExperience() {
 function setEditionDate() {
   const el = document.getElementById('edition-date');
   if (!el) return;
-  const today = new Date().toLocaleDateString('en-IN', {
+  const today = new Date().toLocaleDateString(getLocale(), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   });
-  el.textContent = `India Edition · ${today}`;
+  el.textContent = `${t('India Edition')} · ${today}`;
+}
+
+/* A short message that removes itself */
+function showToast(message) {
+  document.querySelector('.toast')?.remove();
+  const el = document.createElement('p');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  el.textContent = message;
+  document.body.append(el);
+  window.setTimeout(() => el.remove(), 4000);
 }
 
 let routerStarted = false;
@@ -964,6 +982,18 @@ function startRouter() {
 }
 
 async function initApp() {
+  document.querySelectorAll('.language-switch').forEach((el) => {
+    el.innerHTML = renderLanguageButtons();
+  });
+  await initLanguage((changed) => {
+    if (!changed) {
+      showToast('This language is not available offline yet. Connect to the internet and try again.');
+      return;
+    }
+    setEditionDate();
+    updateOfflineBanner();
+    if (routerStarted) renderCurrentRoute();
+  });
   setEditionDate();
   initReadingPreferences();
   initResponsiveNav();

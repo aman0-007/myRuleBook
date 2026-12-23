@@ -7,7 +7,7 @@
 // `vite build` replaces CACHE_VERSION and PRECACHE_STATIC_URLS in dist/ with a
 // content hash and the real (hashed) file names. The values below apply when the
 // source files are served directly; bump the version when changing them.
-const CACHE_VERSION = 'mrb-v1.3.0';
+const CACHE_VERSION = 'mrb-v1.4.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
@@ -21,12 +21,15 @@ const PRECACHE_STATIC_URLS = [
   './css/fonts/newsreader-latin-ext-wght-normal.woff2',
   './css/fonts/libre-franklin-latin-wght-normal.woff2',
   './css/fonts/libre-franklin-latin-ext-wght-normal.woff2',
+  './css/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2',
+  './css/fonts/noto-serif-devanagari-devanagari-wght-normal.woff2',
   './css/themes.css',
   './css/style.css',
   './css/responsive.css',
   './js/app.js',
   './js/bookmarks.js',
   './js/categories.js',
+  './js/i18n.js',
   './js/legal-updates.js',
   './js/navigation.js',
   './js/rules.js',
@@ -48,6 +51,8 @@ const PRECACHE_DATA_URLS = [
   './data/rules.json',
   './data/updates.json',
   './data/articles.json',
+  './data/i18n/hi.json',
+  './data/i18n/mr.json',
 ];
 
 self.addEventListener('install', (event) => {
