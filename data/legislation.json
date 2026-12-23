@@ -178,7 +178,7 @@
       "enactedDate": "2017-09-07",
       "effectiveDate": "2017-12-19",
       "replaces": "Maharashtra Shops and Establishments Act, 1948 — Repealed",
-      "status": "In Force in Maharashtra (amended with effect from 1 October 2025)",
+      "status": "In Force in Maharashtra (amended by Ordinance from 1 October 2025; replacement Act not confirmed)",
       "summary": "Governs working hours, overtime wages, paid weekly holidays, leave entitlements, and registration requirements for shops and commercial establishments operating in Maharashtra.",
       "officialSourceName": "India Code — Maharashtra State Repository",
       "officialSourceUrl": "https://indiacode.gov.in/handle/123456789/567786"
@@ -208,8 +208,8 @@
       "replaces": "Government of India Act, 1935",
       "status": "In Force",
       "summary": "The supreme law of India. It guarantees fundamental rights and sets out how every government body must act.",
-      "officialSourceName": "India Code — search by Act name",
-      "officialSourceUrl": "https://indiacode.gov.in/"
+      "officialSourceName": "India Code",
+      "officialSourceUrl": "https://indiacode.gov.in/items/544213ec-4072-44b2-a6fc-69fb84df2001"
     },
     {
       "id": "code-wages-2019",
@@ -712,13 +712,13 @@
       "replaces": "Not applicable",
       "status": "In Force",
       "summary": "Sets noise limits and bans loudspeakers at night.",
-      "officialSourceName": "India Code — search by Act name",
-      "officialSourceUrl": "https://indiacode.gov.in/"
+      "officialSourceName": "India Code",
+      "officialSourceUrl": "https://indiacode.gov.in/items/61626e34-f9eb-4698-a026-5b24e7dc53a2"
     },
     {
       "id": "swm-2026",
       "shortTitle": "Solid Waste Management Rules, 2026",
-      "actNumber": "Notified January 2026",
+      "actNumber": "S.O. 388(E) of 27 January 2026",
       "jurisdiction": "Central — Whole of India",
       "jurisdictionType": "Central",
       "enactedDate": "2026-01-27",
@@ -726,8 +726,8 @@
       "replaces": "Solid Waste Management Rules, 2016",
       "status": "In Force from 1 April 2026",
       "summary": "Requires waste to be separated at source and sets duties for large waste generators.",
-      "officialSourceName": "Press Information Bureau",
-      "officialSourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2219676"
+      "officialSourceName": "India Code",
+      "officialSourceUrl": "https://indiacode.gov.in/items/4714d326-2b8e-4e27-9409-46a260cf6ce7"
     },
     {
       "id": "wlpa-1972",

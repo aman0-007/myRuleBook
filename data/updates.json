@@ -71,9 +71,9 @@
       "summary": "Homes, shops and offices must separate waste into wet, dry, sanitary and special care waste. The 2026 Rules replaced the 2016 Rules.",
       "publicationDate": "2026-04-01",
       "effectiveDate": "2026-04-01",
-      "notificationRef": "Notified January 2026",
-      "officialSourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2219676",
-      "verificationStatus": "Verification Required – Do Not Treat as Confirmed Legal Information",
+      "notificationRef": "S.O. 388(E) of 27 January 2026",
+      "officialSourceUrl": "https://indiacode.gov.in/items/4714d326-2b8e-4e27-9409-46a260cf6ce7",
+      "verificationStatus": "Verified",
       "relatedRuleIds": ["MRB-SWM-004"]
     },
     {
@@ -98,11 +98,11 @@
       "jurisdiction": "State of Maharashtra",
       "legislationId": "msea-2017",
       "applicableLegislation": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
-      "summary": "With effect from 1 October 2025, the maximum working day rose from 9 to 10 hours (the 48-hour week is unchanged), the quarterly overtime cap rose from 125 to 144 hours, and the threshold for full application of the Act rose from 10 to 20 workers. Smaller establishments file an intimation instead of registering.",
+      "summary": "With effect from 1 October 2025, the maximum working day rose from 9 to 10 hours (the 48-hour week is unchanged), the quarterly overtime cap rose from 125 to 144 hours, and the threshold for full application of the Act rose from 10 to 20 workers. Smaller establishments file an intimation instead of registering. A Bill to replace the Ordinance was introduced on 8 December 2025. We could not confirm that it became an Act.",
       "publicationDate": "2025-10-01",
       "effectiveDate": "2025-10-01",
       "notificationRef": "Maharashtra Ordinance No. VIII of 2025; L.A. Bill No. LXXXIX of 2025",
-      "officialSourceUrl": "https://bombayhighcourt.gov.in/bhc/libweb/legislation/billstate/2025/LABill2025.89.pdf",
+      "officialSourceUrl": "https://prsindia.org/files/bills_acts/bills_states/maharashtra/2025/Ord8of2025MH.pdf",
       "verificationStatus": "Verification Required – Do Not Treat as Confirmed Legal Information",
       "relatedRuleIds": ["MRB-MH-SHOP-12"]
     },
