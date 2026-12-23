@@ -384,7 +384,7 @@ function renderAboutView(state) {
     {
       num: 'Step 02',
       title: 'Locate the Official Legislation',
-      desc: 'Consult primary government sources including India Code (indiacode.nic.in), the Gazette of India (egazette.gov.in), and official state portals.',
+      desc: 'Consult primary government sources including India Code (indiacode.gov.in), the Gazette of India (egazette.gov.in), and official state portals.',
     },
     {
       num: 'Step 03',
@@ -409,7 +409,7 @@ function renderAboutView(state) {
     {
       num: 'Step 07',
       title: 'Record Verification Date & Source',
-      desc: 'Attach the permanent official source URL, effective date, and verification timestamp to the rule dossier.',
+      desc: 'Attach the permanent official source URL, effective date, and verification timestamp to the rule dossier. “Verified” covers the section, penalties and time limits. Helplines, websites and court rulings can change, so confirm those separately.',
     },
     {
       num: 'Step 08',
