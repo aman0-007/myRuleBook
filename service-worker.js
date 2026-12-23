@@ -7,7 +7,7 @@
 // `vite build` replaces CACHE_VERSION and PRECACHE_STATIC_URLS in dist/ with a
 // content hash and the real (hashed) file names. The values below apply when the
 // source files are served directly; bump the version when changing them.
-const CACHE_VERSION = 'mrb-v1.6.0';
+const CACHE_VERSION = 'mrb-v1.7.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
