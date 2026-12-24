@@ -1,0 +1,34 @@
+name: Legal correction
+description: A rule, guide, letter or translation is wrong or out of date
+title: 'Correction: '
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out personal details about your own case.
+  - type: input
+    id: entry
+    attributes:
+      label: Which entry?
+      description: The rule ID, such as MRB-MV-129, or a link to the page
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the Act, notification or judgment, with the section number
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - All
+        - English
+        - Hindi
+        - Marathi

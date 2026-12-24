@@ -2,6 +2,13 @@
   "name": "my-rule-book",
   "private": true,
   "version": "1.1.0",
+  "description": "Indian and Maharashtra law explained in plain language, in English, Hindi and Marathi",
+  "homepage": "https://aman0-007.github.io/myRuleBook/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aman0-007/myRuleBook.git"
+  },
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
