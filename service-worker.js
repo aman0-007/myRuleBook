@@ -7,7 +7,7 @@
 // `vite build` replaces CACHE_VERSION and PRECACHE_STATIC_URLS in dist/ with a
 // content hash and the real (hashed) file names. The values below apply when the
 // source files are served directly; bump the version when changing them.
-const CACHE_VERSION = 'mrb-v1.8.0';
+const CACHE_VERSION = 'mrb-v1.9.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
@@ -46,7 +46,7 @@ const PRECACHE_STATIC_URLS = [
   './assets/icons/pwa-512x512.png',
   './assets/icons/pwa-maskable-512x512.png',
   './assets/icons/apple-touch-icon.png',
-  './src/assets/images/editorial_law_engraving_1796445096950.webp',
+  './assets/images/law-engraving.webp',
 ];
 
 const PRECACHE_DATA_URLS = [

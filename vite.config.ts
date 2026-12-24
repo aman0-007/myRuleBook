@@ -70,7 +70,7 @@ export default defineConfig(() => {
             }
           }
 
-          const dirsToCopy = ['data', 'assets', 'src/assets', 'read', 'css'];
+          const dirsToCopy = ['data', 'assets', 'read', 'css'];
           for (const dir of dirsToCopy) {
             const srcDir = path.resolve(import.meta.dirname, dir);
             const destDir = path.resolve(distDir, dir);
@@ -95,15 +95,5 @@ export default defineConfig(() => {
         },
       },
     ],
-    resolve: {
-      alias: {
-        '@': path.resolve(import.meta.dirname, '.'),
-      },
-    },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
   };
 });
