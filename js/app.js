@@ -41,6 +41,8 @@ import {
   bindRuleDetailActions,
 } from './rules.js';
 import { renderSearchView, bindSearchEvents } from './search.js';
+import { bindLetterEvents, renderLettersView, renderLetterView } from './letters.js';
+import { getPageUrl } from './share.js';
 import { renderGuideCards, renderGuidesView, renderGuideView } from './guides.js';
 import {
   renderBookmarksView,
@@ -57,6 +59,7 @@ const appState = {
   updates: [],
   articles: [],
   guides: [],
+  letters: [],
   searchWords: { ignore: [], groups: [] },
   loadedFromCache: false,
 };
@@ -80,13 +83,14 @@ async function fetchJsonDataset(path) {
 
 async function loadAllData() {
   appState.loadedFromCache = false;
-  const [catRes, legRes, rulesRes, updRes, artRes, guideRes, wordsRes] = await Promise.all([
+  const [catRes, legRes, rulesRes, updRes, artRes, guideRes, letterRes, wordsRes] = await Promise.all([
     fetchJsonDataset('./data/categories.json'),
     fetchJsonDataset('./data/legislation.json'),
     fetchJsonDataset('./data/rules.json'),
     fetchJsonDataset('./data/updates.json'),
     fetchJsonDataset('./data/articles.json'),
     fetchJsonDataset('./data/guides.json'),
+    fetchJsonDataset('./data/letters.json'),
     fetchJsonDataset('./data/search-words.json'),
   ]);
 
@@ -96,6 +100,7 @@ async function loadAllData() {
   appState.updates = updRes.updates || [];
   appState.articles = artRes.articles || [];
   appState.guides = guideRes.guides || [];
+  appState.letters = letterRes.letters || [];
   appState.searchWords = wordsRes;
 
   if (navigator.onLine && !appState.loadedFromCache) {
@@ -217,6 +222,13 @@ function renderHomeView(state) {
           </div>
         </div>
         ${renderGuideCards(state.guides)}
+        <div class="letters-callout">
+          <div>
+            <h3 class="letters-callout__title">Ready-made letters</h3>
+            <p>Fill in a few details and get a letter you can print, copy or send.</p>
+          </div>
+          <a href="#letters" class="btn btn--primary">See All Letters</a>
+        </div>
       </div>
     </section>
 
@@ -590,6 +602,17 @@ function renderCurrentRoute() {
       }
       html = renderGuideView(appState, param);
       break;
+    case 'letters':
+      html = renderLettersView(appState);
+      pageTitle = 'Ready-made letters — MY RULE BOOK';
+      break;
+    case 'letter':
+      {
+        const found = appState.letters.find((l) => l.id === param);
+        pageTitle = `${found ? found.title : 'Letters'} — MY RULE BOOK`;
+      }
+      html = renderLetterView(appState, param);
+      break;
     case 'search':
       html = renderSearchView(appState, query);
       pageTitle = 'Search Indian Laws — MY RULE BOOK';
@@ -616,11 +639,12 @@ function renderCurrentRoute() {
   pageTitle = t(pageTitle.replace(/^(.*)(?= — MY RULE BOOK$)/, (name) => t(name)));
   document.title = pageTitle;
   main.innerHTML = html;
+  document.getElementById('page-list-link').href = getPageUrl('');
   window.scrollTo({ top: 0, behavior: 'instant' });
   announceRoute(`${t('Navigated to')} ${pageTitle}`);
 
   // Bind view-specific interactive handlers
-  if (view === 'home' || !['categories', 'rules', 'laws', 'rule', 'legislation', 'article', 'guides', 'guide', 'search', 'bookmarks', 'updates', 'about'].includes(view)) {
+  if (view === 'home' || !['categories', 'rules', 'laws', 'rule', 'legislation', 'article', 'guides', 'guide', 'letters', 'letter', 'search', 'bookmarks', 'updates', 'about'].includes(view)) {
     const homeForm = document.getElementById('home-search-form');
     const homeInput = document.getElementById('home-search-input');
     if (homeForm && homeInput) {
@@ -632,6 +656,8 @@ function renderCurrentRoute() {
     }
   } else if (view === 'search') {
     bindSearchEvents(appState);
+  } else if (view === 'letter') {
+    bindLetterEvents(appState, showToast);
   } else if (view === 'rule') {
     bindRuleDetailActions();
   } else if (view === 'bookmarks') {
@@ -742,6 +768,7 @@ async function refreshAfterReconnect() {
       appState.updates,
       appState.articles,
       appState.guides,
+      appState.letters,
     ]);
   const before = snapshot();
   try {

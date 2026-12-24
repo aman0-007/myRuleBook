@@ -1,0 +1,373 @@
+{
+  "letters": [
+    {
+      "id": "deposit-refund",
+      "title": "Letter asking for your deposit back",
+      "summary": "To your landlord, when the security deposit has not been returned.",
+      "to": [
+        "{landlordName}",
+        "{landlordAddress}"
+      ],
+      "subject": "Request to return the security deposit for {propertyAddress}",
+      "body": [
+        "I rented {propertyAddress} from you and paid a security deposit of {amount} on {paidDate}. I left the premises and handed over the keys on {leftDate}.",
+        "The deposit has not been returned to me. Please pay the full amount within 15 days of receiving this letter.",
+        "If you believe any amount should be deducted, please send me a written list of the deductions with bills within the same time.",
+        "Bank details for the payment: {bankDetails}",
+        "If I do not receive the amount, I will take legal steps to recover it along with the costs."
+      ],
+      "enclosures": [
+        "Copy of the rent agreement",
+        "Proof of the deposit payment"
+      ],
+      "fields": [
+        {
+          "id": "landlordName",
+          "label": "Landlord's name",
+          "type": "text"
+        },
+        {
+          "id": "landlordAddress",
+          "label": "Landlord's address",
+          "type": "textarea"
+        },
+        {
+          "id": "propertyAddress",
+          "label": "Address of the house you rented",
+          "type": "text"
+        },
+        {
+          "id": "amount",
+          "label": "Deposit amount (₹)",
+          "type": "money"
+        },
+        {
+          "id": "paidDate",
+          "label": "Date you paid the deposit",
+          "type": "date"
+        },
+        {
+          "id": "leftDate",
+          "label": "Date you left and gave the keys",
+          "type": "date"
+        },
+        {
+          "id": "bankDetails",
+          "label": "Bank account or UPI ID",
+          "type": "text",
+          "optional": true
+        }
+      ],
+      "nextSteps": [
+        "Sign it, keep a copy, and send it by registered post or speed post.",
+        "Keep the postal receipt. It proves the date you asked.",
+        "If 15 days pass without payment, follow the next steps in the guide."
+      ],
+      "guideId": "deposit-dispute",
+      "relatedRuleIds": [
+        "MRB-MH-RENT-55",
+        "MRB-GP-INVENTORY"
+      ],
+      "searchWords": "letter format application draft notice landlord deposit return refund security rent patra arj chitthi",
+      "lastReviewedDate": "2026-12-24"
+    },
+    {
+      "id": "unpaid-salary",
+      "title": "Complaint about unpaid salary",
+      "summary": "To the labour office, when your employer has not paid you.",
+      "to": [
+        "The Labour Commissioner's Office",
+        "{district}"
+      ],
+      "subject": "Complaint about unpaid salary from {employerName}",
+      "body": [
+        "I am writing about my work as {jobTitle} at {employerName}, {employerAddress}.",
+        "My salary is {salary} a month. My salary for {period} has not been paid. The total amount due is {amount}.",
+        "I asked my employer for this amount on {askedDate}, but it is still unpaid.",
+        "Section 17 of the Code on Wages, 2019 requires monthly wages to be paid by the 7th day of the next month, and wages due on leaving a job to be paid within 2 working days.",
+        "Please direct my employer to pay the amount due. If it is still not paid, please tell me how to file a claim under Section 45."
+      ],
+      "enclosures": [
+        "Appointment letter or ID card",
+        "Salary slips or bank statement",
+        "Messages asking for the salary"
+      ],
+      "fields": [
+        {
+          "id": "district",
+          "label": "City or district of the labour office",
+          "type": "text"
+        },
+        {
+          "id": "employerName",
+          "label": "Employer or company name",
+          "type": "text"
+        },
+        {
+          "id": "employerAddress",
+          "label": "Employer's address",
+          "type": "text"
+        },
+        {
+          "id": "jobTitle",
+          "label": "Your job",
+          "type": "text"
+        },
+        {
+          "id": "salary",
+          "label": "Monthly salary (₹)",
+          "type": "money"
+        },
+        {
+          "id": "period",
+          "label": "Months not paid",
+          "type": "text"
+        },
+        {
+          "id": "amount",
+          "label": "Total amount due (₹)",
+          "type": "money"
+        },
+        {
+          "id": "askedDate",
+          "label": "Date you asked your employer",
+          "type": "date",
+          "optional": true
+        }
+      ],
+      "nextSteps": [
+        "Give it at the labour office for the area where you work and ask for a stamped copy.",
+        "A claim can be filed within 3 years, so do not wait too long."
+      ],
+      "guideId": "unpaid-salary",
+      "relatedRuleIds": [
+        "MRB-WAGE-005",
+        "MRB-WAGE-014"
+      ],
+      "searchWords": "letter format application draft salary wages not paid unpaid pending employer company labour office complaint patra arj chitthi pagar vetan",
+      "lastReviewedDate": "2026-12-24"
+    },
+    {
+      "id": "fir-refused",
+      "title": "Complaint when police refuse an FIR",
+      "summary": "To the Superintendent or Commissioner of Police.",
+      "to": [
+        "The Superintendent of Police / Commissioner of Police",
+        "{district}"
+      ],
+      "subject": "Complaint under Section 173(4) of the Bharatiya Nagarik Suraksha Sanhita, 2023: FIR not registered",
+      "body": [
+        "I went to {policeStation} police station on {visitDate} to report a crime. The police did not register an FIR.",
+        "What happened: {incident}",
+        "Date, time and place: {incidentPlace}",
+        "People involved, if known: {people}",
+        "Officer I spoke to and the reason given: {reason}",
+        "I believe these facts show a cognizable offence. Please investigate the case or direct an investigation as Section 173(4) requires, and have the FIR registered.",
+        "Please also give me a free copy of the FIR."
+      ],
+      "enclosures": [
+        "Copy of the complaint given at the police station",
+        "Photos, medical papers or other proof"
+      ],
+      "fields": [
+        {
+          "id": "district",
+          "label": "City or district",
+          "type": "text"
+        },
+        {
+          "id": "policeStation",
+          "label": "Name of the police station",
+          "type": "text"
+        },
+        {
+          "id": "visitDate",
+          "label": "Date you went there",
+          "type": "date"
+        },
+        {
+          "id": "incident",
+          "label": "What happened",
+          "type": "textarea"
+        },
+        {
+          "id": "incidentPlace",
+          "label": "Date, time and place of the incident",
+          "type": "text"
+        },
+        {
+          "id": "people",
+          "label": "People involved",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "id": "reason",
+          "label": "Officer's name and the reason given",
+          "type": "text",
+          "optional": true
+        }
+      ],
+      "nextSteps": [
+        "Send it by registered post and keep the receipt and a copy.",
+        "If nothing happens, a lawyer can help you apply to the Magistrate under Section 175(3).",
+        "Write only what is true. Giving false information to the police is an offence."
+      ],
+      "guideId": "fir-refused",
+      "relatedRuleIds": [
+        "MRB-BNSS-173-4",
+        "MRB-BNSS-173"
+      ],
+      "searchWords": "letter format application draft police refuse register fir complaint superintendent sp commissioner patra arj chitthi takrar shikayat",
+      "lastReviewedDate": "2026-12-24"
+    },
+    {
+      "id": "rti-application",
+      "title": "RTI application",
+      "summary": "To any government office, to ask for information or records.",
+      "to": [
+        "The Public Information Officer",
+        "{office}",
+        "{officeAddress}"
+      ],
+      "subject": "Application under Section 6(1) of the Right to Information Act, 2005",
+      "body": [
+        "I am a citizen of India. Please give me the following information:",
+        "{information}",
+        "Period the information is about: {period}",
+        "Please send copies to my address given below.",
+        "Application fee: {fee}",
+        "If another office holds this information, please transfer this application under Section 6(3) and inform me."
+      ],
+      "enclosures": [
+        "Fee payment, or a copy of the BPL card"
+      ],
+      "fields": [
+        {
+          "id": "office",
+          "label": "Name of the government office",
+          "type": "text"
+        },
+        {
+          "id": "officeAddress",
+          "label": "Address of the office",
+          "type": "textarea"
+        },
+        {
+          "id": "information",
+          "label": "Information or records you want",
+          "type": "textarea"
+        },
+        {
+          "id": "period",
+          "label": "Period, such as the years",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "id": "fee",
+          "label": "How you are paying the fee",
+          "type": "select",
+          "options": [
+            "Paid by postal order or demand draft",
+            "Paid by court fee stamp",
+            "Paid in cash against a receipt",
+            "Not due, as I hold a below poverty line (BPL) card"
+          ]
+        }
+      ],
+      "nextSteps": [
+        "Central offices charge ₹10. States set their own fee and ways to pay, so check first.",
+        "The office must reply within 30 days, or within 48 hours if someone's life or liberty is at stake.",
+        "If there is no reply, file a first appeal within the next 30 days with a senior officer of the same office."
+      ],
+      "guideId": null,
+      "relatedRuleIds": [
+        "MRB-RTI-006"
+      ],
+      "searchWords": "letter format application draft rti right to information government office records documents patra arj avedan mahiti suchna",
+      "lastReviewedDate": "2026-12-24"
+    },
+    {
+      "id": "consumer-complaint",
+      "title": "Complaint to a shop or company",
+      "summary": "When a product is defective or a service was not given properly.",
+      "to": [
+        "{sellerName}",
+        "{sellerAddress}"
+      ],
+      "subject": "Complaint about {product}",
+      "body": [
+        "I paid {price} for {product} on {purchaseDate}. Bill or order number: {billNumber}.",
+        "The problem: {problem}",
+        "What I am asking for: {remedy}",
+        "Please do this within 15 days of receiving this letter.",
+        "If you do not, I will file a complaint with the District Consumer Commission under Section 35 of the Consumer Protection Act, 2019 and ask for compensation."
+      ],
+      "enclosures": [
+        "Copy of the bill or order",
+        "Photos of the problem",
+        "Warranty card, if any"
+      ],
+      "fields": [
+        {
+          "id": "sellerName",
+          "label": "Shop or company name",
+          "type": "text"
+        },
+        {
+          "id": "sellerAddress",
+          "label": "Its address or email",
+          "type": "textarea"
+        },
+        {
+          "id": "product",
+          "label": "Product or service",
+          "type": "text"
+        },
+        {
+          "id": "purchaseDate",
+          "label": "Date you paid",
+          "type": "date"
+        },
+        {
+          "id": "price",
+          "label": "Amount you paid (₹)",
+          "type": "money"
+        },
+        {
+          "id": "billNumber",
+          "label": "Bill or order number",
+          "type": "text"
+        },
+        {
+          "id": "problem",
+          "label": "What went wrong",
+          "type": "textarea"
+        },
+        {
+          "id": "remedy",
+          "label": "What you want",
+          "type": "select",
+          "options": [
+            "Refund of the full amount",
+            "Replacement of the product",
+            "Free repair",
+            "Proper completion of the service"
+          ]
+        }
+      ],
+      "nextSteps": [
+        "Send it by email and registered post, and keep proof of both.",
+        "You can also call the National Consumer Helpline on 1915.",
+        "A case must be filed within 2 years. There is no court fee when you paid up to ₹5 lakh."
+      ],
+      "guideId": null,
+      "relatedRuleIds": [
+        "MRB-CPA-002"
+      ],
+      "searchWords": "letter format application draft consumer defective product refund replacement shop company online order service complaint patra arj takrar shikayat",
+      "lastReviewedDate": "2026-12-24"
+    }
+  ]
+}

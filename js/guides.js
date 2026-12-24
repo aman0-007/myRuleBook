@@ -6,7 +6,9 @@
 import { escapeHtml, formatEditorialDate, safeExternalUrl } from './storage.js';
 import { getLanguage, t } from './i18n.js';
 import { renderReportBox } from './report.js';
+import { renderLetterCards } from './letters.js';
 import { renderRuleRow } from './rules.js';
+import { renderShareButton } from './share.js';
 
 export function renderGuideCards(guides, headingLevel = 3) {
   const h = `h${headingLevel}`;
@@ -44,18 +46,17 @@ export function renderGuidesView(state) {
 }
 
 /* Plain text for WhatsApp, in the language the reader is using */
-function getShareUrl(guide) {
-  const pageUrl = window.location.href.split('#')[0];
-  const lines = [
-    `*${t(guide.title)}*`,
-    '',
-    ...guide.steps.map((step, i) => `${i + 1}. ${t(step.title)}`),
-    '',
-    ...guide.helplines.map((line) => `${t(line.name)}: ${line.number}`),
-    '',
-    `${t('Read the full guide:')} ${pageUrl}#guide/${guide.id}`,
-  ];
-  return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+function renderGuideShare(guide) {
+  return renderShareButton(
+    [
+      `*${t(guide.title)}*`,
+      '',
+      ...guide.steps.map((step, i) => `${i + 1}. ${t(step.title)}`),
+      '',
+      ...guide.helplines.map((line) => `${t(line.name)}: ${line.number}`),
+    ],
+    `guide/${guide.id}.html`
+  );
 }
 
 export function renderGuideView(state, guideId) {
@@ -75,6 +76,7 @@ export function renderGuideView(state, guideId) {
   const relatedRules = guide.relatedRuleIds
     .map((id) => state.rules.find((r) => r.id === id))
     .filter(Boolean);
+  const letters = state.letters.filter((l) => guide.letterIds.includes(l.id));
   const renderList = (items) => items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
 
   return `
@@ -110,7 +112,7 @@ export function renderGuideView(state, guideId) {
                   `
                 )
                 .join('')}
-              <a class="btn guide-share" href="${escapeHtml(getShareUrl(guide))}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+              ${renderGuideShare(guide)}
             </div>
           </header>
 
@@ -132,6 +134,17 @@ export function renderGuideView(state, guideId) {
                 .join('')}
             </ol>
           </section>
+
+          ${
+            letters.length > 0
+              ? `
+                <section class="rule-section">
+                  <h2 class="rule-section__heading">Letters you can use</h2>
+                  ${renderLetterCards(letters)}
+                </section>
+              `
+              : ''
+          }
 
           <div class="editorial-note">
             This guide is for general awareness and is not legal advice. In an emergency, call 112. For your own case, speak to a lawyer or call 15100 for free legal aid.

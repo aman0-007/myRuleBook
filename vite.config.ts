@@ -19,8 +19,9 @@ function injectPrecacheManifest(distDir: string): void {
     hash.update(file).update(fs.readFileSync(path.resolve(distDir, file)));
   }
 
-  // Datasets have their own list and cache in the service worker.
-  const urls = ['./', ...files.filter((f) => !f.startsWith('data/')).map((f) => `./${f}`)];
+  // Datasets have their own list and cache in the service worker. The pages in
+  // read/ and their styles repeat what the app already holds, so they stay out.
+  const urls = ['./', ...files.filter((f) => !/^(data|read|css)\/|^sitemap/.test(f)).map((f) => `./${f}`)];
   const replaceOnce = (source: string, pattern: RegExp, value: string): string => {
     if (!pattern.test(source)) {
       throw new Error(`service-worker.js: could not find ${pattern}`);
@@ -61,7 +62,7 @@ export default defineConfig(() => {
             return;
           }
 
-          const filesToCopy = ['manifest.json', 'service-worker.js'];
+          const filesToCopy = ['manifest.json', 'service-worker.js', 'sitemap.xml'];
           for (const file of filesToCopy) {
             const srcFile = path.resolve(import.meta.dirname, file);
             if (fs.existsSync(srcFile)) {
@@ -69,7 +70,7 @@ export default defineConfig(() => {
             }
           }
 
-          const dirsToCopy = ['data', 'assets', 'src/assets'];
+          const dirsToCopy = ['data', 'assets', 'src/assets', 'read', 'css'];
           for (const dir of dirsToCopy) {
             const srcDir = path.resolve(import.meta.dirname, dir);
             const destDir = path.resolve(distDir, dir);

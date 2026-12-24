@@ -19,12 +19,14 @@ function getCutoff(months) {
 
 const { rules } = load('rules');
 const { guides } = load('guides');
+const { letters } = load('letters');
 
 const unverified = rules.filter((r) => r.verificationStatus !== 'Verified');
 const oldRules = rules
   .filter((r) => r.verificationStatus === 'Verified' && r.lastVerifiedDate <= getCutoff(RULE_MONTHS))
   .sort((a, b) => a.lastVerifiedDate.localeCompare(b.lastVerifiedDate));
-const oldGuides = guides.filter((g) => g.lastReviewedDate <= getCutoff(GUIDE_MONTHS));
+const isOld = (item) => item.lastReviewedDate <= getCutoff(GUIDE_MONTHS);
+const describeReviewed = (item) => `- [ ] **${item.id}** ${item.title}. Last reviewed: ${item.lastReviewedDate}`;
 
 const describeRule = (r) =>
   `- [ ] **${r.id}** ${r.title} (${r.applicableLegislation}, ${r.sectionNumber}). ` +
@@ -33,16 +35,14 @@ const describeRule = (r) =>
 const sections = [
   ['Not verified yet', unverified.map(describeRule)],
   [`Verified more than ${RULE_MONTHS - 1} months ago`, oldRules.map(describeRule)],
-  [
-    `Guides reviewed more than ${GUIDE_MONTHS - 1} months ago`,
-    oldGuides.map((g) => `- [ ] **${g.id}** ${g.title}. Last reviewed: ${g.lastReviewedDate}`),
-  ],
+  [`Guides reviewed more than ${GUIDE_MONTHS - 1} months ago`, guides.filter(isOld).map(describeReviewed)],
+  [`Letters reviewed more than ${GUIDE_MONTHS - 1} months ago`, letters.filter(isOld).map(describeReviewed)],
 ].filter(([, items]) => items.length > 0);
 
 if (sections.length > 0) {
   console.log(
     [
-      'Check each entry against the official text. Then update `lastVerifiedDate` (rules) or `lastReviewedDate` (guides) in `data/`, and run `npm run check:data`.',
+      'Check each entry against the official text. Then update `lastVerifiedDate` (rules) or `lastReviewedDate` (guides and letters) in `data/`, and run `npm run check:data` and `npm run pages`.',
       ...sections.map(([heading, items]) => `## ${heading} (${items.length})\n\n${items.join('\n')}`),
     ].join('\n\n')
   );

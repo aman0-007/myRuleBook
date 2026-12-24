@@ -19,6 +19,8 @@ jobs:
       - run: npm ci
       - name: Check legal data and translations
         run: npm run check:data
+      - name: Check that the pages in read/ match the data
+        run: npm run pages:check
       - name: Type-check
         run: npm run lint
       - name: Test search and guides

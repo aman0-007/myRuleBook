@@ -7,7 +7,7 @@
 // `vite build` replaces CACHE_VERSION and PRECACHE_STATIC_URLS in dist/ with a
 // content hash and the real (hashed) file names. The values below apply when the
 // source files are served directly; bump the version when changing them.
-const CACHE_VERSION = 'mrb-v1.7.0';
+const CACHE_VERSION = 'mrb-v1.8.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
@@ -32,10 +32,12 @@ const PRECACHE_STATIC_URLS = [
   './js/guides.js',
   './js/i18n.js',
   './js/legal-updates.js',
+  './js/letters.js',
   './js/navigation.js',
   './js/report.js',
   './js/rules.js',
   './js/search.js',
+  './js/share.js',
   './js/storage.js',
   './assets/icons/icon.svg',
   './assets/icons/favicon.svg',
@@ -54,6 +56,7 @@ const PRECACHE_DATA_URLS = [
   './data/updates.json',
   './data/articles.json',
   './data/guides.json',
+  './data/letters.json',
   './data/search-words.json',
   './data/i18n/hi.json',
   './data/i18n/mr.json',
@@ -136,7 +139,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. HTML Navigation Requests: Network-First with cached index.html fallback
+  // 2. Ready-made pages in read/ are not cached. Offline, the app shows the same entry.
+  const page = url.pathname.match(/\/read\/\w+\/(?:(rule|guide|letter)\/([^/]+)\.html)?/);
+  if (request.mode === 'navigate' && page) {
+    const appUrl = new URL(page[1] ? `./#${page[1]}/${page[2]}` : './', self.registration.scope).href;
+    event.respondWith(fetch(request).catch(() => Response.redirect(appUrl)));
+    return;
+  }
+
+  // 3. HTML Navigation Requests: Network-First with cached index.html fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -159,7 +170,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Static assets, fonts included: serve from cache, refresh in the background
+  // 4. Static assets, fonts included: serve from cache, refresh in the background
   const isSameOriginAsset = url.origin === self.location.origin;
   if (isSameOriginAsset) {
     event.respondWith(
