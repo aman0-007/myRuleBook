@@ -70,6 +70,7 @@
         "MRB-MV-185",
         "MRB-PCA-007"
       ],
+      "letterIds": [],
       "searchWords": "police took my bike car vehicle seized towed impounded traffic police stopped me challan licence taken get my bike back RTO checking naka nakabandi bribe tow zone",
       "lastReviewedDate": "2026-12-23"
     },
@@ -139,6 +140,7 @@
         "MRB-MV-162",
         "MRB-MV-146"
       ],
+      "letterIds": [],
       "searchWords": "accident crash hit collision someone hit my car bike hit and run injured ambulance insurance claim compensation apghat hadsa takkar",
       "lastReviewedDate": "2026-12-23"
     },
@@ -213,6 +215,7 @@
         "MRB-BNSS-173-4",
         "MRB-TEL-042"
       ],
+      "letterIds": [],
       "searchWords": "online fraud scam money gone deducted from my account upi otp fake call kyc cheated online job loan app investment digital arrest hacked bank account cyber crime whatsapp thagi fasavnuk",
       "lastReviewedDate": "2026-12-23"
     },
@@ -272,6 +275,9 @@
         "MRB-GP-INVENTORY",
         "MRB-RENT-016",
         "MRB-LSA-012"
+      ],
+      "letterIds": [
+        "deposit-refund"
       ],
       "searchWords": "landlord not returning deposit security deposit refund owner not giving money back advance rent house flat room left vacated deduct painting charges makan malik kiraya bhada gharmalak pagdi",
       "lastReviewedDate": "2026-12-23"
@@ -343,7 +349,195 @@
         "MRB-BNSS-478",
         "MRB-BNSS-035"
       ],
+      "letterIds": [],
       "searchWords": "arrest arrested police took my son brother husband father friend lockup jail custody police came home bail police station called girftar atak jamin zamanat",
+      "lastReviewedDate": "2026-12-23"
+    },
+    {
+      "id": "unpaid-salary",
+      "title": "My employer has not paid my salary",
+      "summary": "How to ask for it, complain to the labour office and file a claim.",
+      "steps": [
+        {
+          "title": "Check the due date",
+          "detail": "Monthly wages must be paid by the 7th day of the next month. If you resigned or were removed, your dues must be paid within 2 working days."
+        },
+        {
+          "title": "Collect your proof",
+          "detail": "Keep your appointment letter or ID card, salary slips, bank statement, attendance record and work messages. If you have no papers, note the names of co-workers."
+        },
+        {
+          "title": "Ask in writing",
+          "detail": "Send your employer a message or email with the months and the amount due, and ask for a payment date."
+        },
+        {
+          "title": "Complain to the labour office",
+          "detail": "Give a written complaint at the labour office for the area where you work, and ask for a stamped copy. You can prepare the letter in this app."
+        },
+        {
+          "title": "File a claim within 3 years",
+          "detail": "You or your union can file a claim under the Code on Wages. The authority can order the unpaid amount and compensation of up to 10 times that amount."
+        }
+      ],
+      "documents": [
+        "Appointment letter, ID card or any proof of work",
+        "Salary slips and bank statement",
+        "Messages in which you asked for your salary"
+      ],
+      "avoid": [
+        "Signing a “full and final” paper before you are paid.",
+        "Keeping company property to force payment.",
+        "Relying only on spoken promises."
+      ],
+      "helplines": [
+        {
+          "number": "15100",
+          "name": "Free legal aid"
+        }
+      ],
+      "officialLinks": [],
+      "goodToKnow": null,
+      "legalBasis": "Code on Wages, 2019: Sections 17, 43 and 45",
+      "relatedRuleIds": [
+        "MRB-WAGE-005",
+        "MRB-WAGE-014",
+        "MRB-LSA-012"
+      ],
+      "letterIds": [
+        "unpaid-salary"
+      ],
+      "searchWords": "boss employer company not paid salary unpaid wages pending dues full and final settlement resigned fired months pagar vetan tankhwah malik job contractor labour office complaint",
+      "lastReviewedDate": "2026-12-23"
+    },
+    {
+      "id": "fir-refused",
+      "title": "Police are refusing to register my FIR",
+      "summary": "Whom to write to next, and what to keep as proof.",
+      "steps": [
+        {
+          "title": "Give your complaint in writing",
+          "detail": "Write what happened, when, where and who was involved. Give it to the officer in charge and ask for a signed or stamped copy."
+        },
+        {
+          "title": "Use any police station",
+          "detail": "Police cannot turn you away because the crime happened in another area. Ask them to register a Zero FIR and transfer it."
+        },
+        {
+          "title": "Note who refused and why",
+          "detail": "Write down the officer's name, the date, the time and the reason given."
+        },
+        {
+          "title": "Write to the Superintendent of Police",
+          "detail": "Send the complaint by post to the Superintendent, or to the Commissioner in a big city. If it shows a cognizable offence, they must investigate it or order an investigation. You can prepare the letter in this app."
+        },
+        {
+          "title": "Go to the Magistrate",
+          "detail": "If the police still do nothing, you can apply to the Magistrate, who may order an investigation. Take a lawyer, or call 15100 to ask about free legal aid."
+        }
+      ],
+      "documents": [
+        "Your written complaint and its stamped copy",
+        "Photos, messages, medical papers or other proof",
+        "Post office receipt for your letter",
+        "Your identity proof"
+      ],
+      "avoid": [
+        "Paying anyone to register an FIR. It is free.",
+        "Accepting a diary entry when the offence is serious.",
+        "Adding facts that are not true."
+      ],
+      "helplines": [
+        {
+          "number": "112",
+          "name": "Police and emergency"
+        },
+        {
+          "number": "15100",
+          "name": "Free legal aid"
+        }
+      ],
+      "officialLinks": [],
+      "goodToKnow": null,
+      "legalBasis": "Bharatiya Nagarik Suraksha Sanhita, 2023: Sections 173 and 175",
+      "relatedRuleIds": [
+        "MRB-BNSS-173-4",
+        "MRB-BNSS-173",
+        "MRB-BNSS-193",
+        "MRB-LSA-012"
+      ],
+      "letterIds": [
+        "fir-refused"
+      ],
+      "searchWords": "police refuse refused refusing register fir complaint not taking not registering station officer superintendent sp commissioner takrar shikayat nondavat darj",
+      "lastReviewedDate": "2026-12-23"
+    },
+    {
+      "id": "home-violence",
+      "title": "Someone at home is hurting me",
+      "summary": "How a woman can get safe, get help and ask a court for protection.",
+      "steps": [
+        {
+          "title": "If you are in danger, call 112",
+          "detail": "Go to a neighbour, relative or any safe place, and take your children with you. The women's helpline 181 can guide you to help near you."
+        },
+        {
+          "title": "See a doctor",
+          "detail": "Tell the doctor how you were hurt and keep the papers. Take photos of the injuries."
+        },
+        {
+          "title": "Contact the Protection Officer",
+          "detail": "This government officer records your complaint, arranges a shelter or medical check if you need one, and helps you apply to the court. The police or 181 can tell you whom to contact."
+        },
+        {
+          "title": "Ask the Magistrate for protection",
+          "detail": "The court can order the person to stop, stay away and pay your expenses. The first hearing is ordinarily within 3 days. In urgent cases the court can act before hearing the other side."
+        },
+        {
+          "title": "You can stay in the home",
+          "detail": "A woman has the right to live in the shared home even if it is not in her name. She cannot be put out except by legal process."
+        },
+        {
+          "title": "You can also file a police case",
+          "detail": "Cruelty by a husband or his relatives, and dowry demands, are crimes. You can go to the police as well as the Protection Officer. A woman can get a free lawyer: call 15100."
+        }
+      ],
+      "documents": [
+        "Identity cards, bank papers and your children's documents",
+        "Medical papers and photos of injuries",
+        "Threatening messages or recordings",
+        "Marriage certificate or photos, if you have them"
+      ],
+      "avoid": [
+        "Telling the person your plan before you are safe.",
+        "Signing any paper or settlement under pressure.",
+        "Leaving this page in your history if someone checks your phone."
+      ],
+      "helplines": [
+        {
+          "number": "112",
+          "name": "Police and emergency"
+        },
+        {
+          "number": "181",
+          "name": "Women's helpline"
+        },
+        {
+          "number": "15100",
+          "name": "Free legal aid"
+        }
+      ],
+      "officialLinks": [],
+      "goodToKnow": "The Domestic Violence Act protects women living with family, a husband or a partner. It covers insults, threats and control of money, not only beating. For a child in danger, call 1098.",
+      "legalBasis": "Protection of Women from Domestic Violence Act, 2005: Sections 3, 9, 12, 17, 18 and 23",
+      "relatedRuleIds": [
+        "MRB-DV-012",
+        "MRB-BNS-085",
+        "MRB-DOWRY-003",
+        "MRB-BNSS-144",
+        "MRB-LSA-012"
+      ],
+      "letterIds": [],
+      "searchWords": "husband beating beats me hits violence at home domestic violence in-laws harassment dowry torture wife abuse thrown out of house pati navra sasural maar marhan",
       "lastReviewedDate": "2026-12-23"
     }
   ]

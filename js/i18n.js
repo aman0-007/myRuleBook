@@ -74,6 +74,12 @@ function lookup(text) {
   return undefined;
 }
 
+/* Translates into a chosen language, whatever the app itself is shown in */
+export async function getTranslator(code) {
+  const strings = code === current ? dictionary : await loadDictionary(code);
+  return (text) => (strings && Object.hasOwn(strings, text) ? strings[text] : text);
+}
+
 /* Returns the text unchanged when there is no translation. */
 export function t(text) {
   if (!dictionary || typeof text !== 'string') return text;

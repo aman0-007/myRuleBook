@@ -9,6 +9,7 @@ import { escapeHtml, getViewCounts } from './storage.js';
 import { getLanguage, t } from './i18n.js';
 import { renderRuleList } from './rules.js';
 import { renderGuideCards } from './guides.js';
+import { renderLetterCards } from './letters.js';
 
 export const CLASSIFICATIONS = [
   'Legal Obligation',
@@ -74,10 +75,11 @@ const getRuleFields = (rule, categories) =>
     roles: withTranslation(rule.applicableCategories || []),
   }));
 
-const getGuideFields = (guide) =>
-  getSearchable(guide, () => ({
-    headline: withTranslation([guide.title, guide.searchWords]),
-    text: withTranslation([guide.title, guide.summary, guide.searchWords, ...guide.steps.map((s) => s.title)]),
+/* Works for guides and letters */
+const getHelpFields = (item) =>
+  getSearchable(item, () => ({
+    headline: withTranslation([item.title, item.searchWords]),
+    text: withTranslation([item.title, item.summary, item.searchWords, ...(item.steps || []).map((s) => s.title)]),
   }));
 
 function buildSearchableText(rule, categories) {
@@ -211,7 +213,7 @@ export function parseQuery(state, query) {
       const match = makeWordMatcher(word);
       const known =
         state.rules.some((rule) => match(getRuleFields(rule, state.categories).text)) ||
-        state.guides.some((guide) => match(getGuideFields(guide).text));
+        [...state.guides, ...state.letters].some((item) => match(getHelpFields(item).text));
       if (!known) {
         used = correctSpelling(word, getVocabulary(state, words));
         if (used !== word) {
@@ -225,22 +227,25 @@ export function parseQuery(state, query) {
   return { terms, correctedTo: corrected ? terms.map((term) => term.word).join(' ') : '' };
 }
 
-/* Guides that cover most of the question, best first */
-export function findGuides(state, query) {
+/* Guides or letters that cover most of the question, best first */
+function findHelp(state, items, query) {
   if (!query.trim()) return [];
   const { terms } = parseQuery(state, query);
-  return state.guides
-    .map((guide) => {
-      const { headline, text } = getGuideFields(guide);
+  return items
+    .map((item) => {
+      const { headline, text } = getHelpFields(item);
       const matched = terms.filter((term) => term.match(headline)).length;
       const score = terms.reduce((sum, term) => sum + term.match(text) + term.match(headline), 0);
-      return { guide, share: matched / terms.length, score };
+      return { item, share: matched / terms.length, score };
     })
-    .filter((item) => item.share >= 0.6)
+    .filter((found) => found.share >= 0.6)
     .sort((a, b) => b.share - a.share || b.score - a.score)
     .slice(0, 2)
-    .map((item) => item.guide);
+    .map((found) => found.item);
 }
+
+export const findGuides = (state, query) => findHelp(state, state.guides, query);
+export const findLetters = (state, query) => findHelp(state, state.letters, query);
 
 const CLOSEST_LIMIT = 10;
 
@@ -492,6 +497,7 @@ const renderResultCount = (count, q) =>
 
 function renderResults(state, results, q) {
   const guides = findGuides(state, q);
+  const letters = findLetters(state, q);
   const notes = [
     results.correctedTo && `<span>Spelling corrected to</span> “${escapeHtml(results.correctedTo)}”`,
     results.closest && '<span>No rule matches every word. These are the closest.</span>',
@@ -502,6 +508,14 @@ function renderResults(state, results, q) {
         ? `<section class="search-guides" aria-labelledby="search-guides-title">
             <h2 id="search-guides-title" class="search-guides__title">Guides that may help</h2>
             ${renderGuideCards(guides)}
+          </section>`
+        : ''
+    }
+    ${
+      letters.length > 0
+        ? `<section class="search-guides" aria-labelledby="search-letters-title">
+            <h2 id="search-letters-title" class="search-guides__title">Letters you can use</h2>
+            ${renderLetterCards(letters)}
           </section>`
         : ''
     }

@@ -118,6 +118,35 @@ for (const guide of guides) {
   }
   if (Number.isNaN(Date.parse(guide.lastReviewedDate))) errors.push(`${where}: lastReviewedDate is not a date`);
 }
+
+/* Ready-made letters: every {blank} needs a form field, and every field a use */
+const { letters } = load('letters');
+const SENDER_BLANKS = ['name', 'address', 'phone'];
+idSet('letters', letters);
+idSet('guides', guides);
+for (const letter of letters) {
+  const where = `letters/${letter.id}`;
+  for (const field of ['title', 'summary', 'subject', 'searchWords']) {
+    if (!letter[field]) errors.push(`${where}: "${field}" is empty`);
+  }
+  const blanks = new Set([...letter.to, letter.subject, ...letter.body].join(' ').match(/(?<=\{)\w+(?=\})/g));
+  const fieldIds = letter.fields.map((f) => f.id);
+  for (const id of blanks) if (!fieldIds.includes(id)) errors.push(`${where}: no form field for {${id}}`);
+  for (const field of letter.fields) {
+    if (!blanks.has(field.id)) errors.push(`${where}: field "${field.id}" is not used`);
+    if (SENDER_BLANKS.includes(field.id)) errors.push(`${where}: field id "${field.id}" is reserved`);
+    if (field.type === 'select' && !field.options?.length) errors.push(`${where}: field "${field.id}" has no options`);
+  }
+  for (const id of letter.relatedRuleIds) if (!ruleIds.has(id)) errors.push(`${where}: unknown rule "${id}"`);
+  if (letter.guideId && !guides.some((g) => g.id === letter.guideId)) errors.push(`${where}: unknown guide "${letter.guideId}"`);
+  if (Number.isNaN(Date.parse(letter.lastReviewedDate))) errors.push(`${where}: lastReviewedDate is not a date`);
+}
+for (const guide of guides) {
+  for (const id of guide.letterIds) {
+    if (!letters.some((l) => l.id === id)) errors.push(`guides/${guide.id}: unknown letter "${id}"`);
+  }
+}
+
 const searchWords = load('search-words');
 for (const [i, group] of searchWords.groups.entries()) {
   if (!group.typed?.length || !group.means?.length) {
@@ -150,9 +179,12 @@ const texts = new Set([
     ...g.helplines.map((line) => line.name),
     ...g.officialLinks.map((link) => link.name),
   ]),
+  ...collect(letters, ['title', 'summary', 'to', 'subject', 'body', 'enclosures', 'nextSteps']),
+  ...letters.flatMap((l) => l.fields.flatMap((f) => [f.label, ...(f.options || [])])),
   ...groups.flatMap((g) => [g.name, g.summary, ...g.occupations.map((o) => o.name)]),
-].map((text) => text.replace(/\s+/g, ' ').trim()).filter((text) => /[A-Za-z]/.test(text)));
+].map((text) => text.replace(/\s+/g, ' ').trim()).filter((text) => /[A-Za-z]/.test(text.replace(/\{\w+\}/g, ''))));
 
+const blanksIn = (text) => (text.match(/\{\w+\}/g) || []).sort().join(' ');
 const numbersIn = (text) => (text.replace(/,/g, '').match(/\d+|#/g) || []).sort().join(' ');
 
 for (const code of ['hi', 'mr']) {
@@ -160,6 +192,9 @@ for (const code of ['hi', 'mr']) {
   for (const [english, translation] of Object.entries(strings)) {
     if (numbersIn(english) !== numbersIn(translation)) {
       errors.push(`i18n/${code}: numbers differ for "${english.slice(0, 80)}"`);
+    }
+    if (blanksIn(english) !== blanksIn(translation)) {
+      errors.push(`i18n/${code}: {blanks} differ for "${english.slice(0, 80)}"`);
     }
   }
   const missing = [...texts].filter((text) => !Object.hasOwn(strings, text));

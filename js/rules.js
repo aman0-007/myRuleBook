@@ -14,6 +14,7 @@ import {
 import { getLanguage, t } from './i18n.js';
 import { renderReportBox } from './report.js';
 import { CLASSIFICATIONS } from './search.js';
+import { renderShareButton } from './share.js';
 
 export function renderRuleRow(rule, hidden = false) {
   const saved = isBookmarked(rule.id);
@@ -288,6 +289,7 @@ export function renderRuleDetailView(state, ruleId) {
               <button type="button" class="btn btn--subtle" id="print-rule-btn">
                 Print Reference
               </button>
+              ${renderShareButton([`*${t(rule.title)}*`, '', t(rule.shortSummary)], `rule/${encodeURIComponent(rule.id)}.html`)}
             </div>
           </header>
 
